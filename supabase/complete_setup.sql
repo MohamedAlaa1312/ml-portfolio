@@ -520,7 +520,7 @@ INSERT INTO public.site_settings (
     }'::jsonb,
     'Mohamed Alaa',
     'Machine Learning Engineer',
-    '/documents/resume.pdf',
+    NULL,
     'Mohamed Alaa | Machine Learning Engineer Portfolio',
     'Machine Learning Engineer portfolio showcasing AI architectures, deep learning models, data science pipelines, and verified certifications.',
     '/images/og-preview.jpg',

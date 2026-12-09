@@ -105,7 +105,7 @@ export default async function AdminDashboardPage() {
   const unreadMessagesCount = contactMessages.filter((m) => !m.read).length;
 
   // Active theme & draft theme name
-  let activeThemeName = activeThemeResult.name;
+  const activeThemeName = activeThemeResult.name;
   let draftThemeName: string | null = null;
   const themeDraft = allDrafts.find((d) => d.entity_type === 'theme');
   if (themeDraft?.data?.active_theme) {

@@ -6,7 +6,7 @@ import type { ThemeNavigationProps } from '../../types';
 export const PrecisionNavbar: React.FC<ThemeNavigationProps> = ({
   name = 'Mohamed Alaa',
   role = 'Machine Learning Engineer',
-  resumeUrl = '/documents/resume.pdf',
+  resumeUrl,
   logoUrl,
   siteName,
   sections,

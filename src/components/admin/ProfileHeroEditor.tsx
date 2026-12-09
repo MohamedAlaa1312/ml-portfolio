@@ -64,7 +64,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
     initialSettings?.profile_image_url || initialSettings?.profile_image || '/images/profile.jpg'
   );
   const [resumeUrl, setResumeUrl] = useState(
-    initialSettings?.resume_url || '/documents/resume.pdf'
+    initialSettings?.resume_url || ''
   );
 
   // Form State — Hero
