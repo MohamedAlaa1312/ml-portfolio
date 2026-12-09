@@ -28,7 +28,7 @@ import {
   IdentityFrame,
 } from '@/components/ui';
 
-export default function DesignSystemShowcasePage() {
+export default function DesignSystemShowcase() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
   const [selectedTag, setSelectedTag] = useState('PyTorch');

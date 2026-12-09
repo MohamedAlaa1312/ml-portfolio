@@ -71,7 +71,7 @@ export default async function AdminPreviewPage(props: AdminPreviewPageProps) {
       <renderers.NavigationRenderer
         name={siteSettings?.name || 'Mohamed Alaa'}
         role={siteSettings?.professional_title || 'Machine Learning Engineer'}
-        resumeUrl={siteSettings?.resume_url || '/documents/resume.pdf'}
+        resumeUrl={siteSettings?.resume_url || null}
         sections={visibleSections}
       />
 
