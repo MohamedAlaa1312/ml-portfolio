@@ -9,6 +9,25 @@ import Contour from './Contour';
  * the photo partially occludes the type. Built from CMS fields only; a portrait
  * with a background degrades to a framed card with a soft bottom fade.
  */
+/**
+ * Feathers every edge of the portrait so no straight seam shows where the CMS
+ * photo ends: a vertical layer that keeps the head and shoulders solid and fades
+ * the bottom, intersected with a horizontal layer that fades the left and right
+ * sides into the page.
+ */
+const PORTRAIT_MASK: React.CSSProperties = {
+  maskImage: [
+    'linear-gradient(to bottom, transparent 0%, #000 6%, #000 58%, rgba(0,0,0,0.45) 78%, transparent 96%)',
+    'linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%)',
+  ].join(', '),
+  maskComposite: 'intersect',
+  WebkitMaskImage: [
+    'linear-gradient(to bottom, transparent 0%, #000 6%, #000 58%, rgba(0,0,0,0.45) 78%, transparent 96%)',
+    'linear-gradient(to right, transparent 0%, #000 11%, #000 89%, transparent 100%)',
+  ].join(', '),
+  WebkitMaskComposite: 'source-in',
+};
+
 export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const name = settings?.name || 'Mohamed Alaa';
   const role = settings?.professional_title || 'Machine Learning Engineer';
@@ -99,12 +118,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               width={627}
               height={1096}
               onError={() => setCutoutMissing(true)}
-              style={{
-                maskImage:
-                  'linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.42) 76%, transparent 94%)',
-                WebkitMaskImage:
-                  'linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.42) 76%, transparent 94%)',
-              }}
+              style={PORTRAIT_MASK}
               className={
                 cutoutMissing
                   ? 'relative h-[52vh] max-h-[460px] w-auto object-cover object-top sm:h-[440px] sm:max-h-[440px]'
