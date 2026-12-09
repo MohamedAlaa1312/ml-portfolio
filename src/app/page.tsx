@@ -75,7 +75,7 @@ export default async function HomePage(props: HomePageProps) {
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('pf-intro-v1')){document.documentElement.dataset.intro='playing'}}catch(e){}",
+            "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='playing'}}catch(e){}",
         }}
       />
       <PortfolioIntro />

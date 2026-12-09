@@ -10,7 +10,6 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
  * It never blocks first paint (the page renders underneath it), it is skipped
  * entirely for reduced motion, and a click or any keypress skips it.
  */
-const STORAGE_KEY = 'pf-intro-v1';
 const PLAY_MS = 1900;
 const FADE_MS = 420;
 
@@ -28,11 +27,6 @@ export const PortfolioIntro: React.FC = () => {
     // The hero reveal timers are still pending here, so they are left to run.
     phaseRef.current = 'done';
     setPhase('done');
-    try {
-      window.sessionStorage.setItem(STORAGE_KEY, '1');
-    } catch {
-      // private mode: the intro simply plays again next time
-    }
     window.dispatchEvent(new CustomEvent(INTRO_EVENT));
   }, []);
 
@@ -59,15 +53,10 @@ export const PortfolioIntro: React.FC = () => {
   }, [finish, reveal]);
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = window.sessionStorage.getItem(STORAGE_KEY) === '1';
-    } catch {
-      seen = false;
-    }
+    // The intro plays on every visit and every reload, not just the first one.
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (seen || reduce) {
+    if (reduce) {
       finish();
       return;
     }

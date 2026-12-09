@@ -28,6 +28,32 @@ const PORTRAIT_MASK: React.CSSProperties = {
   WebkitMaskComposite: 'source-in',
 };
 
+/**
+ * The display name as one continuous line, bent on a shallow arc. Each letter
+ * is nudged along a parabola so the baseline curves the way the reference does.
+ */
+const NameArc: React.FC<{ text: string }> = ({ text }) => {
+  const chars = Array.from(text);
+  const last = Math.max(chars.length - 1, 1);
+  return (
+    <span className="block whitespace-nowrap">
+      {chars.map((char, index) => {
+        const t = (index / last) * 2 - 1;
+        const lift = -(1 - t * t) * 16;
+        return (
+          <span
+            key={`${char}-${index}`}
+            className="inline-block"
+            style={{ transform: `translateY(${lift}px)` }}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        );
+      })}
+    </span>
+  );
+};
+
 export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const name = settings?.name || 'Mohamed Alaa';
   const role = settings?.professional_title || 'Machine Learning Engineer';
@@ -87,25 +113,40 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         <h1
           data-hero="name"
           className="relative text-center font-display font-extrabold uppercase tracking-tighter text-[#F6EFEF] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
-          <span
-            className="block"
-            style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}
-          >
-            {titleWords.map((word, index) => (
-              <React.Fragment key={`${word}-${index}`}>
-                <span
-                  className="hero-word block sm:inline"
-                  style={{ animationDelay: `${120 + index * 130}ms` }}
-                >
-                  {word}
+          <span className="block">
+            {/* Phones read the name stacked, above the photo, in full. */}
+            <span className="sm:hidden" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
+              {titleWords.map((word, index) => (
+                <React.Fragment key={`${word}-${index}`}>
+                  <span className="hero-word block" style={{ animationDelay: `${120 + index * 130}ms` }}>
+                    {word}
+                  </span>
+                </React.Fragment>
+              ))}
+            </span>
+            {/* From sm up the name is one continuous line at full size. His body
+                covers the middle of it, so the covered stretch is repeated as a
+                blurred copy painted above the portrait: the name reads complete
+                and out of focus where it passes behind him, instead of cut. The
+                line also drifts sideways, so every letter clears his figure at
+                some point in the cycle. */}
+            <span className="relative hidden sm:block">
+              <span className="block" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
+                <NameArc text={titleLine} />
+              </span>
+              <span
+                aria-hidden="true"
+                className="hero-name-blur pointer-events-none absolute inset-0 z-20"
+              >
+                <span className="block" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
+                  <NameArc text={titleLine} />
                 </span>
-                {index < titleWords.length - 1 && <span className="hidden sm:inline"> </span>}
-              </React.Fragment>
-            ))}
+              </span>
+            </span>
           </span>
           <span
             data-hero="role"
-            className="relative z-20 mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
+            className="relative z-30 mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
           >
             {/* Phones read the title in full above the portrait. From sm up the
                 portrait sits in the middle of this line, so the title is split

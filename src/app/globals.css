@@ -194,3 +194,15 @@ html[data-intro='reveal-3'] [data-hero='role'] {
   opacity: 1;
   transform: none;
 }
+
+/* Hero name: one continuous line crossing his figure. The stretch that passes
+   over his torso is repeated as a faint blurred copy above the portrait, held
+   to a narrow horizontal band so it never hazes his face. The name itself does
+   not move. */
+.hero-name-blur {
+  filter: blur(4.5px);
+  opacity: 0.34;
+  color: #b9a7aa;
+  -webkit-mask-image: radial-gradient(ellipse 175px 64px at 50% 56%, #000 24%, transparent 92%);
+  mask-image: radial-gradient(ellipse 175px 64px at 50% 56%, #000 24%, transparent 92%);
+}
