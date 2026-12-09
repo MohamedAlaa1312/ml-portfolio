@@ -11,6 +11,10 @@ import type { ThemeHeroProps } from '../../types';
  * scroll-driven motion plus a slow idle sway; reduced-motion users get the card
  * hanging still.
  */
+const REST_LEN = 96; // px of webbing at rest
+const MAX_STRETCH = 230; // px the lanyard can be pulled before it stops giving
+const STRETCH_K = 62; // how hard the webbing snaps back
+const STRETCH_C = 6.2; // rubber: overshoots once, then settles
 const K = 26; // spring stiffness toward the driven target angle
 const C = 1.9; // damping: under-damped enough to overshoot once, then settle
 const MAX_ANGLE = 0.5; // radians, hard stop so the card never flips
@@ -34,7 +38,21 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const portrait = cutoutMissing ? cmsPortrait : '/images/hero-portrait.png';
 
   const cardRef = useRef<HTMLDivElement | null>(null);
-  const state = useRef({ angle: 0, vel: 0, target: 0, pointer: 0, scrollImpulse: 0 });
+  const strapBoxRef = useRef<HTMLDivElement | null>(null);
+  const strapInnerRef = useRef<HTMLDivElement | null>(null);
+  const state = useRef({
+    angle: 0,
+    vel: 0,
+    pointer: 0,
+    scrollImpulse: 0,
+    len: REST_LEN,
+    lenVel: 0,
+    dragging: false,
+    dragX: 0,
+    dragY: 0,
+    anchorX: 0,
+    anchorY: 0,
+  });
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -71,17 +89,31 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       last = now;
       idle += dt;
       const s = state.current;
-      // On touch there is no pointer: a slow sway keeps it alive, and scroll
-      // impulses still push it.
-      // A live card never hangs dead still: a slow sway runs on every device,
-      // larger on touch where there is no pointer to follow.
-      const idleSway = Math.sin(idle * 1.05) * (fine ? 0.022 : 0.06);
-      s.target = s.pointer + idleSway + s.scrollImpulse * 0.22;
-      s.scrollImpulse *= 0.9;
-      // Pendulum: angular acceleration toward the target minus damping.
-      const accel = K * (s.target - s.angle) - C * s.vel;
-      s.vel += accel * dt;
-      s.angle += s.vel * dt;
+
+      if (s.dragging) {
+        // Pulled: the webbing gives until MAX_STRETCH, then the card tracks the
+        // pointer with a little lag so the strap reads as elastic.
+        const dist = Math.hypot(s.dragX, s.dragY);
+        const targetLen = Math.min(REST_LEN + MAX_STRETCH, Math.max(REST_LEN * 0.55, dist));
+        s.len += (targetLen - s.len) * Math.min(1, dt * 18);
+        const targetAngle = Math.max(-1.15, Math.min(1.15, Math.atan2(s.dragX, Math.max(1, s.dragY))));
+        const prev = s.angle;
+        s.angle += (targetAngle - s.angle) * Math.min(1, dt * 14);
+        s.vel = (s.angle - prev) / Math.max(dt, 0.001);
+        s.lenVel = 0;
+      } else {
+        // Released: the webbing snaps back like rubber, and the card keeps
+        // swinging on the spring.
+        const idleSway = Math.sin(idle * 1.05) * (fine ? 0.022 : 0.06);
+        const target = s.pointer + idleSway + s.scrollImpulse * 0.22;
+        s.scrollImpulse *= 0.9;
+        const accel = K * (target - s.angle) - C * s.vel;
+        s.vel += accel * dt;
+        s.angle += s.vel * dt;
+        const lenAccel = STRETCH_K * (REST_LEN - s.len) - STRETCH_C * s.lenVel;
+        s.lenVel += lenAccel * dt;
+        s.len += s.lenVel * dt;
+      }
       if (s.angle > MAX_ANGLE) {
         s.angle = MAX_ANGLE;
         s.vel *= -0.35;
@@ -90,22 +122,63 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         s.angle = -MAX_ANGLE;
         s.vel *= -0.35;
       }
+
+      const drop = Math.max(0, s.len * Math.cos(s.angle));
+      const side = s.len * Math.sin(s.angle);
+      if (strapBoxRef.current) strapBoxRef.current.style.height = `${drop.toFixed(1)}px`;
+      if (strapInnerRef.current) {
+        strapInnerRef.current.style.transform = `translateX(-50%) rotate(${s.angle.toFixed(4)}rad)`;
+        // The webbing narrows as it stretches, the way real fabric does.
+        strapInnerRef.current.style.width = `${Math.max(20, 30 - (s.len - REST_LEN) * 0.028).toFixed(1)}px`;
+      }
       if (cardRef.current) {
-        cardRef.current.style.transform = `rotate(${s.angle.toFixed(4)}rad)`;
-        // The webbing above the clip leans a fraction of the card angle and
-        // shifts sideways with it, so the strap reads as carrying the weight.
-        cardRef.current.style.setProperty('--strap-shift', `${(s.angle * 15).toFixed(2)}px`);
+        cardRef.current.style.transform = `translateX(${side.toFixed(1)}px) rotate(${s.angle.toFixed(4)}rad)`;
+        cardRef.current.style.setProperty('--strap-shift', `${(side * 0.6).toFixed(1)}px`);
         cardRef.current.style.setProperty('--strap-angle', `${(s.angle * 0.42).toFixed(4)}rad`);
-        // Sheen and photo parallax follow the swing, so the card catches light
-        // as it turns instead of sliding as a flat plane.
         cardRef.current.style.setProperty('--sheen', `${(50 + s.angle * 110).toFixed(1)}%`);
         cardRef.current.style.setProperty('--tilt', `${(s.angle * 3.2).toFixed(2)}px`);
       }
-      raf = requestAnimationFrame(tick);
+    raf = requestAnimationFrame(tick);
     };
+    // Drag: grab the card, the lanyard stretches; let go and it snaps back.
+    const card = cardRef.current;
+    const onDragDown = (e: PointerEvent) => {
+      const el = strapBoxRef.current?.getBoundingClientRect();
+      if (!el) return;
+      state.current.dragging = true;
+      state.current.anchorX = el.left + el.width / 2;
+      state.current.anchorY = el.top;
+      updateDrag(e);
+      card?.setPointerCapture?.(e.pointerId);
+    };
+    const updateDrag = (e: PointerEvent) => {
+      const s = state.current;
+      s.dragX = e.clientX - s.anchorX;
+      s.dragY = Math.max(0, e.clientY - s.anchorY);
+    };
+    const onDragMove = (e: PointerEvent) => {
+      if (!state.current.dragging) return;
+      e.preventDefault();
+      updateDrag(e);
+    };
+    const onDragUp = () => {
+      if (!state.current.dragging) return;
+      state.current.dragging = false;
+      // Carry the release velocity into the swing so it does not stop dead.
+      state.current.vel += Math.max(-6, Math.min(6, state.current.vel));
+    };
+    card?.addEventListener('pointerdown', onDragDown);
+    window.addEventListener('pointermove', onDragMove, { passive: false });
+    window.addEventListener('pointerup', onDragUp);
+    window.addEventListener('pointercancel', onDragUp);
+
     raf = requestAnimationFrame(tick);
 
     return () => {
+      card?.removeEventListener('pointerdown', onDragDown);
+      window.removeEventListener('pointermove', onDragMove);
+      window.removeEventListener('pointerup', onDragUp);
+      window.removeEventListener('pointercancel', onDragUp);
       cancelAnimationFrame(raf);
       window.removeEventListener('mousemove', onMove);
       window.removeEventListener('mouseout', onLeave);
@@ -176,8 +249,9 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
           <div className="relative flex w-full max-w-[340px] flex-col items-center" style={{ perspective: '900px' }}>
             {/* lanyard webbing: stitched edge, woven face, flares into the clip */}
-            <div aria-hidden="true" className="relative h-20 w-full sm:h-24">
+            <div ref={strapBoxRef} aria-hidden="true" className="relative w-full" style={{ height: '96px' }}>
               <div
+                ref={strapInnerRef}
                 className="absolute left-1/2 top-0 h-full origin-top"
                 style={{
                   width: '30px',
@@ -212,7 +286,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
             <div
               ref={cardRef}
               data-mono-card
-              className="relative w-full origin-top will-change-transform"
+              className="relative w-full origin-top cursor-grab touch-pan-y will-change-transform active:cursor-grabbing"
               style={{ transformOrigin: '50% 0%' }}
             >
               {/* metal grip: barrel, jaw and rivet, biting the punch slot */}
