@@ -10,9 +10,10 @@ interface RevealProps {
 }
 
 /**
- * Scroll-reveal wrapper. Content is visible by default and only animates once it
- * is observed, so a browser without IntersectionObserver (or with reduced motion
- * requested) simply shows the content.
+ * Scroll-reveal wrapper for the monochrome theme: content is uncovered by a
+ * clip-path wipe from the baseline, with no vertical float, so the motion reads
+ * as a mechanical reveal rather than the dark-red theme's fade-and-lift.
+ * Content is visible by default and only animates once observed.
  */
 export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayMs = 0, as = 'div' }) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -52,10 +53,16 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
   return (
     <Tag
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
-        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      style={{
+        transitionDelay: `${delayMs}ms`,
+        // A hard wipe up from the baseline instead of a float: content is
+        // uncovered, not lifted.
+        clipPath: shown ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)',
+      }}
+      className={`transition-[clip-path,opacity] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${
+        shown ? 'opacity-100' : 'opacity-0'
       } ${className}`}
+      data-shown={shown ? 'true' : 'false'}
     >
       {children}
     </Tag>

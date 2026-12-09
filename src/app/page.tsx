@@ -4,6 +4,7 @@ import { CmsService } from '@/services/cms.service';
 import { ThemeService, ThemedSectionRenderer } from '@/themes';
 import { buildSiteMetadata } from '@/lib/site-metadata';
 import { PortfolioIntro } from '@/components/experience/PortfolioIntro';
+import { MonoIntro } from '@/themes/monochrome/components/MonoIntro';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -79,7 +80,7 @@ export default async function HomePage(props: HomePageProps) {
             "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.dataset.intro='playing'}}catch(e){}",
         }}
       />
-      <PortfolioIntro />
+      {activeTheme.id.toLowerCase() === 'monochrome' ? <MonoIntro /> : <PortfolioIntro />}
       {/* 1. Header Navigation via Active Theme */}
       <renderers.NavigationRenderer
         name={siteSettings?.name || 'Mohamed Alaa'}
