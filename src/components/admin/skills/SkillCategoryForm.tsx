@@ -78,8 +78,8 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
 
       {/* Category Name */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
-          Category Name <span className="text-amber-400">*</span>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          Category Name <span className="text-[#FF2E4D]">*</span>
         </label>
         <Input
           value={name}
@@ -89,7 +89,7 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
           autoFocus
         />
         {initialData && initialData.name !== name && (
-          <p className="text-[11px] text-amber-400/90 mt-1">
+          <p className="text-[11px] text-[#FF2E4D]/90 mt-1">
             Note: Renaming this category will automatically update all skills assigned to it.
           </p>
         )}
@@ -97,7 +97,7 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
 
       {/* Icon Selection */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
           Category Icon (Emoji or Symbol)
         </label>
         <div className="flex items-center gap-3">
@@ -115,7 +115,7 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
                 onClick={() => setIcon(emoji)}
                 className={`p-1.5 rounded-lg border text-base transition-colors ${
                   icon === emoji
-                    ? 'border-amber-500 bg-amber-500/20'
+                    ? 'border-[#E01B3C] bg-[#E01B3C]/20'
                     : 'border-white/10 hover:border-white/30 bg-white/5'
                 }`}
               >
@@ -128,7 +128,7 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
 
       {/* Description */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
           Short Description (Optional)
         </label>
         <Textarea
@@ -141,7 +141,7 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
 
       {/* Display Order */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
           Display Order
         </label>
         <Input
@@ -160,9 +160,9 @@ export const SkillCategoryForm: React.FC<SkillCategoryFormProps> = ({
           id="category-enabled"
           checked={enabled}
           onChange={(e) => setEnabled(e.target.checked)}
-          className="w-4 h-4 rounded border-white/20 bg-black/40 text-amber-500 focus:ring-amber-500 focus:ring-offset-0 cursor-pointer"
+          className="w-4 h-4 rounded border-white/20 bg-black/40 text-[#E01B3C] focus:ring-[#E01B3C] focus:ring-offset-0 cursor-pointer"
         />
-        <label htmlFor="category-enabled" className="text-sm font-medium text-slate-200 cursor-pointer">
+        <label htmlFor="category-enabled" className="text-sm font-medium text-[#EDE3E4] cursor-pointer">
           Enabled (Visible on public portfolio)
         </label>
       </div>

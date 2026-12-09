@@ -44,29 +44,29 @@ export const DraftCard: React.FC<DraftCardProps> = ({
   const label = ENTITY_LABELS[draft.entity_type] || draft.entity_type;
 
   return (
-    <div className="bg-[#0D111A] border border-amber-500/20 hover:border-amber-500/40 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all">
+    <div className="bg-[#170D10] border border-[#E01B3C]/20 hover:border-[#E01B3C]/40 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all">
       {/* Left: Icon, Badge, Identity, and Summary */}
       <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-        <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-lg shrink-0">
+        <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex items-center justify-center text-lg shrink-0">
           {icon}
         </div>
 
         <div className="min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
-            <h4 className="text-sm font-bold text-slate-100 truncate">{draft.title}</h4>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-amber-500/20 text-amber-400 border border-amber-500/30">
+            <h4 className="text-sm font-bold text-[#F6EFEF] truncate">{draft.title}</h4>
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/30">
               {label}
             </span>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-blue-500/10 text-blue-400 border border-blue-500/20">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-[#E01B3C]/10 text-[#FF2E4D] border border-[#E01B3C]/20">
               Draft
             </span>
           </div>
 
-          <p className="text-xs text-slate-400 font-mono mt-1 truncate max-w-xl">
+          <p className="text-xs text-[#B09EA1] font-mono mt-1 truncate max-w-xl">
             {draft.summary || 'Unpublished modifications staged for preview and publication.'}
           </p>
 
-          <span className="text-[11px] font-mono text-slate-500 block mt-1">
+          <span className="text-[11px] font-mono text-[#A08E92] block mt-1">
             Target Entity ID: #{draft.entity_id} • Staged: {new Date(draft.updated_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
           </span>
         </div>
@@ -76,7 +76,7 @@ export const DraftCard: React.FC<DraftCardProps> = ({
       <div className="flex items-center justify-between md:justify-end gap-2 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/5">
         <Link
           href="/admin/preview"
-          className="px-3 py-1.5 rounded-xl border border-white/10 hover:border-amber-500/40 text-xs font-mono text-slate-300 hover:text-amber-400 transition-colors focus-ring"
+          className="px-3 py-1.5 rounded-xl border border-white/10 hover:border-[#E01B3C]/40 text-xs font-mono text-[#D9CACC] hover:text-[#FF2E4D] transition-colors focus-ring"
         >
           Preview ↗
         </Link>
@@ -98,7 +98,7 @@ export const DraftCard: React.FC<DraftCardProps> = ({
           size="sm"
           onClick={() => onPublish(draft)}
           disabled={loading}
-          className="text-xs font-mono bg-amber-500 hover:bg-amber-400 text-black font-bold"
+          className="text-xs font-mono bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold"
         >
           Publish
         </Button>

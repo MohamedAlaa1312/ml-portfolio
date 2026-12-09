@@ -35,14 +35,12 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl bg-[#131926] border border-white/10 ${aspectRatioStyles[aspectRatio]} ${className}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-[#201014] border border-white/10 ${aspectRatioStyles[aspectRatio]} ${className}`}
       {...props}
     >
-      {/* Loading Skeleton */}
+      {/* Loading Skeleton (shimmer only, no placeholder wording on live pages) */}
       {isLoading && !hasError && src && (
-        <div className="absolute inset-0 bg-[#1A2234] animate-pulse flex items-center justify-center">
-          <span className="text-xs font-mono text-slate-500">Loading asset...</span>
-        </div>
+        <div className="absolute inset-0 bg-[#241216] animate-pulse" aria-hidden="true" />
       )}
 
       {/* Actual Media Image */}
@@ -67,9 +65,9 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
         />
       ) : (
         /* Fallback State */
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 bg-[#131926] text-slate-500">
+        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 bg-[#201014] text-[#A08E92]">
           <span className="text-3xl mb-2">{fallbackIcon}</span>
-          <span className="text-xs font-mono text-center tracking-wide text-slate-400">
+          <span className="text-xs font-mono text-center tracking-wide text-[#B09EA1]">
             {alt || 'Media Preview'}
           </span>
         </div>
@@ -77,7 +75,7 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
 
       {/* Optional Ambient Subtle Gradient Overlay */}
       {overlay && (
-        <div className="absolute inset-0 bg-gradient-to-t from-[#080B11] via-transparent to-transparent opacity-80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#080506] via-transparent to-transparent opacity-80 pointer-events-none" />
       )}
     </div>
   );

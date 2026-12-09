@@ -66,22 +66,22 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onItemClick, classNa
   return (
     <>
       <aside
-        className={`w-64 bg-[#0B0F19] border-r border-white/10 flex flex-col justify-between h-full ${className}`}
+        className={`w-64 bg-[#0C0507] border-r border-white/10 flex flex-col justify-between h-full ${className}`}
       >
         {/* Brand Monogram & Admin Header */}
         <div>
           <div className="p-6 border-b border-white/5 flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-bold text-black text-lg shadow-lg shadow-amber-500/20">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#E01B3C] to-[#4A0F14] flex items-center justify-center font-bold text-black text-lg shadow-lg shadow-[#E01B3C]/20">
               MK
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-slate-100 text-sm leading-none">MK Admin</span>
-                <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono text-[10px] font-semibold">
+                <span className="font-bold text-[#F6EFEF] text-sm leading-none">MK Admin</span>
+                <span className="px-1.5 py-0.5 rounded bg-[#E01B3C]/20 text-[#FF2E4D] font-mono text-[10px] font-semibold">
                   v5.0
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400 font-mono">Control Plane</span>
+              <span className="text-[11px] text-[#B09EA1] font-mono">Control Plane</span>
             </div>
           </div>
 
@@ -97,8 +97,8 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onItemClick, classNa
                   onClick={(e) => handleNavClick(item, e)}
                   className={`flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-mono transition-colors focus-ring min-h-[44px] ${
                     isActive
-                      ? 'bg-amber-500/10 text-amber-400 font-semibold border border-amber-500/30'
-                      : 'text-slate-400 hover:text-slate-100 hover:bg-white/5'
+                      ? 'bg-[#E01B3C]/10 text-[#FF2E4D] font-semibold border border-[#E01B3C]/30'
+                      : 'text-[#B09EA1] hover:text-[#F6EFEF] hover:bg-white/5'
                   }`}
                 >
                   <div className="flex items-center gap-3">
@@ -109,7 +109,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onItemClick, classNa
                   </div>
 
                   {!item.isImplemented && (
-                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-slate-500 border border-white/5 font-mono">
+                    <span className="text-[9px] px-1.5 py-0.5 rounded bg-white/5 text-[#A08E92] border border-white/5 font-mono">
                       Soon
                     </span>
                   )}
@@ -124,7 +124,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({ onItemClick, classNa
           <Link
             href="/"
             target="_blank"
-            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono text-slate-400 hover:text-amber-400 hover:bg-white/5 transition-colors"
+            className="flex items-center justify-between px-3 py-2 rounded-lg text-xs font-mono text-[#B09EA1] hover:text-[#FF2E4D] hover:bg-white/5 transition-colors"
           >
             <span>Public Portfolio</span>
             <span>↗</span>

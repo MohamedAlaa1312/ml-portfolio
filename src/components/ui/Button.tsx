@@ -13,13 +13,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const buttonVariantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#F59E0B] hover:bg-[#D97706] active:bg-[#B45309] text-[#080B11] shadow-md shadow-amber-500/20 border border-amber-400/30',
+    'bg-[#E01B3C] hover:bg-[#D97706] active:bg-[#B45309] text-[#080506] shadow-md shadow-[#E01B3C]/20 border border-[#FF2E4D]/30',
   secondary:
-    'bg-[#1A2234] hover:bg-[#232D45] active:bg-[#131926] text-slate-100 border border-white/10 hover:border-white/20',
+    'bg-[#241216] hover:bg-[#232D45] active:bg-[#201014] text-[#F6EFEF] border border-white/10 hover:border-white/20',
   ghost:
-    'bg-transparent hover:bg-white/5 active:bg-white/10 text-slate-300 hover:text-slate-100 border border-transparent',
+    'bg-transparent hover:bg-white/5 active:bg-white/10 text-[#D9CACC] hover:text-[#F6EFEF] border border-transparent',
   outline:
-    'bg-transparent hover:bg-amber-500/10 active:bg-amber-500/20 text-amber-400 border border-amber-500/30 hover:border-amber-500/60',
+    'bg-transparent hover:bg-[#E01B3C]/10 active:bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/30 hover:border-[#E01B3C]/60',
   destructive:
     'bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white shadow-md shadow-red-500/20 border border-red-500/30',
 };

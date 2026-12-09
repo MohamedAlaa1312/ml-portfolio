@@ -46,7 +46,7 @@ export const MediaDeleteModal: React.FC<MediaDeleteModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-md bg-[#0D111A] border border-rose-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
+        className="relative w-full max-w-md bg-[#170D10] border border-rose-500/30 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F6EFEF]"
       >
         {/* Header */}
         <div className="flex items-center gap-3 px-6 py-4 border-b border-white/10 bg-rose-500/10">
@@ -55,23 +55,23 @@ export const MediaDeleteModal: React.FC<MediaDeleteModalProps> = ({
             <h3 id="delete-modal-title" className="text-base font-bold text-rose-300">
               Delete Media Asset?
             </h3>
-            <p className="text-xs font-mono text-slate-400">
+            <p className="text-xs font-mono text-[#B09EA1]">
               Permanent removal from storage and database
             </p>
           </div>
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-4 text-sm text-slate-300">
+        <div className="p-6 space-y-4 text-sm text-[#D9CACC]">
           <p className="leading-relaxed">
             Are you sure you want to permanently delete{' '}
-            <strong className="text-slate-100 font-mono">
+            <strong className="text-[#F6EFEF] font-mono">
               &quot;{media.title || media.file_name}&quot;
             </strong>
             ?
           </p>
 
-          <div className="p-3 rounded-xl bg-[#080B11] border border-white/10 flex items-center gap-3">
+          <div className="p-3 rounded-xl bg-[#080506] border border-white/10 flex items-center gap-3">
             {media.media_type === 'image' ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -83,16 +83,16 @@ export const MediaDeleteModal: React.FC<MediaDeleteModalProps> = ({
               <span className="text-3xl">📄</span>
             )}
             <div className="overflow-hidden">
-              <span className="font-semibold text-slate-200 block truncate text-xs">
+              <span className="font-semibold text-[#EDE3E4] block truncate text-xs">
                 {media.file_name}
               </span>
-              <span className="text-[11px] font-mono text-slate-400">
+              <span className="text-[11px] font-mono text-[#B09EA1]">
                 {media.mime_type} • {(media.file_size / 1024).toFixed(1)} KB
               </span>
             </div>
           </div>
 
-          <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-300/90 text-xs leading-relaxed space-y-1">
+          <div className="p-3 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-[#FF2E4D]/90 text-xs leading-relaxed space-y-1">
             <span className="font-bold block">✓ Safe Deletion Verified</span>
             <span>This asset has no active references in portfolio content. Deletion will not break any published or draft sections.</span>
           </div>
@@ -105,7 +105,7 @@ export const MediaDeleteModal: React.FC<MediaDeleteModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/10 bg-[#080B11]/50">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-white/10 bg-[#080506]/50">
           <Button
             type="button"
             variant="outline"

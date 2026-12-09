@@ -92,37 +92,41 @@ const quickActions: QuickAction[] = [
 export const AdminQuickActions: React.FC = () => {
   const [activeModal, setActiveModal] = useState<QuickAction | null>(null);
 
+  const [actionsExpanded, setActionsExpanded] = useState(false);
+  const visibleActions = actionsExpanded ? quickActions : quickActions.slice(0, 6);
+  const hiddenActions = Math.max(quickActions.length - 6, 0);
+
   return (
     <>
-      <Card variant="standard" className="bg-[#0D111A] border-white/10">
+      <Card variant="standard" className="bg-[#170D10] border-white/10">
         <CardHeader className="p-5 sm:p-6 pb-2 sm:pb-3 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-sm font-bold text-slate-100">
+            <CardTitle className="text-sm font-bold text-[#F6EFEF]">
               Quick Actions
             </CardTitle>
-            <span className="text-[11px] font-mono text-slate-500">Shortcuts</span>
+            <span className="text-[11px] font-mono text-[#A08E92]">Shortcuts</span>
           </div>
         </CardHeader>
 
         <CardContent className="p-5 sm:p-6 space-y-3">
-          {quickActions.map((action) => {
+          {visibleActions.map((action) => {
             const content = (
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
+                  <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm shrink-0 group-hover:scale-105 transition-transform" aria-hidden="true">
                     {action.icon}
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-bold text-slate-200 group-hover:text-amber-400 transition-colors">
+                    <p className="text-xs font-bold text-[#EDE3E4] group-hover:text-[#FF2E4D] transition-colors">
                       {action.label}
                     </p>
-                    <p className="text-[10px] text-slate-500 font-mono truncate">
+                    <p className="text-[10px] text-[#A08E92] font-mono truncate">
                       {action.href ? 'Available Now ⚡' : `Activates in ${action.targetPhase}`}
                     </p>
                   </div>
                 </div>
 
-                <span className="text-xs text-slate-500 group-hover:text-amber-400 transition-colors font-mono pl-2">
+                <span className="text-xs text-[#A08E92] group-hover:text-[#FF2E4D] transition-colors font-mono pl-2">
                   {action.href ? '→' : '+'}
                 </span>
               </div>
@@ -133,7 +137,7 @@ export const AdminQuickActions: React.FC = () => {
                 <Link
                   key={action.label}
                   href={action.href}
-                  className="w-full text-left p-3.5 rounded-xl bg-[#131926] border border-white/5 hover:border-amber-500/30 hover:bg-[#161E31] transition-all flex items-center justify-between group cursor-pointer focus-ring min-h-[44px]"
+                  className="w-full text-left p-3.5 rounded-xl bg-[#201014] border border-white/5 hover:border-[#E01B3C]/30 hover:bg-[#201014] transition-all flex items-center justify-between group cursor-pointer focus-ring min-h-[44px]"
                 >
                   {content}
                 </Link>
@@ -145,12 +149,23 @@ export const AdminQuickActions: React.FC = () => {
                 key={action.label}
                 type="button"
                 onClick={() => setActiveModal(action)}
-                className="w-full text-left p-3.5 rounded-xl bg-[#131926] border border-white/5 hover:border-amber-500/30 hover:bg-[#161E31] transition-all flex items-center justify-between group cursor-pointer focus-ring min-h-[44px]"
+                className="w-full text-left p-3.5 rounded-xl bg-[#201014] border border-white/5 hover:border-[#E01B3C]/30 hover:bg-[#201014] transition-all flex items-center justify-between group cursor-pointer focus-ring min-h-[44px]"
               >
                 {content}
               </button>
             );
           })}
+
+          {hiddenActions > 0 && (
+            <button
+              type="button"
+              onClick={() => setActionsExpanded((value) => !value)}
+              aria-expanded={actionsExpanded}
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6EFEF] transition-colors hover:border-[#FF2E4D] hover:text-white"
+            >
+              {actionsExpanded ? 'Show less' : `Show all ${quickActions.length}`}
+            </button>
+          )}
         </CardContent>
       </Card>
 

@@ -13,9 +13,9 @@ const ACCENT_PRESETS = [
     id: 'amber',
     label: 'Warm Amber (Default)',
     description: 'Phase 2 signature design palette. High-contrast energetic engineering aesthetic.',
-    primaryBg: 'bg-amber-500',
-    ringColor: 'ring-amber-500',
-    borderClass: 'border-amber-500/40',
+    primaryBg: 'bg-[#E01B3C]',
+    ringColor: 'ring-[#E01B3C]',
+    borderClass: 'border-[#E01B3C]/40',
   },
   {
     id: 'emerald',
@@ -37,9 +37,9 @@ const ACCENT_PRESETS = [
     id: 'indigo',
     label: 'Deep Indigo',
     description: 'Sophisticated deep learning research and high-performance neural computing theme.',
-    primaryBg: 'bg-indigo-500',
-    ringColor: 'ring-indigo-500',
-    borderClass: 'border-indigo-500/40',
+    primaryBg: 'bg-[#E01B3C]',
+    ringColor: 'ring-[#E01B3C]',
+    borderClass: 'border-[#E01B3C]/40',
   },
 ];
 
@@ -64,10 +64,10 @@ export const AppearanceSettingsForm: React.FC<AppearanceSettingsFormProps> = ({
 
       {/* 1. Theme Mode Selection */}
       <div className="space-y-3">
-        <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 block">
+        <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#D9CACC] block">
           Interface Theme Mode
         </label>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#B09EA1]">
           Choose whether the portfolio defaults to high-contrast dark mode or adapts to the client system preference.
         </p>
 
@@ -77,20 +77,20 @@ export const AppearanceSettingsForm: React.FC<AppearanceSettingsFormProps> = ({
             onClick={() => onChange('theme_preference', 'dark')}
             className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3.5 ${
               currentTheme === 'dark'
-                ? 'bg-[#0E131F] border-amber-500/50 ring-1 ring-amber-500/50'
-                : 'bg-[#080B11] border-white/10 hover:border-white/20'
+                ? 'bg-[#140A0C] border-[#E01B3C]/50 ring-1 ring-[#E01B3C]/50'
+                : 'bg-[#080506] border-white/10 hover:border-white/20'
             }`}
           >
             <div className="text-2xl pt-0.5">🌙</div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-100 font-mono">Dark Space Mode</span>
+                <span className="text-xs font-bold text-[#F6EFEF] font-mono">Dark Space Mode</span>
                 {currentTheme === 'dark' && (
-                  <span className="text-[10px] font-mono text-amber-400 font-semibold">Active</span>
+                  <span className="text-[10px] font-mono text-[#FF2E4D] font-semibold">Active</span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
-                Deep black (#080B11) obsidian background with high-contrast amber glowing accents.
+              <p className="text-[11px] text-[#B09EA1] leading-relaxed">
+                Deep black (#080506) obsidian background with high-contrast amber glowing accents.
               </p>
             </div>
           </div>
@@ -100,19 +100,19 @@ export const AppearanceSettingsForm: React.FC<AppearanceSettingsFormProps> = ({
             onClick={() => onChange('theme_preference', 'system')}
             className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3.5 ${
               currentTheme === 'system'
-                ? 'bg-[#0E131F] border-amber-500/50 ring-1 ring-amber-500/50'
-                : 'bg-[#080B11] border-white/10 hover:border-white/20'
+                ? 'bg-[#140A0C] border-[#E01B3C]/50 ring-1 ring-[#E01B3C]/50'
+                : 'bg-[#080506] border-white/10 hover:border-white/20'
             }`}
           >
             <div className="text-2xl pt-0.5">💻</div>
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-slate-100 font-mono">System Adaptive</span>
+                <span className="text-xs font-bold text-[#F6EFEF] font-mono">System Adaptive</span>
                 {currentTheme === 'system' && (
-                  <span className="text-[10px] font-mono text-amber-400 font-semibold">Active</span>
+                  <span className="text-[10px] font-mono text-[#FF2E4D] font-semibold">Active</span>
                 )}
               </div>
-              <p className="text-[11px] text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-[#B09EA1] leading-relaxed">
                 Automatically matches the user browser and operating system appearance setting.
               </p>
             </div>
@@ -122,10 +122,10 @@ export const AppearanceSettingsForm: React.FC<AppearanceSettingsFormProps> = ({
 
       {/* 2. Curated Accent Color Presets */}
       <div className="pt-6 border-t border-white/10 space-y-3">
-        <label className="text-xs font-mono font-bold uppercase tracking-wider text-slate-300 block">
+        <label className="text-xs font-mono font-bold uppercase tracking-wider text-[#D9CACC] block">
           Global Accent Palette Token
         </label>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#B09EA1]">
           Select an architectural accent color preset. All tokens are WCAG AA contrast calibrated for high readability.
         </p>
 
@@ -138,21 +138,21 @@ export const AppearanceSettingsForm: React.FC<AppearanceSettingsFormProps> = ({
                 onClick={() => onChange('accent_color', preset.id as any)}
                 className={`p-4 rounded-xl border cursor-pointer transition-all duration-200 flex items-start gap-3 ${
                   isSelected
-                    ? `bg-[#0E131F] ${preset.borderClass} ring-1 ${preset.ringColor}`
-                    : 'bg-[#080B11] border-white/10 hover:border-white/20'
+                    ? `bg-[#140A0C] ${preset.borderClass} ring-1 ${preset.ringColor}`
+                    : 'bg-[#080506] border-white/10 hover:border-white/20'
                 }`}
               >
                 <div className={`w-5 h-5 rounded-full ${preset.primaryBg} shrink-0 mt-0.5 shadow-md`} />
                 <div className="space-y-1 flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold text-slate-200 font-mono">
+                    <span className="text-xs font-bold text-[#EDE3E4] font-mono">
                       {preset.label}
                     </span>
                     {isSelected && (
-                      <span className="text-[10px] font-mono text-amber-400 font-bold">✓ Selected</span>
+                      <span className="text-[10px] font-mono text-[#FF2E4D] font-bold">✓ Selected</span>
                     )}
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-relaxed">
+                  <p className="text-[11px] text-[#B09EA1] leading-relaxed">
                     {preset.description}
                   </p>
                 </div>

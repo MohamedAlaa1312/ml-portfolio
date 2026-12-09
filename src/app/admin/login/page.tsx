@@ -90,25 +90,25 @@ function LoginFormContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080B11] flex items-center justify-center p-4 sm:p-6 text-slate-100 selection:bg-amber-500/30 selection:text-amber-200">
+    <div className="min-h-screen bg-[#080506] flex items-center justify-center p-4 sm:p-6 text-[#F6EFEF] selection:bg-[#E01B3C]/30 selection:text-[#FFD9DE]">
       {/* Ambient background lighting */}
-      <div className="absolute w-96 h-96 bg-amber-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute w-96 h-96 bg-[#E01B3C]/5 rounded-full blur-3xl pointer-events-none" />
 
-      <div className="w-full max-w-md bg-[#0D111A] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative z-10">
+      <div className="w-full max-w-md bg-[#170D10] border border-white/10 rounded-2xl p-6 sm:p-8 shadow-2xl relative z-10">
         {/* Header with Monogram */}
         <div className="mb-6 text-center">
-          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 mx-auto flex items-center justify-center font-bold text-black text-xl mb-3 shadow-lg shadow-amber-500/20">
+          <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#E01B3C] to-[#4A0F14] mx-auto flex items-center justify-center font-bold text-black text-xl mb-3 shadow-lg shadow-[#E01B3C]/20">
             MK
           </div>
           <div className="flex items-center justify-center gap-2 mb-1">
-            <span className="text-xs font-mono text-amber-500/90 uppercase tracking-wider">
+            <span className="text-xs font-mono text-[#E01B3C]/90 uppercase tracking-wider">
               MK Admin Control
             </span>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-100">
+          <h1 className="text-2xl font-bold tracking-tight text-[#F6EFEF]">
             Welcome Back
           </h1>
-          <p className="text-xs text-slate-400 mt-1 font-mono">
+          <p className="text-xs text-[#B09EA1] mt-1 font-mono">
             Sign in to your admin account
           </p>
         </div>
@@ -128,7 +128,7 @@ function LoginFormContent() {
           <div>
             <label
               htmlFor="admin-email"
-              className="block text-xs font-mono text-slate-300 mb-1.5"
+              className="block text-xs font-mono text-[#D9CACC] mb-1.5"
             >
               Email address
             </label>
@@ -140,7 +140,7 @@ function LoginFormContent() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@example.com"
-              className="w-full px-4 py-3 rounded-xl bg-[#131926] border border-white/10 text-slate-100 text-sm focus-ring transition-colors placeholder:text-slate-500 min-h-[44px]"
+              className="w-full px-4 py-3 rounded-xl bg-[#201014] border border-white/10 text-[#F6EFEF] text-sm focus-ring transition-colors placeholder:text-[#A08E92] min-h-[44px]"
             />
           </div>
 
@@ -148,7 +148,7 @@ function LoginFormContent() {
             <div className="flex items-center justify-between mb-1.5">
               <label
                 htmlFor="admin-password"
-                className="block text-xs font-mono text-slate-300"
+                className="block text-xs font-mono text-[#D9CACC]"
               >
                 Password
               </label>
@@ -162,13 +162,13 @@ function LoginFormContent() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 pr-11 rounded-xl bg-[#131926] border border-white/10 text-slate-100 text-sm focus-ring transition-colors placeholder:text-slate-500 min-h-[44px]"
+                className="w-full px-4 py-3 pr-11 rounded-xl bg-[#201014] border border-white/10 text-[#F6EFEF] text-sm focus-ring transition-colors placeholder:text-[#A08E92] min-h-[44px]"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 aria-label={showPassword ? 'Hide password' : 'Show password'}
-                className="absolute right-3 p-1 text-slate-400 hover:text-slate-200 focus-ring rounded text-sm cursor-pointer"
+                className="absolute right-3 p-1 text-[#B09EA1] hover:text-[#EDE3E4] focus-ring rounded text-sm cursor-pointer"
               >
                 {showPassword ? '🙈' : '👁️'}
               </button>
@@ -182,12 +182,12 @@ function LoginFormContent() {
                 type="checkbox"
                 checked={rememberMe}
                 onChange={(e) => setRememberMe(e.target.checked)}
-                className="w-4 h-4 rounded bg-[#131926] border border-white/20 text-amber-500 focus:ring-amber-500/20 focus:ring-offset-0 cursor-pointer"
+                className="w-4 h-4 rounded bg-[#201014] border border-white/20 text-[#E01B3C] focus:ring-[#E01B3C]/20 focus:ring-offset-0 cursor-pointer"
               />
-              <span className="text-xs font-mono text-slate-400">Remember me</span>
+              <span className="text-xs font-mono text-[#B09EA1]">Remember me</span>
             </label>
 
-            <span className="text-[11px] font-mono text-slate-500">
+            <span className="text-[11px] font-mono text-[#A08E92]">
               Session Secured
             </span>
           </div>
@@ -207,7 +207,7 @@ function LoginFormContent() {
         <div className="mt-6 text-center border-t border-white/5 pt-5">
           <Link
             href="/"
-            className="text-xs font-mono text-slate-400 hover:text-amber-400 transition-colors focus-ring rounded py-1 px-2"
+            className="text-xs font-mono text-[#B09EA1] hover:text-[#FF2E4D] transition-colors focus-ring rounded py-1 px-2"
           >
             ← Return to Public Portfolio
           </Link>
@@ -219,7 +219,7 @@ function LoginFormContent() {
 
 export default function AdminLoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#080B11]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#080506]" />}>
       <LoginFormContent />
     </Suspense>
   );

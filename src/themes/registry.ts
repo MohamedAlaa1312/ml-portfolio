@@ -1,8 +1,6 @@
 import type { ThemeDefinition, ThemeValidationResult } from './types';
 import { defaultTheme } from './definitions/default.theme';
-import { modernEditorialTheme } from './modern-editorial';
-import { precisionDarkTheme } from './precision-dark';
-import { structuredMonochromeTheme } from './structured-monochrome';
+import { auroraBlueTheme } from './aurora-blue';
 
 /**
  * ==============================================================================
@@ -114,20 +112,15 @@ export function validateThemeContract(theme: unknown): ThemeValidationResult {
  */
 class ThemeRegistryManager {
   private themes: Map<string, ThemeDefinition> = new Map();
-  private defaultThemeId: string = 'modern-developer';
+  private defaultThemeId: string = 'aurora-blue';
 
   constructor() {
     // Automatically register the baseline/default theme
     this.register(defaultTheme);
 
-    // Register Theme 1: Modern Technical Editorial (Phase 19)
-    this.register(modernEditorialTheme);
+    // Register Theme 4: Aurora Blue (restyle requested by the owner)
+    this.register(auroraBlueTheme);
 
-    // Register Theme 2: Precision Dark Portfolio (Phase 20)
-    this.register(precisionDarkTheme);
-
-    // Register Theme 3: Structured Monochrome (Phase 21)
-    this.register(structuredMonochromeTheme);
   }
 
   /**

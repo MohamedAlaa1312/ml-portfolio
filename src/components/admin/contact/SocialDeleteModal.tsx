@@ -57,20 +57,20 @@ export const SocialDeleteModal: React.FC<SocialDeleteModalProps> = ({
       aria-labelledby="delete-social-title"
     >
       <div className="w-full max-w-md">
-        <Card variant="standard" className="bg-[#0D111A] border-red-500/20 shadow-2xl overflow-hidden">
+        <Card variant="standard" className="bg-[#170D10] border-red-500/20 shadow-2xl overflow-hidden">
           <CardHeader className="p-5 border-b border-white/10 flex flex-row items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 rounded-lg bg-red-500/10 border border-red-500/20 flex items-center justify-center text-base text-red-400">
                 🗑️
               </div>
-              <CardTitle id="delete-social-title" className="text-base font-bold text-slate-100">
+              <CardTitle id="delete-social-title" className="text-base font-bold text-[#F6EFEF]">
                 Delete Social Link
               </CardTitle>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="text-slate-400 hover:text-slate-200 transition-colors p-1.5 rounded-lg hover:bg-white/5 focus-ring"
+              className="text-[#B09EA1] hover:text-[#EDE3E4] transition-colors p-1.5 rounded-lg hover:bg-white/5 focus-ring"
               aria-label="Close dialog"
             >
               ✕
@@ -87,12 +87,12 @@ export const SocialDeleteModal: React.FC<SocialDeleteModalProps> = ({
               </div>
             )}
 
-            <p className="text-sm text-slate-300 leading-relaxed">
+            <p className="text-sm text-[#D9CACC] leading-relaxed">
               Are you sure you want to permanently delete{' '}
-              <span className="font-semibold text-amber-400">&ldquo;{itemTitle}&rdquo;</span>?
+              <span className="font-semibold text-[#FF2E4D]">&ldquo;{itemTitle}&rdquo;</span>?
             </p>
 
-            <p className="text-xs text-slate-400 font-mono leading-relaxed bg-[#131926] p-3 rounded-xl border border-white/5">
+            <p className="text-xs text-[#B09EA1] font-mono leading-relaxed bg-[#201014] p-3 rounded-xl border border-white/5">
               ⚠️ This will remove the link from both the Contact section and the Hero section across the public portfolio.
             </p>
 

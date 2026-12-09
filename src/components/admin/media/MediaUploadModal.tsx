@@ -134,17 +134,17 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-[#0D111A] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-slate-100"
+        className="relative w-full max-w-xl bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F6EFEF]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080B11]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080506]/50">
           <div className="flex items-center gap-3">
             <span className="text-xl">📤</span>
             <div>
-              <h3 id="upload-modal-title" className="text-base font-bold text-slate-100">
+              <h3 id="upload-modal-title" className="text-base font-bold text-[#F6EFEF]">
                 Upload Media Asset
               </h3>
-              <p className="text-xs font-mono text-slate-400">
+              <p className="text-xs font-mono text-[#B09EA1]">
                 Add an image or document to the centralized media library
               </p>
             </div>
@@ -153,7 +153,7 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-slate-400 hover:text-slate-100 p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
+            className="text-[#B09EA1] hover:text-[#F6EFEF] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
           >
             ✕
           </button>
@@ -172,8 +172,8 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-3 ${
               isDragOver
-                ? 'border-amber-500 bg-amber-500/10'
-                : 'border-white/15 bg-[#080B11]/60 hover:border-amber-500/40 hover:bg-[#080B11]'
+                ? 'border-[#E01B3C] bg-[#E01B3C]/10'
+                : 'border-white/15 bg-[#080506]/60 hover:border-[#E01B3C]/40 hover:bg-[#080506]'
             }`}
           >
             <input
@@ -194,18 +194,18 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             ) : selectedFile ? (
               <div className="space-y-1">
                 <span className="text-4xl">📄</span>
-                <p className="text-xs font-mono text-slate-200 font-semibold">{selectedFile.name}</p>
-                <p className="text-[11px] font-mono text-slate-400">
+                <p className="text-xs font-mono text-[#EDE3E4] font-semibold">{selectedFile.name}</p>
+                <p className="text-[11px] font-mono text-[#B09EA1]">
                   {(selectedFile.size / 1024).toFixed(1)} KB
                 </p>
               </div>
             ) : (
               <div className="space-y-2">
                 <span className="text-4xl block">☁️</span>
-                <p className="text-sm font-semibold text-slate-200">
-                  Drag and drop file here, or <span className="text-amber-400 underline">browse</span>
+                <p className="text-sm font-semibold text-[#EDE3E4]">
+                  Drag and drop file here, or <span className="text-[#FF2E4D] underline">browse</span>
                 </p>
-                <p className="text-xs font-mono text-slate-400">
+                <p className="text-xs font-mono text-[#B09EA1]">
                   Images (JPG, PNG, WebP up to 5MB) • Documents (PDF up to 10MB)
                 </p>
               </div>

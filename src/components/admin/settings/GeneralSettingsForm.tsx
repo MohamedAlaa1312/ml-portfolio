@@ -20,11 +20,11 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
   return (
     <div className="space-y-6">
       {/* Informational Banner on Source-of-Truth Separation */}
-      <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-300 space-y-1">
+      <div className="p-4 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-xs text-[#FF2E4D] space-y-1">
         <div className="flex items-center gap-2 font-bold font-mono">
           <span>ℹ️</span> Single Source of Truth
         </div>
-        <p className="text-[11px] text-amber-200/90 leading-relaxed">
+        <p className="text-[11px] text-[#FFD9DE]/90 leading-relaxed">
           Personal identity fields (such as your personal name, professional headline, biography, and profile headshot) are authoritatively owned by{' '}
           <strong className="underline">Profile CMS</strong>. This section configures global website-level branding and metadata.
         </p>
@@ -83,19 +83,19 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
 
       {/* Global Media Assets Section */}
       <div className="pt-6 border-t border-white/10 space-y-4">
-        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
+        <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF2E4D]">
           Global Media References
         </h3>
-        <p className="text-xs text-slate-400">
+        <p className="text-xs text-[#B09EA1]">
           Select assets from your centralized Media Library. Removing a reference here will not delete the file from the media library.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {/* 1. Brand Logo */}
-          <div className="p-4 rounded-xl bg-[#080B11] border border-white/10 flex flex-col justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[#080506] border border-white/10 flex flex-col justify-between gap-3">
             <div className="space-y-2">
-              <span className="text-xs font-mono font-bold text-slate-200 block">Brand Logo</span>
-              <p className="text-[11px] text-slate-400">
+              <span className="text-xs font-mono font-bold text-[#EDE3E4] block">Brand Logo</span>
+              <p className="text-[11px] text-[#B09EA1]">
                 Custom graphic displayed in the website header. If unconfigured, the MK monogram is used.
               </p>
               {settings.logo_url ? (
@@ -107,13 +107,13 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
                     className="w-10 h-10 object-contain rounded border border-white/10"
                   />
                   <div className="truncate flex-1">
-                    <span className="text-[11px] font-mono text-slate-300 truncate block">
+                    <span className="text-[11px] font-mono text-[#D9CACC] truncate block">
                       {settings.logo_url.split('/').pop()}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-slate-500 font-mono">
+                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-[#A08E92] font-mono">
                   No custom logo selected
                 </div>
               )}
@@ -147,10 +147,10 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
           </div>
 
           {/* 2. Browser Favicon */}
-          <div className="p-4 rounded-xl bg-[#080B11] border border-white/10 flex flex-col justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[#080506] border border-white/10 flex flex-col justify-between gap-3">
             <div className="space-y-2">
-              <span className="text-xs font-mono font-bold text-slate-200 block">Browser Favicon</span>
-              <p className="text-[11px] text-slate-400">
+              <span className="text-xs font-mono font-bold text-[#EDE3E4] block">Browser Favicon</span>
+              <p className="text-[11px] text-[#B09EA1]">
                 Tab icon displayed by web browsers (ICO, PNG, or SVG).
               </p>
               {settings.favicon_url ? (
@@ -162,13 +162,13 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
                     className="w-8 h-8 object-contain rounded border border-white/10"
                   />
                   <div className="truncate flex-1">
-                    <span className="text-[11px] font-mono text-slate-300 truncate block">
+                    <span className="text-[11px] font-mono text-[#D9CACC] truncate block">
                       {settings.favicon_url.split('/').pop()}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-slate-500 font-mono">
+                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-[#A08E92] font-mono">
                   Default favicon.ico
                 </div>
               )}
@@ -202,23 +202,23 @@ export const GeneralSettingsForm: React.FC<GeneralSettingsFormProps> = ({
           </div>
 
           {/* 3. Resume / Curriculum Vitae */}
-          <div className="p-4 rounded-xl bg-[#080B11] border border-white/10 flex flex-col justify-between gap-3">
+          <div className="p-4 rounded-xl bg-[#080506] border border-white/10 flex flex-col justify-between gap-3">
             <div className="space-y-2">
-              <span className="text-xs font-mono font-bold text-slate-200 block">Resume / CV Document</span>
-              <p className="text-[11px] text-slate-400">
+              <span className="text-xs font-mono font-bold text-[#EDE3E4] block">Resume / CV Document</span>
+              <p className="text-[11px] text-[#B09EA1]">
                 PDF document downloaded via the &ldquo;Download CV&rdquo; action on the public site.
               </p>
               {settings.resume_url ? (
                 <div className="flex items-center gap-3 p-2 rounded-lg bg-black/40 border border-white/5">
                   <span className="text-2xl">📄</span>
                   <div className="truncate flex-1">
-                    <span className="text-[11px] font-mono text-slate-300 truncate block">
+                    <span className="text-[11px] font-mono text-[#D9CACC] truncate block">
                       {settings.resume_url.split('/').pop()}
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-slate-500 font-mono">
+                <div className="h-12 border border-dashed border-white/10 rounded-lg flex items-center justify-center text-[11px] text-[#A08E92] font-mono">
                   No resume linked
                 </div>
               )}
