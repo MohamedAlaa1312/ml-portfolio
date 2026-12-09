@@ -29,40 +29,19 @@ const PORTRAIT_MASK: React.CSSProperties = {
 };
 
 /**
- * The display name as one continuous line, bent on a shallow arc. Each letter
- * is nudged along a parabola so the baseline curves the way the reference does.
+ * The display name as one continuous line on a flat baseline. It is kept as a
+ * single nowrap line so the blurred copy painted above the portrait lines up
+ * with the crisp one underneath.
  */
-const NameArc: React.FC<{ text: string }> = ({ text }) => {
-  const chars = Array.from(text);
-  const last = Math.max(chars.length - 1, 1);
-  return (
-    <span className="block whitespace-nowrap">
-      {chars.map((char, index) => {
-        const t = (index / last) * 2 - 1;
-        const lift = -(1 - t * t) * 16;
-        return (
-          <span
-            key={`${char}-${index}`}
-            className="inline-block"
-            style={{ transform: `translateY(${lift}px)` }}
-          >
-            {char === ' ' ? '\u00A0' : char}
-          </span>
-        );
-      })}
-    </span>
-  );
-};
+const NameLine: React.FC<{ text: string }> = ({ text }) => (
+  <span className="block whitespace-nowrap">{text}</span>
+);
 
 export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const name = settings?.name || 'Mohamed Alaa';
   const role = settings?.professional_title || 'Machine Learning Engineer';
   const titleLine = (settings?.hero_title || name).toUpperCase();
   const roleLine = role.toUpperCase();
-  // Split at the last word so the dash lands where the portrait stands.
-  const roleWords = roleLine.trim().split(/\s+/);
-  const roleLead = roleWords.length > 1 ? roleWords.slice(0, -1).join(' ') : '';
-  const roleTail = roleWords.length > 1 ? roleWords[roleWords.length - 1] : roleLine;
   const titleWords = titleLine.split(/\s+/).filter(Boolean);
   const summary = content?.summary || settings?.bio || '';
   const cmsPortrait = settings?.profile_image_url || settings?.profile_image || '/images/profile.jpg';
@@ -132,33 +111,33 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                 some point in the cycle. */}
             <span className="relative hidden sm:block">
               <span className="block" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
-                <NameArc text={titleLine} />
+                <NameLine text={titleLine} />
               </span>
               <span
                 aria-hidden="true"
                 className="hero-name-blur pointer-events-none absolute inset-0 z-20"
               >
                 <span className="block" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
-                  <NameArc text={titleLine} />
+                  <NameLine text={titleLine} />
                 </span>
               </span>
             </span>
           </span>
           <span
             data-hero="role"
-            className="relative z-30 mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
+            className="relative mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
           >
-            {/* Phones read the title in full above the portrait. From sm up the
-                portrait sits in the middle of this line, so the title is split
-                around it with a dash centred on the figure: the gap reads as
-                deliberate instead of clipping the words behind his body. */}
-            <span className="sm:hidden">{roleLine}</span>
-            <span className="hidden sm:grid sm:grid-cols-[1fr_230px_1fr] sm:items-center">
-              <span className="pr-4 text-right">{roleLead}</span>
-              <span aria-hidden="true" className="flex items-center justify-center">
-                <span className="h-px w-20 bg-white/50" />
+            {/* Same treatment as the name: one continuous line, with the
+                stretch his body covers repeated as a faint blurred copy above
+                the portrait, so both lines read as one system. */}
+            <span className="relative block">
+              <span className="block">{roleLine}</span>
+              <span
+                aria-hidden="true"
+                className="hero-role-blur pointer-events-none absolute inset-0 z-20 hidden sm:block"
+              >
+                {roleLine}
               </span>
-              <span className="pl-4 text-left">{roleTail}</span>
             </span>
           </span>
         </h1>
