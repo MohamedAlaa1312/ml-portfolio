@@ -84,7 +84,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
         <div
           style={{ transform: `translate3d(${drift.x * 12}px, ${drift.y * 8}px, 0)` }}
-          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-auto sm:bottom-0 sm:mt-0 sm:items-end"
+          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-auto sm:-bottom-8 sm:mt-0 sm:items-end"
         >
           <div className="relative">
             <div
