@@ -123,18 +123,18 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         s.vel *= -0.35;
       }
 
-      const drop = Math.max(0, s.len * Math.cos(s.angle));
+      // One rigid chain: the strap runs from the pinned clip at the top to the
+      // card's clip point, and the card hangs along that same line. The strap
+      // and the card share one angle and one length, so they can never separate.
       const side = s.len * Math.sin(s.angle);
-      if (strapBoxRef.current) strapBoxRef.current.style.height = `${drop.toFixed(1)}px`;
-      if (strapInnerRef.current) {
-        strapInnerRef.current.style.transform = `translateX(-50%) rotate(${s.angle.toFixed(4)}rad)`;
-        // The webbing narrows as it stretches, the way real fabric does.
-        strapInnerRef.current.style.width = `${Math.max(20, 30 - (s.len - REST_LEN) * 0.028).toFixed(1)}px`;
+      const drop = s.len * Math.cos(s.angle);
+      if (strapBoxRef.current) {
+        strapBoxRef.current.style.height = `${s.len.toFixed(1)}px`;
+        strapBoxRef.current.style.transform = `translateX(-50%) rotate(${s.angle.toFixed(4)}rad)`;
+        strapBoxRef.current.style.width = `${Math.max(20, 30 - (s.len - REST_LEN) * 0.028).toFixed(1)}px`;
       }
       if (cardRef.current) {
-        cardRef.current.style.transform = `translateX(${side.toFixed(1)}px) rotate(${s.angle.toFixed(4)}rad)`;
-        cardRef.current.style.setProperty('--strap-shift', `${(side * 0.6).toFixed(1)}px`);
-        cardRef.current.style.setProperty('--strap-angle', `${(s.angle * 0.42).toFixed(4)}rad`);
+        cardRef.current.style.transform = `translate(-50%, 0) translate(${side.toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${s.angle.toFixed(4)}rad)`;
         cardRef.current.style.setProperty('--sheen', `${(50 + s.angle * 110).toFixed(1)}%`);
         cardRef.current.style.setProperty('--tilt', `${(s.angle * 3.2).toFixed(2)}px`);
       }
@@ -286,8 +286,8 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
             <div
               ref={cardRef}
               data-mono-card
-              className="relative w-full origin-top cursor-grab touch-pan-y will-change-transform active:cursor-grabbing"
-              style={{ transformOrigin: '50% 0%' }}
+              className="absolute left-1/2 top-0 w-full origin-top cursor-grab touch-pan-y will-change-transform active:cursor-grabbing"
+              style={{ transformOrigin: '50% 0%', transform: 'translate(-50%, 0)' }}
             >
               {/* metal grip: barrel, jaw and rivet, biting the punch slot */}
               <div aria-hidden="true" className="relative z-10 mx-auto -mt-1 flex h-[30px] w-[42px] flex-col items-center">
