@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
+import { buildSectionNavLinks } from '@/lib/nav-links';
+import { getInitials } from '@/lib/initials';
 
 import type { Section } from '@/lib/supabase/types';
 
@@ -18,7 +20,7 @@ interface NavbarProps {
 export const Navbar: React.FC<NavbarProps> = ({
   name = 'Mohamed Alaa',
   role = 'Machine Learning Engineer',
-  resumeUrl = '/documents/resume.pdf',
+  resumeUrl,
   logoUrl,
   siteName,
   sections,
@@ -37,37 +39,10 @@ export const Navbar: React.FC<NavbarProps> = ({
   }, [mobileMenuOpen]);
 
   // Dynamic Navigation Resolution (Requirement 25, 26, 27)
-  const defaultNavLinks = [
-    { label: 'Home', href: '#hero' },
-    { label: 'About', href: '#about' },
-    { label: 'Experience', href: '#experience' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Certifications', href: '#certifications' },
-    { label: 'Contact', href: '#contact' },
-  ];
-
-  const navLinks =
-    sections && sections.length > 0
-      ? sections
-          .filter((s) => s.enabled && s.status === 'published')
-          .sort((a, b) => a.display_order - b.display_order)
-          .map((s) => {
-            let label = s.title;
-            if (s.type === 'hero') label = 'Home';
-            else if (s.type === 'about') label = 'About';
-            else if (s.type === 'experience') label = 'Experience';
-            else if (s.type === 'skills') label = 'Skills';
-            else if (s.type === 'projects') label = 'Projects';
-            else if (s.type === 'certifications') label = 'Certifications';
-            else if (s.type === 'contact') label = 'Contact';
-
-            return {
-              label,
-              href: `#${s.slug || s.type}`,
-            };
-          })
-      : defaultNavLinks;
+  const navLinks = buildSectionNavLinks(sections);
+  const resumeOpensInNewTab = Boolean(
+    resumeUrl && (/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf'))
+  );
 
   return (
     <header className="sticky top-0 z-50 backdrop-blur-md bg-[#080B11]/90 border-b border-white/10 transition-all">
@@ -87,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
           ) : (
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center font-bold text-black text-lg shadow-lg shadow-amber-500/20 group-hover:scale-105 transition-transform">
-              MK
+              {getInitials(name)}
             </div>
           )}
           <div className="text-left">
@@ -118,16 +93,18 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Header Actions */}
         <div className="hidden sm:flex items-center gap-4">
-          <a
-            href={resumeUrl || '#contact'}
-            target={resumeUrl?.startsWith('http') || resumeUrl?.endsWith('.pdf') ? '_blank' : '_self'}
-            rel="noopener noreferrer"
-            className="focus-ring rounded-xl"
-          >
-            <Button variant="outline" size="sm" className="font-mono text-xs min-h-[40px]">
+          {resumeUrl && (
+            <ButtonLink
+              href={resumeUrl}
+              target={resumeOpensInNewTab ? '_blank' : undefined}
+              rel={resumeOpensInNewTab ? 'noopener noreferrer' : undefined}
+              variant="outline"
+              size="sm"
+              className="font-mono text-xs min-h-[40px]"
+            >
               Download CV ↓
-            </Button>
-          </a>
+            </ButtonLink>
+          )}
         </div>
 
         {/* Mobile Hamburger Button */}
@@ -165,19 +142,21 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             ))}
           </nav>
-          <div className="pt-2">
-            <a
-              href={resumeUrl || '#contact'}
-              target={resumeUrl?.startsWith('http') || resumeUrl?.endsWith('.pdf') ? '_blank' : '_self'}
-              rel="noopener noreferrer"
-              className="block w-full focus-ring rounded-xl"
-              onClick={() => setMobileMenuOpen(false)}
-            >
-              <Button variant="primary" size="md" className="w-full text-xs font-mono min-h-[44px]">
+          {resumeUrl && (
+            <div className="pt-2">
+              <ButtonLink
+                href={resumeUrl}
+                target={resumeOpensInNewTab ? '_blank' : undefined}
+                rel={resumeOpensInNewTab ? 'noopener noreferrer' : undefined}
+                variant="primary"
+                size="md"
+                className="w-full text-xs font-mono min-h-[44px]"
+                onClick={() => setMobileMenuOpen(false)}
+              >
                 Download CV ↓
-              </Button>
-            </a>
-          </div>
+              </ButtonLink>
+            </div>
+          )}
         </div>
       )}
     </header>

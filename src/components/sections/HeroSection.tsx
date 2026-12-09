@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { Button } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/ButtonLink';
 import { Badge } from '@/components/ui/Badge';
 import { TextLink } from '@/components/ui/TextLink';
 import { parseSocialLinks } from '@/lib/social-utils';
@@ -79,16 +79,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ content, settings }) =
 
           {/* Action CTAs */}
           <div className="flex items-center gap-4 pt-2">
-            <a href={primaryCta.anchor} className="focus-ring rounded-xl">
-              <Button variant="primary" size="md" className="font-semibold text-xs font-mono tracking-wide min-h-[44px]">
-                {primaryCta.label}
-              </Button>
-            </a>
-            <a href={secondaryCta.anchor} className="focus-ring rounded-xl">
-              <Button variant="outline" size="md" className="text-xs font-mono tracking-wide min-h-[44px]">
-                {secondaryCta.label}
-              </Button>
-            </a>
+            <ButtonLink
+              href={primaryCta.anchor}
+              variant="primary"
+              size="md"
+              className="font-semibold text-xs font-mono tracking-wide min-h-[44px]"
+            >
+              {primaryCta.label}
+            </ButtonLink>
+            <ButtonLink
+              href={secondaryCta.anchor}
+              variant="outline"
+              size="md"
+              className="text-xs font-mono tracking-wide min-h-[44px]"
+            >
+              {secondaryCta.label}
+            </ButtonLink>
           </div>
 
           {/* CMS-Driven Dynamic Social Links */}
@@ -159,16 +165,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ content, settings }) =
 
         {/* 5. Action CTAs */}
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2 w-full max-w-xs sm:max-w-sm">
-          <a href={primaryCta.anchor} className="w-full sm:w-auto flex-1 focus-ring rounded-xl">
-            <Button variant="primary" size="md" className="w-full font-semibold text-xs font-mono tracking-wide min-h-[44px]">
-              {primaryCta.label}
-            </Button>
-          </a>
-          <a href={secondaryCta.anchor} className="w-full sm:w-auto flex-1 focus-ring rounded-xl">
-            <Button variant="outline" size="md" className="w-full text-xs font-mono tracking-wide min-h-[44px]">
-              {secondaryCta.label}
-            </Button>
-          </a>
+          <ButtonLink
+            href={primaryCta.anchor}
+            variant="primary"
+            size="md"
+            className="w-full sm:w-auto flex-1 font-semibold text-xs font-mono tracking-wide min-h-[44px]"
+          >
+            {primaryCta.label}
+          </ButtonLink>
+          <ButtonLink
+            href={secondaryCta.anchor}
+            variant="outline"
+            size="md"
+            className="w-full sm:w-auto flex-1 text-xs font-mono tracking-wide min-h-[44px]"
+          >
+            {secondaryCta.label}
+          </ButtonLink>
         </div>
 
         {/* 6. CMS-Driven Dynamic Social Links */}
