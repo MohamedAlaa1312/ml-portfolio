@@ -114,6 +114,16 @@ class ThemeRegistryManager {
   private themes: Map<string, ThemeDefinition> = new Map();
   private defaultThemeId: string = 'aurora-blue';
 
+  /**
+   * Theme ids that older site settings still store. They resolve to the theme
+   * that replaced them, so an existing saved choice keeps working and renders
+   * the current design instead of resurrecting a retired component set.
+   */
+  private legacyAliases: Record<string, string> = {
+    default: 'aurora-blue',
+    'modern-developer': 'aurora-blue',
+  };
+
   constructor() {
     // Automatically register the baseline/default theme
     this.register(defaultTheme);
@@ -150,13 +160,7 @@ class ThemeRegistryManager {
    */
   public get(id: string): ThemeDefinition | undefined {
     if (!id) return undefined;
-    const normalized = id.toLowerCase().trim();
-
-    // Support 'default' alias pointing to baseline theme
-    if (normalized === 'default') {
-      return this.themes.get(this.defaultThemeId);
-    }
-
+    const normalized = this.legacyAliases[id.toLowerCase().trim()] || id.toLowerCase().trim();
     return this.themes.get(normalized);
   }
 

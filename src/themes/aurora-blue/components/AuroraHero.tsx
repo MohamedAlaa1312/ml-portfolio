@@ -63,7 +63,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       <div className="relative mx-auto w-full max-w-6xl">
         <h1
           style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}
-          className="relative z-0 text-center font-display font-extrabold uppercase tracking-tighter text-[#F6EFEF] text-[17vw] leading-[0.92] sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
+          className="relative z-0 text-center font-display font-extrabold uppercase tracking-tighter text-[#F6EFEF] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
           <span className="block">
             {titleWords.map((word, index) => (
               <React.Fragment key={`${word}-${index}`}>
@@ -84,13 +84,13 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
         <div
           style={{ transform: `translate3d(${drift.x * 12}px, ${drift.y * 8}px, 0)` }}
-          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-auto sm:-bottom-8 sm:mt-0 sm:items-end"
+          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-0 sm:mt-0 sm:items-start"
         >
           <div className="relative">
             <div
               aria-hidden="true"
               style={{ transform: `translate3d(${drift.x * -18}px, ${drift.y * -12}px, 0)` }}
-              className="neon-bloom absolute -inset-16 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,46,77,0.42),rgba(255,46,77,0.12)_45%,transparent_72%)] blur-3xl"
+              className="neon-bloom absolute -inset-x-24 -bottom-24 -top-16 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,46,77,0.58),rgba(255,46,77,0.2)_44%,transparent_76%)] blur-[64px]"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -99,27 +99,33 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               width={627}
               height={1096}
               onError={() => setCutoutMissing(true)}
+              style={{
+                maskImage:
+                  'linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.42) 76%, transparent 94%)',
+                WebkitMaskImage:
+                  'linear-gradient(to bottom, #000 0%, #000 58%, rgba(0,0,0,0.42) 76%, transparent 94%)',
+              }}
               className={
                 cutoutMissing
-                  ? 'relative h-[31vh] max-h-[300px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(255,46,77,0.45)] sm:h-[30vh] sm:max-h-[360px]'
-                  : 'relative h-[50vh] max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[40vh] sm:max-h-[345px]'
+                  ? 'relative h-[52vh] max-h-[460px] w-auto object-cover object-top sm:h-[440px] sm:max-h-[440px]'
+                  : 'relative h-[56vh] max-h-[520px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[440px] sm:max-h-[440px]'
               }
             />
           </div>
         </div>
       </div>
 
-      <div className="relative z-20 mx-auto mt-10 w-full max-w-3xl text-center sm:mt-14">
+      <div className="relative z-20 mx-auto mt-8 w-full max-w-3xl text-center sm:mt-8">
         <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#C9B8BB]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E4D]" aria-hidden="true" />
           {badge}
         </p>
         {summary && (
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-[#C9B8BB] sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#C9B8BB] sm:text-base">
             {summary}
           </p>
         )}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#projects"
             className="rounded-full bg-[#B01227] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D2173A]"
@@ -141,7 +147,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
       <a
         href="#about"
-        className="relative z-20 mx-auto mt-12 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#A08E92] transition-colors hover:text-white"
+        className="relative z-20 mx-auto mt-9 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#A08E92] transition-colors hover:text-white"
       >
         Scroll
         <span aria-hidden="true">↓</span>
