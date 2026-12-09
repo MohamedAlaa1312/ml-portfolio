@@ -57,18 +57,24 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
 
     if (typeof IntersectionObserver === 'undefined') return;
 
-    const sectionObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (visible?.target.id) {
-          setActiveHref(`#${visible.target.id}`);
-        }
-      },
-      { rootMargin: '-45% 0px -45% 0px', threshold: [0, 0.25, 0.5, 1] }
-    );
+    // Active section = the last one whose top has passed the reading line, so the
+    // pill follows the section at the top of the viewport rather than whichever
+    // section happens to cover the most of it.
+    const syncActive = () => {
+      const line = window.innerHeight * 0.32;
+      let current = targets[0]?.id ? `#${targets[0].id}` : links[0]?.href;
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top - line <= 0) current = `#${target.id}`;
+      }
+      if (current) setActiveHref(current);
+    };
+
+    const sectionObserver = new IntersectionObserver(syncActive, {
+      threshold: [0, 0.1, 0.5, 1],
+    });
     targets.forEach((el) => sectionObserver.observe(el));
+    window.addEventListener('scroll', syncActive, { passive: true });
+    syncActive();
 
     const lightObserver = new IntersectionObserver(
       (entries) => {
@@ -85,6 +91,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
 
     return () => {
       sectionObserver.disconnect();
+      window.removeEventListener('scroll', syncActive);
       lightObserver.disconnect();
     };
   }, [links]);

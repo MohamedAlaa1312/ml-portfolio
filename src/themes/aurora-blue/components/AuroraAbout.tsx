@@ -21,7 +21,7 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
   const nameWords = name.split(/\s+/).filter(Boolean);
 
   return (
-    <section id="about" className="relative overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
+    <section id="about" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
       <Contour opacity={0.4} />
 
       <div className="relative mx-auto max-w-6xl">

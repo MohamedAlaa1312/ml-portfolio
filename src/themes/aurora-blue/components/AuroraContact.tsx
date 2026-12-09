@@ -47,7 +47,7 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
     'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-[#F6EFEF] placeholder:text-[#7A5C61] focus:border-[#FF2E4D] focus:outline-none';
 
   return (
-    <section id="contact" className="relative overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
+    <section id="contact" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
       <Contour opacity={0.4} />
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>

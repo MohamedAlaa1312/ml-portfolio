@@ -71,7 +71,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   return (
     <section
       id="hero"
-      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[linear-gradient(180deg,#2A0A0D_0%,#1A0709_38%,#0C0507_72%,#080506_100%)] px-4 pt-28 pb-16 sm:px-6"
+      className="relative isolate flex min-h-[100svh] flex-col justify-center overflow-hidden px-4 pt-28 pb-16 sm:px-6"
     >
       <Contour opacity={0.55} />
       <div

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import type { Project } from '@/lib/supabase/types';
 import { Button } from './Button';
 
@@ -16,6 +16,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
   onClose,
 }) => {
   const [activeImageIndex, setActiveImageIndex] = useState(0);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
 
   // Extract all photos (thumbnail + gallery)
   const photos = useMemo(() => {
@@ -67,9 +68,41 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
+    // Keyboard containment: move focus into the dialog, keep Tab inside it, and
+    // hand focus back to whatever opened it when it closes.
+    const opener = document.activeElement as HTMLElement | null;
+    const focusables = () =>
+      Array.from(
+        dialogRef.current?.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        ) || []
+      ).filter((element) => element.offsetParent !== null);
+
+    const focusFirst = () => focusables()[0]?.focus();
+    const frame = window.requestAnimationFrame(focusFirst);
+
+    const trapTab = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return;
+      const items = focusables();
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', trapTab);
+
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('keydown', trapTab);
+      window.cancelAnimationFrame(frame);
       document.body.style.overflow = originalOverflow;
+      opener?.focus?.();
     };
   }, [isOpen, onClose, handlePrev, handleNext]);
 
@@ -94,6 +127,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
       {/* Modal Dialog Card */}
       <div
+        ref={dialogRef}
         className="relative w-full max-w-4xl bg-[#0D1017] border border-white/15 rounded-2xl shadow-2xl overflow-hidden text-[#F6EFEF] max-h-[92vh] flex flex-col my-auto"
         onClick={(e) => e.stopPropagation()}
       >

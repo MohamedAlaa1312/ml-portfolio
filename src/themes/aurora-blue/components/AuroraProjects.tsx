@@ -29,7 +29,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
   return (
     <section
       id="projects"
-      className="relative bg-[#0C0507] px-4 py-24 text-[#F6EFEF] sm:px-6 sm:py-32"
+      className="relative px-4 py-20 text-[#F6EFEF] sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">

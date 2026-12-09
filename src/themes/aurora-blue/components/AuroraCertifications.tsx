@@ -44,7 +44,7 @@ export const AuroraCertifications: React.FC<ThemeCertificationsProps> = ({ conte
   const openImage = openCert ? imageOf(openCert) : '';
 
   return (
-    <section id="certifications" className="relative overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
+    <section id="certifications" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
       <Contour opacity={0.3} />
       <div className="relative mx-auto max-w-6xl">
         <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F6EFEF] sm:text-4xl">
@@ -94,7 +94,7 @@ export const AuroraCertifications: React.FC<ThemeCertificationsProps> = ({ conte
                         href={cert.credential_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-white/15 px-3 py-1.5 text-xs font-semibold text-[#F6EFEF] transition-colors hover:border-[#FF2E4D] hover:text-white"
+                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#B01227]/50 bg-[#B01227]/15 px-3 py-1.5 text-xs font-semibold text-[#FF2E4D] transition-colors hover:border-[#FF2E4D] hover:bg-[#B01227]/25 hover:text-white"
                       >
                         Verify
                         <span aria-hidden="true">↗</span>
