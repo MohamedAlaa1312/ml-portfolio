@@ -1,6 +1,7 @@
 import React from 'react';
 import type { ThemeFooterProps } from '../../types';
 import { parseSocialLinks } from '@/lib/social-utils';
+import Reveal from './Reveal';
 
 export const AuroraFooter: React.FC<ThemeFooterProps> = ({ name = 'Mohamed Alaa', role, siteSettings }) => {
   const settings = siteSettings ?? null;
@@ -9,7 +10,7 @@ export const AuroraFooter: React.FC<ThemeFooterProps> = ({ name = 'Mohamed Alaa'
 
   return (
     <footer className="border-t border-white/[0.06] px-4 py-10 sm:px-6">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
+      <Reveal className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
         <p className="text-xs text-[#A08E92]">
           © {year} {name}
           {role ? ` — ${role}` : ''}
@@ -30,7 +31,7 @@ export const AuroraFooter: React.FC<ThemeFooterProps> = ({ name = 'Mohamed Alaa'
             ))}
           </ul>
         )}
-      </div>
+      </Reveal>
     </footer>
   );
 };

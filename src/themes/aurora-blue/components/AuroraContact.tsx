@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import type { ThemeContactProps } from '../../types';
 import { parseSocialLinks } from '@/lib/social-utils';
 import Contour from './Contour';
+import Reveal from './Reveal';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -48,7 +49,7 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
   return (
     <section id="contact" className="relative overflow-hidden px-4 py-24 sm:px-6 sm:py-32">
       <Contour opacity={0.4} />
-      <div className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
+      <Reveal className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>
           <h2 className="font-display text-[12vw] font-extrabold uppercase leading-none tracking-tighter text-[#F6EFEF] sm:text-[6vw] lg:text-[4.5rem]">
             {content?.title || 'Contact'}
@@ -121,7 +122,7 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
             {status === 'error' && (error || 'Something went wrong.')}
           </p>
         </form>
-      </div>
+      </Reveal>
     </section>
   );
 };

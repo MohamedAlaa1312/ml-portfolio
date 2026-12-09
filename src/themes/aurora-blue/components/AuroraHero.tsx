@@ -84,7 +84,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
         <div
           style={{ transform: `translate3d(${drift.x * 12}px, ${drift.y * 8}px, 0)` }}
-          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-[0.5rem] sm:bottom-auto sm:mt-0 sm:items-start"
+          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-auto sm:bottom-0 sm:mt-0 sm:items-end"
         >
           <div className="relative">
             <div
@@ -102,14 +102,14 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               className={
                 cutoutMissing
                   ? 'relative h-[31vh] max-h-[300px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(255,46,77,0.45)] sm:h-[30vh] sm:max-h-[360px]'
-                  : 'relative h-[50vh] max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[41vh] sm:max-h-[375px]'
+                  : 'relative h-[50vh] max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[40vh] sm:max-h-[345px]'
               }
             />
           </div>
         </div>
       </div>
 
-      <div className="relative z-20 mx-auto mt-10 w-full max-w-3xl text-center">
+      <div className="relative z-20 mx-auto mt-10 w-full max-w-3xl text-center sm:mt-14">
         <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#C9B8BB]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E4D]" aria-hidden="true" />
           {badge}
