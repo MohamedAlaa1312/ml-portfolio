@@ -1,4 +1,6 @@
-import React from 'react';
+'use client';
+
+import React, { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 
 export interface ActivityItem {
@@ -11,6 +13,8 @@ export interface ActivityItem {
 
 interface AdminActivityListProps {
   items?: ActivityItem[];
+  /** How many entries to show before the "show all" control. */
+  initialCount?: number;
 }
 
 const typeIcons: Record<ActivityItem['type'], string> = {
@@ -53,7 +57,11 @@ const defaultActivities: ActivityItem[] = [
   },
 ];
 
-export const AdminActivityList: React.FC<AdminActivityListProps> = ({ items = defaultActivities }) => {
+export const AdminActivityList: React.FC<AdminActivityListProps> = ({ items = defaultActivities, initialCount = 5 }) => {
+  const [expanded, setExpanded] = useState(false);
+  const visible = expanded ? items : items.slice(0, initialCount);
+  const hiddenCount = Math.max(items.length - initialCount, 0);
+
   return (
     <Card variant="standard" className="bg-[#170D10] border-white/10">
       <CardHeader className="p-5 sm:p-6 pb-2 sm:pb-3 border-b border-white/5">
@@ -68,7 +76,7 @@ export const AdminActivityList: React.FC<AdminActivityListProps> = ({ items = de
       <CardContent className="p-5 sm:p-6 space-y-4">
         {items.length > 0 ? (
           <div className="space-y-3">
-            {items.map((item) => (
+            {visible.map((item) => (
               <div
                 key={item.id}
                 className="flex items-start justify-between gap-3 p-3 rounded-xl bg-[#201014] border border-white/5 hover:border-white/10 transition-colors"
@@ -93,6 +101,17 @@ export const AdminActivityList: React.FC<AdminActivityListProps> = ({ items = de
           <div className="py-8 text-center">
             <p className="text-xs font-mono text-[#A08E92]">No recent activity logged</p>
           </div>
+        )}
+
+        {hiddenCount > 0 && (
+          <button
+            type="button"
+            onClick={() => setExpanded((value) => !value)}
+            aria-expanded={expanded}
+            className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6EFEF] transition-colors hover:border-[#FF2E4D] hover:text-white"
+          >
+            {expanded ? 'Show less' : `Show all ${items.length}`}
+          </button>
         )}
       </CardContent>
     </Card>

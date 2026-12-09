@@ -92,6 +92,10 @@ const quickActions: QuickAction[] = [
 export const AdminQuickActions: React.FC = () => {
   const [activeModal, setActiveModal] = useState<QuickAction | null>(null);
 
+  const [actionsExpanded, setActionsExpanded] = useState(false);
+  const visibleActions = actionsExpanded ? quickActions : quickActions.slice(0, 6);
+  const hiddenActions = Math.max(quickActions.length - 6, 0);
+
   return (
     <>
       <Card variant="standard" className="bg-[#170D10] border-white/10">
@@ -105,7 +109,7 @@ export const AdminQuickActions: React.FC = () => {
         </CardHeader>
 
         <CardContent className="p-5 sm:p-6 space-y-3">
-          {quickActions.map((action) => {
+          {visibleActions.map((action) => {
             const content = (
               <div className="flex items-center justify-between w-full">
                 <div className="flex items-center gap-3 min-w-0">
@@ -151,6 +155,17 @@ export const AdminQuickActions: React.FC = () => {
               </button>
             );
           })}
+
+          {hiddenActions > 0 && (
+            <button
+              type="button"
+              onClick={() => setActionsExpanded((value) => !value)}
+              aria-expanded={actionsExpanded}
+              className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F6EFEF] transition-colors hover:border-[#FF2E4D] hover:text-white"
+            >
+              {actionsExpanded ? 'Show less' : `Show all ${quickActions.length}`}
+            </button>
+          )}
         </CardContent>
       </Card>
 
