@@ -230,11 +230,11 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* 1. Header Information */}
       <div className="border-b border-white/10 pb-4">
-        <h2 className="text-xl font-bold text-[#F6EFEF] flex items-center gap-2">
+        <h2 className="text-xl font-bold text-[var(--admin-text)] flex items-center gap-2">
           <span>📜</span>
           {initialData ? 'Edit Certification' : 'Create New Certification'}
         </h2>
-        <p className="text-xs text-[#B09EA1] mt-1">
+        <p className="text-xs text-[var(--admin-text-2)] mt-1">
           {initialData
             ? 'Update the certification details, credential reference, dates, and certificate image.'
             : 'Add an industry credential, machine learning specialization, or verified certificate.'}
@@ -244,8 +244,8 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
       {/* 2. Core Fields */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
-            Certification Name / Title <span className="text-[#FF2E4D]">*</span>
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
+            Certification Name / Title <span className="text-[var(--admin-accent)]">*</span>
           </label>
           <Input
             value={title}
@@ -260,8 +260,8 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
-            Issuing Organization <span className="text-[#FF2E4D]">*</span>
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
+            Issuing Organization <span className="text-[var(--admin-accent)]">*</span>
           </label>
           <Input
             value={issuer}
@@ -278,7 +278,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 
       {/* Quick Select Common Issuers */}
       <div>
-        <label className="block text-[11px] font-mono text-[#A08E92] mb-1">
+        <label className="block text-[11px] font-mono text-[var(--admin-muted)] mb-1">
           Quick-select Issuer:
         </label>
         <div className="flex flex-wrap gap-1.5">
@@ -289,8 +289,8 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
               onClick={() => handleFieldChange(setIssuer, org)}
               className={`px-2.5 py-1 rounded text-xs font-mono transition-colors cursor-pointer border ${
                 issuer === org
-                  ? 'border-[#E01B3C]/50 bg-[#E01B3C]/10 text-[#FF2E4D]'
-                  : 'border-white/10 bg-white/5 text-[#B09EA1] hover:border-white/20 hover:text-[#EDE3E4]'
+                  ? 'border-[rgb(var(--admin-accent-fill-rgb)/0.5)]0 bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] text-[var(--admin-accent)]'
+                  : 'border-white/10 bg-white/5 text-[var(--admin-text-2)] hover:border-white/20 hover:text-[var(--admin-text)]'
               }`}
             >
               + {org}
@@ -302,8 +302,8 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
       {/* 3. Dates */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
-            Issue Date <span className="text-[#FF2E4D]">*</span>
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
+            Issue Date <span className="text-[var(--admin-accent)]">*</span>
           </label>
           <Input
             type="date"
@@ -318,7 +318,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
             Expiration Date (Optional)
           </label>
           <Input
@@ -328,7 +328,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
             disabled={isLoading}
             className="w-full font-sans"
           />
-          <p className="text-[11px] text-[#A08E92] mt-1">
+          <p className="text-[11px] text-[var(--admin-muted)] mt-1">
             Leave blank if this certificate does not expire.
           </p>
           {errors.expirationDate && (
@@ -340,7 +340,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
       {/* 4. Credential ID & Verification URL */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
             Credential ID (Optional)
           </label>
           <Input
@@ -353,7 +353,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
             Verification URL (Optional)
           </label>
           <Input
@@ -371,7 +371,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 
       {/* 5. Description */}
       <div>
-        <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+        <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
           Description / Learned Competencies (Optional)
         </label>
         <Textarea
@@ -386,11 +386,11 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
 
       {/* 6. Certificate Media / Badge */}
       <div className="border-t border-white/10 pt-4">
-        <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+        <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
           Certificate Image / Badge (Optional)
         </label>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-center">
-          <div className="w-24 h-24 rounded-xl border border-white/10 bg-[#201014] overflow-hidden flex items-center justify-center shrink-0">
+          <div className="w-24 h-24 rounded-xl border border-white/10 bg-[var(--admin-surface-elev)] overflow-hidden flex items-center justify-center shrink-0">
             {imageUrl ? (
               <MediaFrame
                 src={imageUrl}
@@ -400,7 +400,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
                 className="w-full h-full rounded-none border-0"
               />
             ) : (
-              <span className="text-3xl text-[#7A5C61]">📜</span>
+              <span className="text-3xl text-[var(--admin-muted)]">📜</span>
             )}
           </div>
 
@@ -429,7 +429,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
                 size="sm"
                 onClick={() => setIsMediaSelectorOpen(true)}
                 disabled={isLoading || isUploadingMedia}
-                className="whitespace-nowrap border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10 font-mono text-xs"
+                className="whitespace-nowrap border-[rgb(var(--admin-accent-fill-rgb)/0.30)] text-[var(--admin-accent)] hover:bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] font-mono text-xs"
               >
                 📁 Select
               </Button>
@@ -463,7 +463,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
                 handleFieldChange(setImageUrl, m.public_url);
               }}
             />
-            <p className="text-[11px] text-[#A08E92]">
+            <p className="text-[11px] text-[var(--admin-muted)]">
               Supports JPEG, PNG, or WebP up to 5MB. Rendered as 1:1 badge preview.
             </p>
             {errors.imageUrl && (
@@ -476,7 +476,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
       {/* 7. Settings: Status, Order, Enabled */}
       <div className="border-t border-white/10 pt-4 grid grid-cols-1 sm:grid-cols-3 gap-4 items-center">
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
             Publication Status
           </label>
           <Select
@@ -488,7 +488,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-mono text-[#B09EA1] uppercase tracking-wider mb-1.5">
+          <label className="block text-xs font-mono text-[var(--admin-text-2)] uppercase tracking-wider mb-1.5">
             Display Order
           </label>
           <Input
@@ -508,11 +508,11 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
             checked={enabled}
             onChange={(e) => handleFieldChange(setEnabled, e.target.checked)}
             disabled={isLoading}
-            className="w-4 h-4 rounded border-white/20 bg-[#201014] text-[#E01B3C] focus:ring-[#E01B3C]/30 cursor-pointer"
+            className="w-4 h-4 rounded border-white/20 bg-[var(--admin-surface-elev)] text-[var(--admin-accent-fill)] focus:ring-[rgb(var(--admin-accent-fill-rgb)/0.30)] cursor-pointer"
           />
           <label
             htmlFor="cert-enabled-toggle"
-            className="text-xs font-mono text-[#D9CACC] select-none cursor-pointer"
+            className="text-xs font-mono text-[var(--admin-text-2)] select-none cursor-pointer"
           >
             Enabled on Public Portfolio
           </label>
@@ -533,7 +533,7 @@ export const CertificationForm: React.FC<CertificationFormProps> = ({
           type="submit"
           variant="primary"
           disabled={isLoading || isUploadingMedia}
-          className="bg-[#E01B3C] hover:bg-[#FF2E4D] text-[#0C0507] font-bold"
+          className="bg-[var(--admin-accent-fill)] hover:bg-[var(--admin-accent)] text-[var(--admin-surface)] font-bold"
         >
           {isLoading
             ? 'Saving...'

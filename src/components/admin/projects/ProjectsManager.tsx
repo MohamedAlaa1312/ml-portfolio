@@ -221,7 +221,7 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
           </div>
           <button
             onClick={() => setFeedback(null)}
-            className="text-[#B09EA1] hover:text-[#EDE3E4] cursor-pointer ml-4"
+            className="text-[var(--admin-text-2)] hover:text-[var(--admin-text)] cursor-pointer ml-4"
           >
             ✕
           </button>
@@ -231,10 +231,10 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
       {/* Header & Primary Action */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-[#F6EFEF]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--admin-text)]">
             Projects
           </h2>
-          <p className="text-sm text-[#B09EA1] mt-1">
+          <p className="text-sm text-[var(--admin-text-2)] mt-1">
             Manage the machine learning models, research demos, and repositories displayed in your public portfolio.
           </p>
           <div className="flex items-center gap-2 mt-3 flex-wrap">
@@ -349,14 +349,14 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
         description="Are you sure you want to delete this project? This action cannot be undone."
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#D9CACC]">
+          <p className="text-sm text-[var(--admin-text-2)]">
             You are about to permanently remove{' '}
-            <strong className="text-[#F6EFEF]">{deletingProject?.title}</strong> (
-            <span className="font-mono text-xs text-[#FF2E4D]">/{deletingProject?.slug}</span>
+            <strong className="text-[var(--admin-text)]">{deletingProject?.title}</strong> (
+            <span className="font-mono text-xs text-[var(--admin-accent)]">/{deletingProject?.slug}</span>
             ).
           </p>
 
-          <p className="text-xs text-[#B09EA1]">
+          <p className="text-xs text-[var(--admin-text-2)]">
             This project will immediately disappear from your public portfolio and admin database.
           </p>
 

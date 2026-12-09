@@ -134,17 +134,17 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-xl bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F6EFEF]"
+        className="relative w-full max-w-xl bg-[var(--admin-surface)] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[var(--admin-text)]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080506]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[rgb(var(--admin-bg-rgb)/0.5)]0">
           <div className="flex items-center gap-3">
             <span className="text-xl">📤</span>
             <div>
-              <h3 id="upload-modal-title" className="text-base font-bold text-[#F6EFEF]">
+              <h3 id="upload-modal-title" className="text-base font-bold text-[var(--admin-text)]">
                 Upload Media Asset
               </h3>
-              <p className="text-xs font-mono text-[#B09EA1]">
+              <p className="text-xs font-mono text-[var(--admin-text-2)]">
                 Add an image or document to the centralized media library
               </p>
             </div>
@@ -153,7 +153,7 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-[#B09EA1] hover:text-[#F6EFEF] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
+            className="text-[var(--admin-text-2)] hover:text-[var(--admin-text)] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
           >
             ✕
           </button>
@@ -172,8 +172,8 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             onClick={() => fileInputRef.current?.click()}
             className={`border-2 border-dashed rounded-2xl p-6 text-center cursor-pointer transition-all duration-200 flex flex-col items-center justify-center gap-3 ${
               isDragOver
-                ? 'border-[#E01B3C] bg-[#E01B3C]/10'
-                : 'border-white/15 bg-[#080506]/60 hover:border-[#E01B3C]/40 hover:bg-[#080506]'
+                ? 'border-[var(--admin-accent-fill)] bg-[rgb(var(--admin-accent-fill-rgb)/0.10)]'
+                : 'border-white/15 bg-[rgb(var(--admin-bg-rgb)/0.60)] hover:border-[rgb(var(--admin-accent-fill-rgb)/0.40)] hover:bg-[var(--admin-bg)]'
             }`}
           >
             <input
@@ -194,18 +194,18 @@ export const MediaUploadModal: React.FC<MediaUploadModalProps> = ({
             ) : selectedFile ? (
               <div className="space-y-1">
                 <span className="text-4xl">📄</span>
-                <p className="text-xs font-mono text-[#EDE3E4] font-semibold">{selectedFile.name}</p>
-                <p className="text-[11px] font-mono text-[#B09EA1]">
+                <p className="text-xs font-mono text-[var(--admin-text)] font-semibold">{selectedFile.name}</p>
+                <p className="text-[11px] font-mono text-[var(--admin-text-2)]">
                   {(selectedFile.size / 1024).toFixed(1)} KB
                 </p>
               </div>
             ) : (
               <div className="space-y-2">
                 <span className="text-4xl block">☁️</span>
-                <p className="text-sm font-semibold text-[#EDE3E4]">
-                  Drag and drop file here, or <span className="text-[#FF2E4D] underline">browse</span>
+                <p className="text-sm font-semibold text-[var(--admin-text)]">
+                  Drag and drop file here, or <span className="text-[var(--admin-accent)] underline">browse</span>
                 </p>
-                <p className="text-xs font-mono text-[#B09EA1]">
+                <p className="text-xs font-mono text-[var(--admin-text-2)]">
                   Images (JPG, PNG, WebP up to 5MB) • Documents (PDF up to 10MB)
                 </p>
               </div>

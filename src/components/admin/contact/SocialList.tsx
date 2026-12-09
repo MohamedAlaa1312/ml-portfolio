@@ -52,18 +52,18 @@ export const SocialList: React.FC<SocialListProps> = ({
   const enabledCount = sortedLinks.filter((l) => l.enabled).length;
 
   return (
-    <Card variant="standard" className="bg-[#170D10] border-white/10 overflow-hidden">
+    <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10 overflow-hidden">
       <CardHeader className="p-5 sm:p-6 border-b border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <CardTitle className="text-base sm:text-lg font-bold text-[#F6EFEF]">
+            <CardTitle className="text-base sm:text-lg font-bold text-[var(--admin-text)]">
               Social Links
             </CardTitle>
-            <Badge variant="outline" className="text-[11px] font-mono border-[#E01B3C]/30 text-[#FF2E4D]">
+            <Badge variant="outline" className="text-[11px] font-mono border-[rgb(var(--admin-accent-fill-rgb)/0.30)] text-[var(--admin-accent)]">
               {enabledCount} of {totalCount} active
             </Badge>
           </div>
-          <p className="text-xs text-[#B09EA1] mt-1">
+          <p className="text-xs text-[var(--admin-text-2)] mt-1">
             Centrally manage social media and professional networking links displayed across Hero and Contact sections.
           </p>
         </div>
@@ -83,12 +83,12 @@ export const SocialList: React.FC<SocialListProps> = ({
         {sortedLinks.length === 0 ? (
           // Empty State (Strict Requirement 14 & 36)
           <div className="p-12 text-center space-y-4">
-            <div className="w-14 h-14 rounded-2xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-2xl text-[#FF2E4D] mx-auto flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] text-2xl text-[var(--admin-accent)] mx-auto flex items-center justify-center">
               🌐
             </div>
             <div className="space-y-1">
-              <h3 className="text-sm font-bold text-[#EDE3E4]">No social links yet.</h3>
-              <p className="text-xs text-[#B09EA1] max-w-sm mx-auto leading-relaxed">
+              <h3 className="text-sm font-bold text-[var(--admin-text)]">No social links yet.</h3>
+              <p className="text-xs text-[var(--admin-text-2)] max-w-sm mx-auto leading-relaxed">
                 Connect your professional networks, code repositories, and research profiles to showcase them on your portfolio.
               </p>
             </div>
@@ -97,7 +97,7 @@ export const SocialList: React.FC<SocialListProps> = ({
               variant="outline"
               size="sm"
               onClick={onAddClick}
-              className="text-xs font-mono border-[#E01B3C]/40 text-[#FF2E4D] hover:bg-[#E01B3C]/10 min-h-[40px]"
+              className="text-xs font-mono border-[rgb(var(--admin-accent-fill-rgb)/0.40)] text-[var(--admin-accent)] hover:bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] min-h-[40px]"
             >
               + Add Social Link
             </Button>
@@ -120,28 +120,28 @@ export const SocialList: React.FC<SocialListProps> = ({
                   {/* Left Column: Order, Icon, Platform Name, URL */}
                   <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                     {/* Display Order Badge */}
-                    <div className="w-7 h-7 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center text-xs font-mono text-[#B09EA1] shrink-0 mt-0.5 sm:mt-0 font-semibold">
+                    <div className="w-7 h-7 rounded-lg bg-[var(--admin-surface-elev)] border border-white/10 flex items-center justify-center text-xs font-mono text-[var(--admin-text-2)] shrink-0 mt-0.5 sm:mt-0 font-semibold">
                       {link.display_order}
                     </div>
 
                     {/* Platform Icon */}
-                    <div className="w-9 h-9 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-lg shrink-0 text-[#FF2E4D]" aria-hidden="true">
+                    <div className="w-9 h-9 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] flex items-center justify-center text-lg shrink-0 text-[var(--admin-accent)]" aria-hidden="true">
                       {link.icon || getPlatformIcon(link.platform)}
                     </div>
 
                     {/* Platform Info */}
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-sm font-bold text-[#F6EFEF]">
+                        <span className="text-sm font-bold text-[var(--admin-text)]">
                           {link.platform}
                         </span>
                         {link.label && link.label !== link.platform && (
-                          <span className="text-xs text-[#B09EA1] font-mono">
+                          <span className="text-xs text-[var(--admin-text-2)] font-mono">
                             ({link.label})
                           </span>
                         )}
                         {!link.enabled && (
-                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 text-[#B09EA1] border border-white/10">
+                          <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-white/5 text-[var(--admin-text-2)] border border-white/10">
                             Hidden
                           </span>
                         )}
@@ -152,7 +152,7 @@ export const SocialList: React.FC<SocialListProps> = ({
                         href={link.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-[#FF2E4D]/90 hover:text-[#FF2E4D] font-mono transition-colors flex items-center gap-1.5 mt-0.5 truncate break-all max-w-full"
+                        className="text-xs text-[rgb(var(--admin-accent-rgb)/0.90)] hover:text-[var(--admin-accent)] font-mono transition-colors flex items-center gap-1.5 mt-0.5 truncate break-all max-w-full"
                         aria-label={`Open external link to ${link.platform}`}
                       >
                         <span className="truncate">{link.url}</span>
@@ -164,7 +164,7 @@ export const SocialList: React.FC<SocialListProps> = ({
                   {/* Right Column: Order Controls, Visibility Toggle, Actions */}
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 pt-2 md:pt-0 border-t md:border-t-0 border-white/5">
                     {/* Move Up / Move Down Controls (Accessible requirement 20, 41, 42) */}
-                    <div className="flex items-center gap-1 bg-[#201014] p-1 rounded-xl border border-white/10">
+                    <div className="flex items-center gap-1 bg-[var(--admin-surface-elev)] p-1 rounded-xl border border-white/10">
                       <button
                         type="button"
                         onClick={() => handleMove(link.id, 'up')}
@@ -172,13 +172,13 @@ export const SocialList: React.FC<SocialListProps> = ({
                         aria-label={`Move ${link.platform} up in public order`}
                         className={`w-7 h-7 flex items-center justify-center rounded-lg text-xs font-mono transition-colors ${
                           isFirst || isMoving
-                            ? 'text-[#7A5C61] cursor-not-allowed'
-                            : 'text-[#D9CACC] hover:text-[#FF2E4D] hover:bg-white/10'
+                            ? 'text-[var(--admin-muted)] cursor-not-allowed'
+                            : 'text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:bg-white/10'
                         }`}
                       >
                         ▲
                       </button>
-                      <span className="text-[10px] font-mono text-[#A08E92] select-none">|</span>
+                      <span className="text-[10px] font-mono text-[var(--admin-muted)] select-none">|</span>
                       <button
                         type="button"
                         onClick={() => handleMove(link.id, 'down')}
@@ -186,8 +186,8 @@ export const SocialList: React.FC<SocialListProps> = ({
                         aria-label={`Move ${link.platform} down in public order`}
                         className={`w-7 h-7 flex items-center justify-center rounded-lg text-xs font-mono transition-colors ${
                           isLast || isMoving
-                            ? 'text-[#7A5C61] cursor-not-allowed'
-                            : 'text-[#D9CACC] hover:text-[#FF2E4D] hover:bg-white/10'
+                            ? 'text-[var(--admin-muted)] cursor-not-allowed'
+                            : 'text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:bg-white/10'
                         }`}
                       >
                         ▼
@@ -203,7 +203,7 @@ export const SocialList: React.FC<SocialListProps> = ({
                       onClick={() => handleToggle(link.id, link.enabled)}
                       disabled={isToggling}
                       className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus-ring ${
-                        link.enabled ? 'bg-[#E01B3C]' : 'bg-[#3A1A1E]'
+                        link.enabled ? 'bg-[var(--admin-accent-fill)]' : 'bg-[#3A1A1E]'
                       }`}
                     >
                       <span
@@ -221,7 +221,7 @@ export const SocialList: React.FC<SocialListProps> = ({
                         variant="outline"
                         size="sm"
                         onClick={() => onEditClick(link)}
-                        className="text-xs font-mono h-8 px-2.5 hover:text-[#FF2E4D] min-h-[36px]"
+                        className="text-xs font-mono h-8 px-2.5 hover:text-[var(--admin-accent)] min-h-[36px]"
                         aria-label={`Edit ${link.platform} details`}
                       >
                         ✏️ Edit

@@ -186,14 +186,14 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
   return (
     <form onSubmit={handleSave} className="space-y-6">
       {/* Action Header & Unsaved Status Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#170D10] border border-white/10 p-4 sm:p-5 rounded-2xl sticky top-2 z-20 backdrop-blur-md shadow-xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[var(--admin-surface)] border border-white/10 p-4 sm:p-5 rounded-2xl sticky top-2 z-20 backdrop-blur-md shadow-xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-lg shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] flex items-center justify-center text-lg shrink-0">
             📝
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-[#F6EFEF]">About Section Editor</h2>
+              <h2 className="text-base sm:text-lg font-bold text-[var(--admin-text)]">About Section Editor</h2>
               {isDirty ? (
                 <Badge variant="accent" dot>
                   Unsaved Changes
@@ -204,7 +204,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
                 </Badge>
               )}
             </div>
-            <p className="text-xs text-[#B09EA1] font-mono">
+            <p className="text-xs text-[var(--admin-text-2)] font-mono">
               Live updates directly sync with the public portfolio
             </p>
           </div>
@@ -241,11 +241,11 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
 
       {/* Empty State Banner (if no content exists yet) */}
       {isFormEmpty && (
-        <div className="p-4 rounded-xl bg-[#E01B3C]/5 border border-[#E01B3C]/20 flex items-start gap-3">
-          <span className="text-[#FF2E4D] text-lg">💡</span>
-          <div className="text-xs text-[#D9CACC] space-y-1">
-            <p className="font-bold text-[#F6EFEF]">About section is currently unpopulated</p>
-            <p className="text-[#B09EA1]">
+        <div className="p-4 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.5)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] flex items-start gap-3">
+          <span className="text-[var(--admin-accent)] text-lg">💡</span>
+          <div className="text-xs text-[var(--admin-text-2)] space-y-1">
+            <p className="font-bold text-[var(--admin-text)]">About section is currently unpopulated</p>
+            <p className="text-[var(--admin-text-2)]">
               Provide your personal professional summary, headline, and core capabilities below.
               No synthetic biography will be automatically inserted.
             </p>
@@ -257,9 +257,9 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Left Column: Content & Pillars (8 cols) */}
         <div className="lg:col-span-8 space-y-6">
-          <Card variant="standard" className="bg-[#170D10] border-white/10">
+          <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
             <CardHeader className="p-5 sm:p-6 pb-2 sm:pb-3 border-b border-white/5">
-              <CardTitle className="text-sm font-bold text-[#F6EFEF]">
+              <CardTitle className="text-sm font-bold text-[var(--admin-text)]">
                 Primary Content
               </CardTitle>
             </CardHeader>
@@ -312,13 +312,13 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
           </Card>
 
           {/* Core Pillars / Capability Cards */}
-          <Card variant="standard" className="bg-[#170D10] border-white/10">
+          <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
             <CardHeader className="p-5 sm:p-6 pb-2 sm:pb-3 border-b border-white/5 flex flex-row items-center justify-between">
               <div>
-                <CardTitle className="text-sm font-bold text-[#F6EFEF]">
+                <CardTitle className="text-sm font-bold text-[var(--admin-text)]">
                   Core Pillars & Highlights
                 </CardTitle>
-                <p className="text-[11px] text-[#B09EA1] font-mono mt-0.5">
+                <p className="text-[11px] text-[var(--admin-text-2)] font-mono mt-0.5">
                   Supporting capability cards displayed beneath the main bio
                 </p>
               </div>
@@ -335,13 +335,13 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
             <CardContent className="p-5 sm:p-6 space-y-4">
               {pillars.length === 0 ? (
                 <div className="text-center py-8 border border-dashed border-white/10 rounded-xl p-4">
-                  <p className="text-xs text-[#B09EA1] font-mono">No pillars added yet.</p>
+                  <p className="text-xs text-[var(--admin-text-2)] font-mono">No pillars added yet.</p>
                   <Button
                     type="button"
                     variant="ghost"
                     size="sm"
                     onClick={addPillar}
-                    className="mt-2 text-xs text-[#FF2E4D] hover:text-[#FF2E4D]"
+                    className="mt-2 text-xs text-[var(--admin-accent)] hover:text-[var(--admin-accent)]"
                   >
                     + Add your first pillar card
                   </Button>
@@ -350,16 +350,16 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
                 pillars.map((pillar, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-xl bg-[#201014] border border-white/10 space-y-3 relative group"
+                    className="p-4 rounded-xl bg-[var(--admin-surface-elev)] border border-white/10 space-y-3 relative group"
                   >
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-semibold text-[#FF2E4D]">
+                      <span className="text-xs font-mono font-semibold text-[var(--admin-accent)]">
                         Pillar #{idx + 1}
                       </span>
                       <button
                         type="button"
                         onClick={() => removePillar(idx)}
-                        className="text-[#B09EA1] hover:text-red-400 text-xs px-2 py-1 rounded hover:bg-white/5 transition-colors focus-ring"
+                        className="text-[var(--admin-text-2)] hover:text-red-400 text-xs px-2 py-1 rounded hover:bg-white/5 transition-colors focus-ring"
                         aria-label={`Remove pillar ${idx + 1}`}
                       >
                         ✕ Remove
@@ -402,19 +402,19 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
         {/* Right Column: Avatar Media & Visibility Settings (4 cols) */}
         <div className="lg:col-span-4 space-y-6">
           {/* Section Visibility & Status */}
-          <Card variant="standard" className="bg-[#170D10] border-white/10">
+          <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
             <CardHeader className="p-5 border-b border-white/5">
-              <CardTitle className="text-sm font-bold text-[#F6EFEF]">
+              <CardTitle className="text-sm font-bold text-[var(--admin-text)]">
                 Section Visibility & Status
               </CardTitle>
             </CardHeader>
             <CardContent className="p-5 space-y-4">
-              <div className="flex items-center justify-between p-3 rounded-xl bg-[#201014] border border-white/5">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--admin-surface-elev)] border border-white/5">
                 <div>
-                  <label htmlFor="about-enabled-toggle" className="text-xs font-bold text-[#EDE3E4] block cursor-pointer">
+                  <label htmlFor="about-enabled-toggle" className="text-xs font-bold text-[var(--admin-text)] block cursor-pointer">
                     Enable Section
                   </label>
-                  <span className="text-[11px] text-[#B09EA1] font-mono block">
+                  <span className="text-[11px] text-[var(--admin-text-2)] font-mono block">
                     {enabled ? 'Visible on public portfolio' : 'Hidden from public visitors'}
                   </span>
                 </div>
@@ -426,7 +426,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
                     setEnabled(e.target.checked);
                     markDirty();
                   }}
-                  className="w-5 h-5 rounded bg-[#170D10] border border-white/20 text-[#E01B3C] focus:ring-[#E01B3C]/20 cursor-pointer"
+                  className="w-5 h-5 rounded bg-[var(--admin-surface)] border border-white/20 text-[var(--admin-accent-fill)] focus:ring-[rgb(var(--admin-accent-fill-rgb)/0.20)] cursor-pointer"
                 />
               </div>
 
@@ -448,15 +448,15 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
           </Card>
 
           {/* About Section Avatar / Portrait */}
-          <Card variant="standard" className="bg-[#170D10] border-white/10">
+          <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
             <CardHeader className="p-5 border-b border-white/5">
-              <CardTitle className="text-sm font-bold text-[#F6EFEF]">
+              <CardTitle className="text-sm font-bold text-[var(--admin-text)]">
                 Portrait / Media Frame
               </CardTitle>
             </CardHeader>
             <CardContent className="p-5 space-y-4">
               <div className="flex flex-col items-center">
-                <div className="w-full max-w-[200px] aspect-[4/5] rounded-xl overflow-hidden bg-[#201014] border border-white/15 relative group">
+                <div className="w-full max-w-[200px] aspect-[4/5] rounded-xl overflow-hidden bg-[var(--admin-surface-elev)] border border-white/15 relative group">
                   {avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -465,7 +465,7 @@ export const AboutEditor: React.FC<AboutEditorProps> = ({
                       className="w-full h-full object-cover"
                     />
                   ) : (
-                    <div className="w-full h-full flex flex-col items-center justify-center text-[#A08E92] text-xs font-mono p-4 text-center">
+                    <div className="w-full h-full flex flex-col items-center justify-center text-[var(--admin-muted)] text-xs font-mono p-4 text-center">
                       <span className="text-2xl mb-2">👤</span>
                       <span>No image set</span>
                     </div>

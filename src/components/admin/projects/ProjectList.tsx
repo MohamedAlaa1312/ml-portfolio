@@ -42,9 +42,9 @@ export const ProjectList: React.FC<ProjectListProps> = ({
 
   if (projects.length === 0) {
     return (
-      <div className="text-center py-12 text-[#B09EA1] border border-dashed border-white/10 rounded-2xl bg-[#170D10]">
-        <p className="text-base font-semibold text-[#EDE3E4]">No projects yet.</p>
-        <p className="text-xs text-[#B09EA1] mt-1">Add your real machine learning projects and model demos using the button above.</p>
+      <div className="text-center py-12 text-[var(--admin-text-2)] border border-dashed border-white/10 rounded-2xl bg-[var(--admin-surface)]">
+        <p className="text-base font-semibold text-[var(--admin-text)]">No projects yet.</p>
+        <p className="text-xs text-[var(--admin-text-2)] mt-1">Add your real machine learning projects and model demos using the button above.</p>
       </div>
     );
   }
@@ -58,7 +58,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
           <Card
             key={project.id}
             variant="standard"
-            className={`bg-[#170D10] border-white/10 hover:border-white/20 transition-all ${
+            className={`bg-[var(--admin-surface)] border-white/10 hover:border-white/20 transition-all ${
               !isEnabled || project.status === 'draft' ? 'opacity-75' : ''
             }`}
           >
@@ -79,7 +79,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                 {/* Project Details */}
                 <div className="min-w-0 flex-1 space-y-1.5">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-[#F6EFEF] text-base truncate">
+                    <h3 className="font-bold text-[var(--admin-text)] text-base truncate">
                       {project.title}
                     </h3>
 
@@ -107,17 +107,17 @@ export const ProjectList: React.FC<ProjectListProps> = ({
 
                     {/* Gallery Photos Count */}
                     {Array.isArray(project.gallery_urls) && project.gallery_urls.length > 0 && (
-                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#E01B3C]/15 text-[#FF2E4D] border border-[#E01B3C]/30">
+                      <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[rgb(var(--admin-accent-fill-rgb)/0.15)] text-[var(--admin-accent)] border border-[rgb(var(--admin-accent-fill-rgb)/0.30)]">
                         📷 {project.gallery_urls.length} photos
                       </span>
                     )}
 
-                    <span className="text-[11px] font-mono text-[#B09EA1]">
+                    <span className="text-[11px] font-mono text-[var(--admin-text-2)]">
                       /{project.slug}
                     </span>
                   </div>
 
-                  <p className="text-xs text-[#D9CACC] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-[var(--admin-text-2)] line-clamp-2 leading-relaxed">
                     {project.short_description}
                   </p>
 
@@ -127,13 +127,13 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                       {project.technologies.slice(0, 6).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 text-[10px] font-mono rounded bg-white/5 text-[#D9CACC] border border-white/10"
+                          className="px-2 py-0.5 text-[10px] font-mono rounded bg-white/5 text-[var(--admin-text-2)] border border-white/10"
                         >
                           {tech}
                         </span>
                       ))}
                       {project.technologies.length > 6 && (
-                        <span className="text-[10px] text-[#B09EA1] self-center">
+                        <span className="text-[10px] text-[var(--admin-text-2)] self-center">
                           +{project.technologies.length - 6} more
                         </span>
                       )}
@@ -151,7 +151,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                     onClick={() => handleMove(index, 'up')}
                     disabled={index === 0 || isReordering}
                     aria-label={`Move ${project.title} up`}
-                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-xs"
+                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--admin-text-2)] transition-colors cursor-pointer text-xs"
                     title="Move Up"
                   >
                     ▲
@@ -162,7 +162,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                     onClick={() => handleMove(index, 'down')}
                     disabled={index === sorted.length - 1 || isReordering}
                     aria-label={`Move ${project.title} down`}
-                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-xs"
+                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--admin-text-2)] transition-colors cursor-pointer text-xs"
                     title="Move Down"
                   >
                     ▼
@@ -176,7 +176,7 @@ export const ProjectList: React.FC<ProjectListProps> = ({
                   className={`p-1.5 px-2.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                     isEnabled
                       ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
-                      : 'border-white/10 bg-white/5 text-[#B09EA1] hover:bg-white/10'
+                      : 'border-white/10 bg-white/5 text-[var(--admin-text-2)] hover:bg-white/10'
                   }`}
                   title={isEnabled ? 'Click to disable' : 'Click to enable'}
                 >

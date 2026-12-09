@@ -79,17 +79,17 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
       aria-labelledby="metadata-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-lg bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-6 text-[#F6EFEF]">
+      <div className="relative w-full max-w-lg bg-[var(--admin-surface)] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-6 text-[var(--admin-text)]">
         <div className="flex items-center justify-between border-b border-white/10 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex items-center justify-center text-[#FF2E4D] text-lg">
+            <div className="w-10 h-10 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.30)] flex items-center justify-center text-[var(--admin-accent)] text-lg">
               📑
             </div>
             <div>
-              <h3 id="metadata-modal-title" className="text-base font-bold text-[#F6EFEF]">
+              <h3 id="metadata-modal-title" className="text-base font-bold text-[var(--admin-text)]">
                 Edit Section Metadata
               </h3>
-              <p className="text-xs font-mono text-[#B09EA1]">
+              <p className="text-xs font-mono text-[var(--admin-text-2)]">
                 Type: {section.type} • Slug: #{section.slug}
               </p>
             </div>
@@ -99,7 +99,7 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
             onClick={onClose}
             disabled={loading}
             aria-label="Close dialog"
-            className="text-[#B09EA1] hover:text-white p-1 rounded-lg focus-ring cursor-pointer"
+            className="text-[var(--admin-text-2)] hover:text-white p-1 rounded-lg focus-ring cursor-pointer"
           >
             ✕
           </button>
@@ -116,9 +116,9 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
           <div>
             <label
               htmlFor="section-title-input"
-              className="block text-xs font-mono text-[#D9CACC] mb-1.5"
+              className="block text-xs font-mono text-[var(--admin-text-2)] mb-1.5"
             >
-              Section Name / Title <span className="text-[#E01B3C]">*</span>
+              Section Name / Title <span className="text-[var(--admin-accent-fill)]">*</span>
             </label>
             <Input
               id="section-title-input"
@@ -136,7 +136,7 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
           <div>
             <label
               htmlFor="section-status-select"
-              className="block text-xs font-mono text-[#D9CACC] mb-1.5"
+              className="block text-xs font-mono text-[var(--admin-text-2)] mb-1.5"
             >
               Publication Status
             </label>
@@ -144,7 +144,7 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
               id="section-status-select"
               value={status}
               onChange={(e) => setStatus(e.target.value as PublishStatus)}
-              className="w-full bg-[#080506] border border-white/10 rounded-xl px-3 py-2 text-sm text-[#F6EFEF] font-mono focus-ring focus:border-[#E01B3C]/50"
+              className="w-full bg-[var(--admin-bg)] border border-white/10 rounded-xl px-3 py-2 text-sm text-[var(--admin-text)] font-mono focus-ring focus:border-[rgb(var(--admin-accent-fill-rgb)/0.5)]0"
             >
               <option value="published">Published (Visible when enabled)</option>
               <option value="draft">Draft (Hidden from public view)</option>
@@ -153,7 +153,7 @@ export const SectionMetadataModal: React.FC<SectionMetadataModalProps> = ({
           </div>
 
           {/* Info Banner reminding about dedicated module */}
-          <div className="p-3.5 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-[#FF2E4D] text-xs leading-relaxed flex items-start gap-2.5">
+          <div className="p-3.5 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] text-[var(--admin-accent)] text-xs leading-relaxed flex items-start gap-2.5">
             <span className="text-sm shrink-0">ℹ️</span>
             <div>
               <span className="font-semibold block mb-0.5">Content Management Note</span>

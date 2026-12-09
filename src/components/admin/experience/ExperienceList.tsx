@@ -32,7 +32,7 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
 }) => {
   if (experiences.length === 0) {
     return (
-      <Card variant="standard" className="bg-[#170D10] border-white/10 p-8 sm:p-12 text-center">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10 p-8 sm:p-12 text-center">
         <EmptyState
           icon="💼"
           title="No Professional Experience Recorded"
@@ -57,7 +57,7 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
           <Card
             key={exp.id}
             variant="standard"
-            className={`bg-[#170D10] border-white/10 transition-all ${
+            className={`bg-[var(--admin-surface)] border-white/10 transition-all ${
               !exp.enabled ? 'opacity-65' : ''
             }`}
           >
@@ -71,11 +71,11 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                     onClick={() => onMoveUp(index)}
                     disabled={isFirst || isReordering}
                     aria-label={`Move ${exp.role} at ${exp.company} up`}
-                    className="w-7 h-7 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center text-xs text-[#B09EA1] hover:text-[#FF2E4D] hover:border-[#E01B3C]/30 disabled:opacity-25 disabled:cursor-not-allowed focus-ring transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg bg-[var(--admin-surface-elev)] border border-white/10 flex items-center justify-center text-xs text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:border-[rgb(var(--admin-accent-fill-rgb)/0.30)] disabled:opacity-25 disabled:cursor-not-allowed focus-ring transition-colors cursor-pointer"
                   >
                     ▲
                   </button>
-                  <span className="text-[10px] font-mono text-[#A08E92] select-none">
+                  <span className="text-[10px] font-mono text-[var(--admin-muted)] select-none">
                     #{index + 1}
                   </span>
                   <button
@@ -83,14 +83,14 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                     onClick={() => onMoveDown(index)}
                     disabled={isLast || isReordering}
                     aria-label={`Move ${exp.role} at ${exp.company} down`}
-                    className="w-7 h-7 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center text-xs text-[#B09EA1] hover:text-[#FF2E4D] hover:border-[#E01B3C]/30 disabled:opacity-25 disabled:cursor-not-allowed focus-ring transition-colors cursor-pointer"
+                    className="w-7 h-7 rounded-lg bg-[var(--admin-surface-elev)] border border-white/10 flex items-center justify-center text-xs text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:border-[rgb(var(--admin-accent-fill-rgb)/0.30)] disabled:opacity-25 disabled:cursor-not-allowed focus-ring transition-colors cursor-pointer"
                   >
                     ▼
                   </button>
                 </div>
 
                 {/* Company Logo or Monogram */}
-                <div className="w-12 h-12 rounded-xl bg-[#201014] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[var(--admin-surface-elev)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
                   {logoUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
@@ -99,7 +99,7 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                       className="w-full h-full object-contain p-1.5"
                     />
                   ) : (
-                    <span className="text-xs font-mono font-bold text-[#FF2E4D]">
+                    <span className="text-xs font-mono font-bold text-[var(--admin-accent)]">
                       {exp.company.slice(0, 2).toUpperCase()}
                     </span>
                   )}
@@ -108,21 +108,21 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                 {/* Title & Metadata */}
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-sm sm:text-base font-bold text-[#F6EFEF] truncate">
+                    <h3 className="text-sm sm:text-base font-bold text-[var(--admin-text)] truncate">
                       {exp.role}
                     </h3>
-                    <span className="text-xs text-[#B09EA1] font-medium">
-                      at <span className="text-[#FF2E4D] font-semibold">{exp.company}</span>
+                    <span className="text-xs text-[var(--admin-text-2)] font-medium">
+                      at <span className="text-[var(--admin-accent)] font-semibold">{exp.company}</span>
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#B09EA1]">
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[var(--admin-text-2)]">
                     <span>{dateRange}</span>
                     {exp.employment_type && (
                       <span>• {exp.employment_type}</span>
                     )}
                     {exp.location && (
-                      <span className="text-[#A08E92]">({exp.location})</span>
+                      <span className="text-[var(--admin-muted)]">({exp.location})</span>
                     )}
                   </div>
 
@@ -130,12 +130,12 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                   {exp.technologies && exp.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-1 pt-1.5">
                       {exp.technologies.slice(0, 5).map((tech) => (
-                        <Tag key={tech} className="text-[10px] py-0.5 px-2 bg-[#201014]">
+                        <Tag key={tech} className="text-[10px] py-0.5 px-2 bg-[var(--admin-surface-elev)]">
                           {tech}
                         </Tag>
                       ))}
                       {exp.technologies.length > 5 && (
-                        <span className="text-[10px] font-mono text-[#A08E92] self-center">
+                        <span className="text-[10px] font-mono text-[var(--admin-muted)] self-center">
                           +{exp.technologies.length - 5} more
                         </span>
                       )}
@@ -177,7 +177,7 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                     className={`px-2 py-1 rounded-md text-[10px] font-mono border transition-colors cursor-pointer ${
                       exp.enabled
                         ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/20'
-                        : 'bg-white/5 border-white/10 text-[#B09EA1] hover:bg-white/10'
+                        : 'bg-white/5 border-white/10 text-[var(--admin-text-2)] hover:bg-white/10'
                     }`}
                   >
                     {exp.enabled ? 'Enabled' : 'Disabled'}

@@ -315,7 +315,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-bold tracking-tight text-[#F6EFEF]">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--admin-text)]">
               Profile & Hero CMS
             </h1>
             {isDirty ? (
@@ -328,7 +328,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
               </Badge>
             )}
           </div>
-          <p className="text-xs text-[#B09EA1] mt-1 font-mono">
+          <p className="text-xs text-[var(--admin-text-2)] mt-1 font-mono">
             Manage your personal brand identity, contact points, and public Hero showcase.
           </p>
         </div>
@@ -364,21 +364,21 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       )}
 
       {/* 1. PROFILE IDENTITY & PORTRAIT */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
         <CardHeader className="p-6 pb-4 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
+            <CardTitle className="text-base font-bold text-[var(--admin-text)] flex items-center gap-2">
               <span>👤</span>
               <span>Profile Identity & Portrait</span>
             </CardTitle>
-            <span className="text-xs font-mono text-[#E01B3C]">Core Persona</span>
+            <span className="text-xs font-mono text-[var(--admin-accent-fill)]">Core Persona</span>
           </div>
         </CardHeader>
 
         <CardContent className="p-6 space-y-6">
           {/* Profile Image Management */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-4 rounded-2xl bg-[#201014] border border-white/5">
-            <div className="relative w-28 h-32 rounded-xl overflow-hidden bg-[#080506] border border-white/10 shadow-lg flex-shrink-0">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-6 p-4 rounded-2xl bg-[var(--admin-surface-elev)] border border-white/5">
+            <div className="relative w-28 h-32 rounded-xl overflow-hidden bg-[var(--admin-bg)] border border-white/10 shadow-lg flex-shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={profileImageUrl}
@@ -386,15 +386,15 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
                 className="w-full h-full object-cover object-top filter contrast-105"
               />
               {isUploadingImage && (
-                <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-xs text-[#FF2E4D] font-mono">
+                <div className="absolute inset-0 bg-black/60 flex items-center justify-center text-xs text-[var(--admin-accent)] font-mono">
                   Uploading...
                 </div>
               )}
             </div>
 
             <div className="space-y-2 flex-1">
-              <h4 className="text-sm font-bold text-[#EDE3E4]">Portrait Photo</h4>
-              <p className="text-xs text-[#B09EA1] font-mono leading-relaxed">
+              <h4 className="text-sm font-bold text-[var(--admin-text)]">Portrait Photo</h4>
+              <p className="text-xs text-[var(--admin-text-2)] font-mono leading-relaxed">
                 Appears prominently in the Hero showcase, About card, and metadata. JPG, PNG, or WEBP (max 5MB).
               </p>
               <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -422,7 +422,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={() => setIsProfileMediaModalOpen(true)}
-                  className="text-xs font-mono border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10"
+                  className="text-xs font-mono border-[rgb(var(--admin-accent-fill-rgb)/0.30)] text-[var(--admin-accent)] hover:bg-[rgb(var(--admin-accent-fill-rgb)/0.10)]"
                 >
                   📁 Select from Library
                 </Button>
@@ -436,7 +436,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
                       setProfileImageUrl('/images/profile.jpg');
                       markDirty();
                     }}
-                    className="text-xs font-mono text-[#B09EA1] hover:text-red-400"
+                    className="text-xs font-mono text-[var(--admin-text-2)] hover:text-red-400"
                   >
                     Reset to Default
                   </Button>
@@ -493,14 +493,14 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       </Card>
 
       {/* 2. CONTACT INFORMATION */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
         <CardHeader className="p-6 pb-4 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
+            <CardTitle className="text-base font-bold text-[var(--admin-text)] flex items-center gap-2">
               <span>📍</span>
               <span>Contact Information</span>
             </CardTitle>
-            <span className="text-xs font-mono text-[#A08E92]">Inquiries & Location</span>
+            <span className="text-xs font-mono text-[var(--admin-muted)]">Inquiries & Location</span>
           </div>
         </CardHeader>
 
@@ -540,22 +540,22 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       </Card>
 
       {/* 3. SOCIAL LINKS */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
         <CardHeader className="p-6 pb-4 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
+            <CardTitle className="text-base font-bold text-[var(--admin-text)] flex items-center gap-2">
               <span>🔗</span>
               <span>Social Links & Profiles</span>
             </CardTitle>
-            <span className="text-xs font-mono text-[#A08E92]">Public Channels</span>
+            <span className="text-xs font-mono text-[var(--admin-muted)]">Public Channels</span>
           </div>
-          <div className="mt-3 p-3 rounded-xl bg-[#201014] border border-white/5 flex items-center justify-between text-xs font-mono">
-            <span className="text-[#B09EA1]">
+          <div className="mt-3 p-3 rounded-xl bg-[var(--admin-surface-elev)] border border-white/5 flex items-center justify-between text-xs font-mono">
+            <span className="text-[var(--admin-text-2)]">
               💡 For custom platforms (Kaggle, HuggingFace, etc.), reordering, and visibility:
             </span>
             <a
               href="/admin/contact?tab=social"
-              className="text-[#FF2E4D] hover:text-[#FF2E4D] font-semibold underline ml-2"
+              className="text-[var(--admin-accent)] hover:text-[var(--admin-accent)] font-semibold underline ml-2"
             >
               Open Social CMS →
             </a>
@@ -606,14 +606,14 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       </Card>
 
       {/* 4. HERO SECTION CONFIGURATION */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
         <CardHeader className="p-6 pb-4 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
+            <CardTitle className="text-base font-bold text-[var(--admin-text)] flex items-center gap-2">
               <span>⚡</span>
               <span>Hero Section Showcase</span>
             </CardTitle>
-            <span className="text-xs font-mono text-[#E01B3C]">Public Landing</span>
+            <span className="text-xs font-mono text-[var(--admin-accent-fill)]">Public Landing</span>
           </div>
         </CardHeader>
 
@@ -630,11 +630,11 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
             />
 
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-mono font-medium text-[#B09EA1]">
+              <label className="text-xs font-mono font-medium text-[var(--admin-text-2)]">
                 Hero Name & Title Source
               </label>
-              <div className="p-3 rounded-xl bg-[#201014] border border-white/5 text-xs font-mono text-[#D9CACC]">
-                Synchronized with Profile Identity: <strong className="text-[#FF2E4D]">{name}</strong> — {professionalTitle}
+              <div className="p-3 rounded-xl bg-[var(--admin-surface-elev)] border border-white/5 text-xs font-mono text-[var(--admin-text-2)]">
+                Synchronized with Profile Identity: <strong className="text-[var(--admin-accent)]">{name}</strong> — {professionalTitle}
               </div>
             </div>
           </div>
@@ -650,9 +650,9 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
             helperText="The high-impact technical paragraph rendered beneath your role in the Hero section."
           />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-2xl bg-[#201014] border border-white/5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 p-4 rounded-2xl bg-[var(--admin-surface-elev)] border border-white/5">
             <div className="space-y-4">
-              <h5 className="text-xs font-bold font-mono text-[#FF2E4D] uppercase tracking-wider">
+              <h5 className="text-xs font-bold font-mono text-[var(--admin-accent)] uppercase tracking-wider">
                 Primary Call-to-Action
               </h5>
               <Input
@@ -675,7 +675,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
             </div>
 
             <div className="space-y-4">
-              <h5 className="text-xs font-bold font-mono text-[#D9CACC] uppercase tracking-wider">
+              <h5 className="text-xs font-bold font-mono text-[var(--admin-text-2)] uppercase tracking-wider">
                 Secondary Call-to-Action
               </h5>
               <Input
@@ -701,22 +701,22 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       </Card>
 
       {/* 5. RESUME / CV DOCUMENT */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10">
         <CardHeader className="p-6 pb-4 border-b border-white/5">
           <div className="flex items-center justify-between">
-            <CardTitle className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
+            <CardTitle className="text-base font-bold text-[var(--admin-text)] flex items-center gap-2">
               <span>📄</span>
               <span>Curriculum Vitae / Resume</span>
             </CardTitle>
-            <span className="text-xs font-mono text-[#A08E92]">PDF Document</span>
+            <span className="text-xs font-mono text-[var(--admin-muted)]">PDF Document</span>
           </div>
         </CardHeader>
 
         <CardContent className="p-6 space-y-4">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[#201014] border border-white/5">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-4 rounded-2xl bg-[var(--admin-surface-elev)] border border-white/5">
             <div className="space-y-1">
-              <div className="text-xs font-mono text-[#B09EA1]">Current Resume Link:</div>
-              <div className="text-sm font-mono text-[#FF2E4D] break-all">
+              <div className="text-xs font-mono text-[var(--admin-text-2)]">Current Resume Link:</div>
+              <div className="text-sm font-mono text-[var(--admin-accent)] break-all">
                 {resumeUrl || 'None configured'}
               </div>
             </div>
@@ -745,7 +745,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsResumeMediaModalOpen(true)}
-                className="text-xs font-mono border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10"
+                className="text-xs font-mono border-[rgb(var(--admin-accent-fill-rgb)/0.30)] text-[var(--admin-accent)] hover:bg-[rgb(var(--admin-accent-fill-rgb)/0.10)]"
               >
                 📁 Select from Library
               </Button>
@@ -754,7 +754,7 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
                   href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono text-[#B09EA1] hover:text-[#FF2E4D] underline"
+                  className="text-xs font-mono text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] underline"
                 >
                   Preview ↗
                 </a>
@@ -775,10 +775,10 @@ export const ProfileHeroEditor: React.FC<ProfileHeroEditorProps> = ({
       </Card>
 
       {/* Bottom Sticky Save Bar */}
-      <div className="sticky bottom-6 z-20 p-4 rounded-2xl bg-[#170D10]/95 backdrop-blur-md border border-white/10 shadow-2xl flex items-center justify-between gap-4">
-        <div className="text-xs font-mono text-[#B09EA1]">
+      <div className="sticky bottom-6 z-20 p-4 rounded-2xl bg-[var(--admin-surface)]/95 backdrop-blur-md border border-white/10 shadow-2xl flex items-center justify-between gap-4">
+        <div className="text-xs font-mono text-[var(--admin-text-2)]">
           {isDirty ? (
-            <span className="text-[#FF2E4D]">⚠️ You have unsaved changes</span>
+            <span className="text-[var(--admin-accent)]">⚠️ You have unsaved changes</span>
           ) : (
             <span className="text-emerald-400">✓ All changes saved to CMS</span>
           )}

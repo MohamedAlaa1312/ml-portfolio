@@ -51,7 +51,7 @@ export default async function AdminPreviewPage(props: AdminPreviewPageProps) {
   const hasDynamicSections = visibleSections.length > 0;
 
   const themeContainerClass =
-    "min-h-screen bg-[linear-gradient(180deg,#2A0A0D_0%,#1A0709_38%,#0C0507_72%,#080506_100%)] text-[#F6EFEF] flex flex-col font-sans selection:bg-[#FF2E4D]/30 selection:text-[#FFD9DE] overflow-x-hidden w-full";
+    "min-h-screen bg-[linear-gradient(180deg,#2A0A0D_0%,#1A0709_38%,#0C0507_72%,#080506_100%)] text-[var(--admin-text)] flex flex-col font-sans selection:bg-[rgb(var(--admin-accent-rgb)/0.30)] selection:text-[var(--admin-text)] overflow-x-hidden w-full";
 
   return (
     <div

@@ -54,9 +54,9 @@ export const SectionRow: React.FC<SectionRowProps> = ({
 
   return (
     <div
-      className={`group bg-[#170D10] border transition-all rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+      className={`group bg-[var(--admin-surface)] border transition-all rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 ${
         section.enabled
-          ? 'border-white/10 hover:border-[#E01B3C]/30'
+          ? 'border-white/10 hover:border-[rgb(var(--admin-accent-fill-rgb)/0.30)]'
           : 'border-white/5 opacity-70 bg-[#0A0D14]'
       }`}
     >
@@ -66,8 +66,8 @@ export const SectionRow: React.FC<SectionRowProps> = ({
         <div
           className={`w-9 h-9 rounded-xl border font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
             section.enabled
-              ? 'bg-[#E01B3C]/10 border-[#E01B3C]/30 text-[#FF2E4D]'
-              : 'bg-white/5 border-white/10 text-[#B09EA1]'
+              ? 'bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border-[rgb(var(--admin-accent-fill-rgb)/0.30)] text-[var(--admin-accent)]'
+              : 'bg-white/5 border-white/10 text-[var(--admin-text-2)]'
           }`}
           title={`Display Sequence #${section.display_order}`}
         >
@@ -80,15 +80,15 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             <span className="text-base select-none" aria-hidden="true">
               {icon}
             </span>
-            <h4 className="text-sm font-bold text-[#F6EFEF] truncate">{section.title}</h4>
+            <h4 className="text-sm font-bold text-[var(--admin-text)] truncate">{section.title}</h4>
 
             {/* Section Type Badge */}
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/5 text-[#B09EA1] border border-white/5">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white/5 text-[var(--admin-text-2)] border border-white/5">
               {section.type}
             </span>
 
             {/* Stable Anchor Slug */}
-            <span className="text-[11px] font-mono text-[#E01B3C]/80">
+            <span className="text-[11px] font-mono text-[rgb(var(--admin-accent-fill-rgb)/0.80)]">
               #{section.slug}
             </span>
           </div>
@@ -100,8 +100,8 @@ export const SectionRow: React.FC<SectionRowProps> = ({
                 section.status === 'published'
                   ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
                   : section.status === 'draft'
-                  ? 'bg-[#E01B3C]/10 text-[#FF2E4D] border-[#E01B3C]/20'
-                  : 'bg-[#A08E92]/10 text-[#B09EA1] border-[#A08E92]/20'
+                  ? 'bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] text-[var(--admin-accent)] border-[rgb(var(--admin-accent-fill-rgb)/0.20)]'
+                  : 'bg-[rgb(var(--admin-muted-rgb)/0.10)] text-[var(--admin-text-2)] border-[rgb(var(--admin-muted-rgb)/0.20)]'
               }`}
             >
               ● {section.status.toUpperCase()}
@@ -111,7 +111,7 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             <span
               className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${
                 section.enabled
-                  ? 'bg-[#E01B3C]/10 text-[#FF2E4D] border-[#E01B3C]/20'
+                  ? 'bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] text-[var(--admin-accent)] border-[rgb(var(--admin-accent-fill-rgb)/0.20)]'
                   : 'bg-rose-500/10 text-rose-400 border-rose-500/20'
               }`}
             >
@@ -122,7 +122,7 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             {cmsLink && (
               <Link
                 href={cmsLink.href}
-                className="text-[11px] font-mono text-[#B09EA1] hover:text-[#FF2E4D] hover:underline transition-colors flex items-center gap-1"
+                className="text-[11px] font-mono text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:underline transition-colors flex items-center gap-1"
                 title={`Open ${cmsLink.label}`}
               >
                 <span>Edit Content</span>
@@ -136,7 +136,7 @@ export const SectionRow: React.FC<SectionRowProps> = ({
       {/* Right: Controls & Actions */}
       <div className="flex items-center justify-between md:justify-end gap-2.5 sm:gap-3 shrink-0 pt-2 md:pt-0 border-t md:border-t-0 border-white/5">
         {/* Accessible Move Up / Down Buttons (Requirement 8, 40) */}
-        <div className="flex items-center gap-1 bg-[#080506] border border-white/10 rounded-xl p-1">
+        <div className="flex items-center gap-1 bg-[var(--admin-bg)] border border-white/10 rounded-xl p-1">
           <button
             type="button"
             onClick={() => onMoveUp(index)}
@@ -144,8 +144,8 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             aria-label={`Move ${section.title} section up`}
             className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs transition-colors focus-ring cursor-pointer ${
               isFirst || loading
-                ? 'text-[#7A5C61] cursor-not-allowed'
-                : 'text-[#D9CACC] hover:text-[#FF2E4D] hover:bg-white/5 active:scale-95'
+                ? 'text-[var(--admin-muted)] cursor-not-allowed'
+                : 'text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:bg-white/5 active:scale-95'
             }`}
             title="Move Up"
           >
@@ -158,8 +158,8 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             aria-label={`Move ${section.title} section down`}
             className={`w-8 h-8 rounded-lg flex items-center justify-center font-bold text-xs transition-colors focus-ring cursor-pointer ${
               isLast || loading
-                ? 'text-[#7A5C61] cursor-not-allowed'
-                : 'text-[#D9CACC] hover:text-[#FF2E4D] hover:bg-white/5 active:scale-95'
+                ? 'text-[var(--admin-muted)] cursor-not-allowed'
+                : 'text-[var(--admin-text-2)] hover:text-[var(--admin-accent)] hover:bg-white/5 active:scale-95'
             }`}
             title="Move Down"
           >
@@ -170,7 +170,7 @@ export const SectionRow: React.FC<SectionRowProps> = ({
         {/* Enable / Disable Toggle (Requirement 12, 13) */}
         {isHero ? (
           <div
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-[#FF2E4D] text-xs font-mono select-none"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] text-[var(--admin-accent)] text-xs font-mono select-none"
             title="The Hero section provides the critical viewport identity and cannot be disabled to protect public portfolio integrity."
           >
             <span>🔒</span>
@@ -189,12 +189,12 @@ export const SectionRow: React.FC<SectionRowProps> = ({
             className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-mono transition-colors focus-ring cursor-pointer ${
               section.enabled
                 ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30 hover:bg-emerald-500/20'
-                : 'bg-white/5 text-[#B09EA1] border-white/10 hover:bg-white/10 hover:text-[#EDE3E4]'
+                : 'bg-white/5 text-[var(--admin-text-2)] border-white/10 hover:bg-white/10 hover:text-[var(--admin-text)]'
             }`}
           >
             <span
               className={`w-2 h-2 rounded-full ${
-                section.enabled ? 'bg-emerald-400' : 'bg-[#A08E92]'
+                section.enabled ? 'bg-emerald-400' : 'bg-[var(--admin-muted)]'
               }`}
             />
             <span>{section.enabled ? 'Enabled' : 'Disabled'}</span>

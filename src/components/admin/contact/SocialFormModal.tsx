@@ -114,20 +114,20 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
       aria-labelledby="social-modal-title"
     >
       <div className="w-full max-w-lg">
-        <Card variant="standard" className="bg-[#170D10] border-white/10 shadow-2xl overflow-hidden">
+        <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10 shadow-2xl overflow-hidden">
           <CardHeader className="p-5 border-b border-white/10 flex flex-row items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-base text-[#FF2E4D]">
+              <div className="w-8 h-8 rounded-lg bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] flex items-center justify-center text-base text-[var(--admin-accent)]">
                 {platform ? getPlatformIcon(platform) : '🔗'}
               </div>
-              <CardTitle id="social-modal-title" className="text-base font-bold text-[#F6EFEF]">
+              <CardTitle id="social-modal-title" className="text-base font-bold text-[var(--admin-text)]">
                 {isEditing ? 'Edit Social Link' : 'Add Social Link'}
               </CardTitle>
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="text-[#B09EA1] hover:text-[#EDE3E4] transition-colors p-1.5 rounded-lg hover:bg-white/5 focus-ring"
+              className="text-[var(--admin-text-2)] hover:text-[var(--admin-text)] transition-colors p-1.5 rounded-lg hover:bg-white/5 focus-ring"
               aria-label="Close dialog"
             >
               ✕
@@ -150,9 +150,9 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
               <div>
                 <label
                   htmlFor="social-platform"
-                  className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                  className="block text-xs font-mono font-medium text-[var(--admin-text-2)] mb-1.5"
                 >
-                  Platform Name <span className="text-[#FF2E4D]">*</span>
+                  Platform Name <span className="text-[var(--admin-accent)]">*</span>
                 </label>
                 <Input
                   id="social-platform"
@@ -166,7 +166,7 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
                   }}
                   required
                 />
-                <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+                <p className="text-[11px] text-[var(--admin-muted)] mt-1 font-mono">
                   Enter any service name without restrictions.
                 </p>
               </div>
@@ -175,9 +175,9 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
               <div>
                 <label
                   htmlFor="social-label"
-                  className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                  className="block text-xs font-mono font-medium text-[var(--admin-text-2)] mb-1.5"
                 >
-                  Display Label <span className="text-[#A08E92] font-normal">(Optional)</span>
+                  Display Label <span className="text-[var(--admin-muted)] font-normal">(Optional)</span>
                 </label>
                 <Input
                   id="social-label"
@@ -191,9 +191,9 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
               <div>
                 <label
                   htmlFor="social-url"
-                  className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                  className="block text-xs font-mono font-medium text-[var(--admin-text-2)] mb-1.5"
                 >
-                  Destination URL <span className="text-[#FF2E4D]">*</span>
+                  Destination URL <span className="text-[var(--admin-accent)]">*</span>
                 </label>
                 <Input
                   id="social-url"
@@ -203,7 +203,7 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
                   onChange={(e) => setUrl(e.target.value)}
                   required
                 />
-                <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+                <p className="text-[11px] text-[var(--admin-muted)] mt-1 font-mono">
                   Must be a valid web URL starting with https://, http://, or mailto:
                 </p>
               </div>
@@ -213,7 +213,7 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
                 <div>
                   <label
                     htmlFor="social-order"
-                    className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                    className="block text-xs font-mono font-medium text-[var(--admin-text-2)] mb-1.5"
                   >
                     Display Order
                   </label>
@@ -227,18 +227,18 @@ export const SocialFormModal: React.FC<SocialFormModalProps> = ({
                 </div>
 
                 <div className="flex flex-col justify-end">
-                  <label className="flex items-center gap-3 p-3 rounded-xl bg-[#201014] border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
+                  <label className="flex items-center gap-3 p-3 rounded-xl bg-[var(--admin-surface-elev)] border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
                     <input
                       type="checkbox"
                       checked={enabled}
                       onChange={(e) => setEnabled(e.target.checked)}
-                      className="w-4 h-4 rounded border-[#3A1A1E] bg-[#120A0C] text-[#E01B3C] focus:ring-[#E01B3C]/20"
+                      className="w-4 h-4 rounded border-[#3A1A1E] bg-[var(--admin-surface)] text-[var(--admin-accent-fill)] focus:ring-[rgb(var(--admin-accent-fill-rgb)/0.20)]"
                     />
                     <div>
-                      <span className="text-xs font-medium text-[#EDE3E4] block">
+                      <span className="text-xs font-medium text-[var(--admin-text)] block">
                         Visible on Portfolio
                       </span>
-                      <span className="text-[10px] text-[#A08E92] font-mono">
+                      <span className="text-[10px] text-[var(--admin-muted)] font-mono">
                         {enabled ? 'Active publicly' : 'Hidden from visitors'}
                       </span>
                     </div>

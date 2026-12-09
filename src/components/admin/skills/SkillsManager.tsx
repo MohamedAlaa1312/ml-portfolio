@@ -395,7 +395,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
           </div>
           <button
             onClick={() => setFeedback(null)}
-            className="text-[#B09EA1] hover:text-[#EDE3E4] cursor-pointer ml-4"
+            className="text-[var(--admin-text-2)] hover:text-[var(--admin-text)] cursor-pointer ml-4"
           >
             ✕
           </button>
@@ -405,10 +405,10 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
       {/* Header & Quick Action Buttons */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-[#F6EFEF]">
+          <h2 className="text-2xl font-bold tracking-tight text-[var(--admin-text)]">
             Skills & Capabilities
           </h2>
-          <p className="text-sm text-[#B09EA1] mt-1">
+          <p className="text-sm text-[var(--admin-text-2)] mt-1">
             Manage your technical toolset, proficiencies, skill categories, and display hierarchy.
           </p>
           <div className="flex items-center gap-2 mt-3 flex-wrap">
@@ -453,8 +453,8 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
           onClick={() => setActiveTab('skills')}
           className={`pb-3 text-sm font-semibold transition-colors border-b-2 -mb-[1px] cursor-pointer ${
             activeTab === 'skills'
-              ? 'border-[#E01B3C] text-[#FF2E4D]'
-              : 'border-transparent text-[#B09EA1] hover:text-[#EDE3E4]'
+              ? 'border-[var(--admin-accent-fill)] text-[var(--admin-accent)]'
+              : 'border-transparent text-[var(--admin-text-2)] hover:text-[var(--admin-text)]'
           }`}
         >
           Skills ({skills.length})
@@ -464,8 +464,8 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
           onClick={() => setActiveTab('categories')}
           className={`pb-3 text-sm font-semibold transition-colors border-b-2 -mb-[1px] cursor-pointer ${
             activeTab === 'categories'
-              ? 'border-[#E01B3C] text-[#FF2E4D]'
-              : 'border-transparent text-[#B09EA1] hover:text-[#EDE3E4]'
+              ? 'border-[var(--admin-accent-fill)] text-[var(--admin-accent)]'
+              : 'border-transparent text-[var(--admin-text-2)] hover:text-[var(--admin-text)]'
           }`}
         >
           Categories ({categories.length})
@@ -498,9 +498,9 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
 
           {/* Grouped Skills Display */}
           {Object.keys(groupedSkills).length === 0 ? (
-            <Card variant="standard" className="bg-[#170D10] border-white/10 text-center py-12">
+            <Card variant="standard" className="bg-[var(--admin-surface)] border-white/10 text-center py-12">
               <CardContent className="space-y-3">
-                <p className="text-[#B09EA1] text-base">No skills match the current filter.</p>
+                <p className="text-[var(--admin-text-2)] text-base">No skills match the current filter.</p>
                 <Button
                   variant="outline"
                   size="sm"
@@ -524,7 +524,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                       <span className="text-xl" role="img" aria-hidden="true">
                         {catMeta?.icon || '⚡'}
                       </span>
-                      <h3 className="text-base font-semibold text-[#F6EFEF]">{catName}</h3>
+                      <h3 className="text-base font-semibold text-[var(--admin-text)]">{catName}</h3>
                       <Badge variant="outline" className="text-[10px]">
                         {catSkills.length}
                       </Badge>
@@ -541,7 +541,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                       <Card
                         key={skill.id}
                         variant="standard"
-                        className={`bg-[#170D10] border-white/10 hover:border-white/20 transition-all ${
+                        className={`bg-[var(--admin-surface)] border-white/10 hover:border-white/20 transition-all ${
                           !skill.enabled ? 'opacity-60' : ''
                         }`}
                       >
@@ -550,7 +550,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 flex-wrap">
                               {skill.icon && <span className="text-sm">{skill.icon}</span>}
-                              <h4 className="font-semibold text-[#F6EFEF] text-sm truncate">
+                              <h4 className="font-semibold text-[var(--admin-text)] text-sm truncate">
                                 {skill.name}
                               </h4>
                               {skill.enabled ? (
@@ -573,7 +573,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                             {typeof skill.proficiency === 'number' && skill.proficiency > 0 && (
                               <div className="mt-2 w-full max-w-[140px] bg-white/10 rounded-full h-1 overflow-hidden">
                                 <div
-                                  className="bg-[#FF2E4D] h-full"
+                                  className="bg-[var(--admin-accent)] h-full"
                                   style={{ width: `${skill.proficiency}%` }}
                                 />
                               </div>
@@ -589,7 +589,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                                 onClick={() => handleReorderSkills(catName, index, 'up')}
                                 disabled={index === 0 || isReordering}
                                 aria-label={`Move ${skill.name} up`}
-                                className="p-1 px-1.5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-[10px]"
+                                className="p-1 px-1.5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--admin-text-2)] transition-colors cursor-pointer text-[10px]"
                                 title="Move Up"
                               >
                                 ▲
@@ -600,7 +600,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                                 onClick={() => handleReorderSkills(catName, index, 'down')}
                                 disabled={index === catSkills.length - 1 || isReordering}
                                 aria-label={`Move ${skill.name} down`}
-                                className="p-1 px-1.5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-[10px]"
+                                className="p-1 px-1.5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--admin-text-2)] transition-colors cursor-pointer text-[10px]"
                                 title="Move Down"
                               >
                                 ▼
@@ -614,7 +614,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                               className={`p-1.5 px-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                                 skill.enabled
                                   ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
-                                  : 'border-white/10 bg-white/5 text-[#B09EA1] hover:bg-white/10'
+                                  : 'border-white/10 bg-white/5 text-[var(--admin-text-2)] hover:bg-white/10'
                               }`}
                               title={skill.enabled ? 'Click to disable' : 'Click to enable'}
                             >
@@ -658,7 +658,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
       {activeTab === 'categories' && (
         <div className="space-y-4">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-[#B09EA1]">
+            <p className="text-sm text-[var(--admin-text-2)]">
               Categories group skills on the public portfolio. You can reorder, edit, or safely delete them.
             </p>
           </div>
@@ -743,10 +743,10 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
         description="Are you sure you want to delete this skill? This action cannot be undone."
       >
         <div className="space-y-4">
-          <p className="text-sm text-[#D9CACC]">
+          <p className="text-sm text-[var(--admin-text-2)]">
             You are about to permanently remove{' '}
-            <strong className="text-[#F6EFEF]">{deletingSkill?.name}</strong> from{' '}
-            <span className="text-[#FF2E4D]">{deletingSkill?.category}</span>.
+            <strong className="text-[var(--admin-text)]">{deletingSkill?.name}</strong> from{' '}
+            <span className="text-[var(--admin-accent)]">{deletingSkill?.category}</span>.
           </p>
 
           <div className="flex items-center justify-end gap-3 pt-4 border-t border-white/10">
@@ -807,13 +807,13 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
             </div>
           ) : (
             <>
-              <p className="text-sm text-[#D9CACC]">
+              <p className="text-sm text-[var(--admin-text-2)]">
                 Are you sure you want to delete category{' '}
-                <strong className="text-[#F6EFEF]">{deletingCategory?.name}</strong>?
+                <strong className="text-[var(--admin-text)]">{deletingCategory?.name}</strong>?
               </p>
               {deletingCategory &&
                 (skillCountMap[deletingCategory.name.toLowerCase()] || 0) > 0 && (
-                  <div className="p-3 bg-[#E01B3C]/10 border border-[#E01B3C]/30 rounded-lg text-[#FF2E4D] text-xs">
+                  <div className="p-3 bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.30)] rounded-lg text-[var(--admin-accent)] text-xs">
                     ⚠️ Warning: This category currently contains{' '}
                     <strong>{skillCountMap[deletingCategory.name.toLowerCase()]}</strong> skill(s).
                     Deleting it without reassigning may leave skills without a configured category.

@@ -192,21 +192,21 @@ export const ExperienceManager: React.FC<ExperienceManagerProps> = ({
   return (
     <div className="space-y-6">
       {/* Page Module Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[#170D10] border border-white/10 p-5 rounded-2xl">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-[var(--admin-surface)] border border-white/10 p-5 rounded-2xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-lg shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[rgb(var(--admin-accent-fill-rgb)/0.10)] border border-[rgb(var(--admin-accent-fill-rgb)/0.20)] flex items-center justify-center text-lg shrink-0">
             💼
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-base sm:text-lg font-bold text-[#F6EFEF]">
+              <h2 className="text-base sm:text-lg font-bold text-[var(--admin-text)]">
                 Experience Management
               </h2>
               <Badge variant="accent">
                 {experiences.length} Record{experiences.length === 1 ? '' : 's'}
               </Badge>
             </div>
-            <p className="text-xs text-[#B09EA1] font-mono">
+            <p className="text-xs text-[var(--admin-text-2)] font-mono">
               Manage professional career milestones, achievements, and tech stacks
             </p>
           </div>
