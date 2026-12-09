@@ -1,5 +1,6 @@
 import type { ThemeDefinition, ThemeValidationResult } from './types';
 import { auroraBlueTheme } from './aurora-blue';
+import { monochromeTheme } from './monochrome';
 
 /**
  * ==============================================================================
@@ -114,9 +115,10 @@ class ThemeRegistryManager {
   private defaultThemeId: string = 'aurora-blue';
 
   constructor() {
-    // Neon Ember is the portfolio's single theme. A retired theme id stored in
-    // site settings resolves to it through the normal unregistered-id fallback.
+    // Two peer themes: Neon Ember (live) and Monochrome. Either can be the
+    // active theme; a retired id resolves through the unregistered-id fallback.
     this.register(auroraBlueTheme);
+    this.register(monochromeTheme);
   }
 
   /**

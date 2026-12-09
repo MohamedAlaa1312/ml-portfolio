@@ -220,6 +220,12 @@ export interface ThemeDefinition {
   previewMetadata?: ThemePreviewMetadata;
   tokens: ThemeTokens;
   layout: ThemeLayoutConfig;
+  /**
+   * Page-level wrapper classes (background gradient, base text colour) for this
+   * theme. Each theme owns its own page surface so one stored theme setting
+   * drives the whole public page.
+   */
+  containerClass?: string;
   renderers: ThemeRenderers;
 }
 
