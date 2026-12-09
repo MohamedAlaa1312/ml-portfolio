@@ -241,7 +241,7 @@ export const AdminService = {
     try {
       const supabase = await getDbClient();
       const updates = orderedIds.map((id, index) => {
-        let q = (supabase as any).from('sections').update({ display_order: index + 1 });
+        const q = (supabase as any).from('sections').update({ display_order: index + 1 });
         if (isValidUuid(id)) {
           return q.eq('id', id);
         } else {
@@ -458,7 +458,7 @@ export const AdminService = {
     try {
       const supabase = await getDbClient();
       const updates = orderedIds.map((id, index) => {
-        let q = (supabase as any).from('projects').update({ display_order: index + 1 });
+        const q = (supabase as any).from('projects').update({ display_order: index + 1 });
         if (isValidUuid(id)) {
           return q.eq('id', id);
         } else {

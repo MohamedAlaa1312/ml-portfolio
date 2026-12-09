@@ -20,7 +20,7 @@ INSERT INTO public.site_settings (
     seo_title,
     seo_description
 ) VALUES (
-    'Mohamed Khaled',
+    'Mohamed Alaa',
     'Machine Learning Engineer',
     'Machine Learning Engineer',
     'Turning Data Into Intelligent Solutions',
@@ -34,9 +34,9 @@ INSERT INTO public.site_settings (
         "x": "https://x.com",
         "email": "mailto:mohamed@example.com"
     }'::jsonb,
-    'Mohamed Khaled',
+    'Mohamed Alaa',
     'Machine Learning Engineer',
-    '/documents/resume.pdf',
+    NULL,
     'Mohamed Khaled | Machine Learning Engineer Portfolio',
     'Machine Learning Engineer portfolio showcasing AI architectures, deep learning models, data science pipelines, and verified certifications.'
 )
