@@ -29,17 +29,16 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
   return (
     <section
       id="projects"
-      data-nav-invert="true"
-      className="relative bg-[#F6F1F0] px-4 py-24 text-[#120A0C] sm:px-6 sm:py-32"
+      className="relative bg-[#0C0507] px-4 py-24 text-[#F6EFEF] sm:px-6 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#120A0C]/90 sm:text-[8vw] lg:text-[6.5rem]">
+            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F6EFEF] sm:text-[8vw] lg:text-[6.5rem]">
               {content?.title || 'Projects'}
             </h2>
             {content?.subtitle && (
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6E5A5E] sm:text-base">{content.subtitle}</p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#C9B8BB] sm:text-base">{content.subtitle}</p>
             )}
           </div>
           <div className="flex items-center gap-2">
@@ -63,7 +62,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
         </div>
 
         {projects.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-black/10 bg-white p-6 text-sm text-[#6E5A5E]">
+          <p className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-[#C9B8BB]">
             No projects are published yet.
           </p>
         ) : (
@@ -81,9 +80,9 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
                 >
                   <article
                     data-project-card="true"
-                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-[0_18px_50px_-30px_rgba(18,10,12,0.45)]"
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3EDEC]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#170D10]">
                       {image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -93,14 +92,14 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#B3A0A3]">
+                        <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.2em] text-[#A08E92]">
                           {project.title}
                         </div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-bold leading-snug text-[#120A0C]">{project.title}</h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#6E5A5E]">
+                      <h3 className="text-lg font-bold leading-snug text-[#F6EFEF]">{project.title}</h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#C9B8BB]">
                         {project.short_description}
                       </p>
                       <button
