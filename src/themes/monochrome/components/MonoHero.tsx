@@ -12,7 +12,7 @@ import type { ThemeHeroProps } from '../../types';
  * hanging still.
  */
 const K = 26; // spring stiffness toward the driven target angle
-const C = 2.15; // damping: under-damped enough to overshoot once, then settle
+const C = 1.9; // damping: under-damped enough to overshoot once, then settle
 const MAX_ANGLE = 0.5; // radians, hard stop so the card never flips
 
 export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
@@ -37,7 +37,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
     const onMove = (e: MouseEvent) => {
       const x = e.clientX / window.innerWidth - 0.5; // -0.5 .. 0.5
-      state.current.pointer = x * MAX_ANGLE * 1.35;
+      state.current.pointer = x * MAX_ANGLE * 1.7;
     };
     const onLeave = () => {
       state.current.pointer = 0;
@@ -63,7 +63,9 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       const s = state.current;
       // On touch there is no pointer: a slow sway keeps it alive, and scroll
       // impulses still push it.
-      const idleSway = fine ? 0 : Math.sin(idle * 1.15) * 0.055;
+      // A live card never hangs dead still: a slow sway runs on every device,
+      // larger on touch where there is no pointer to follow.
+      const idleSway = Math.sin(idle * 1.05) * (fine ? 0.022 : 0.06);
       s.target = s.pointer + idleSway + s.scrollImpulse * 0.22;
       s.scrollImpulse *= 0.9;
       // Pendulum: angular acceleration toward the target minus damping.
@@ -84,6 +86,10 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         // shifts sideways with it, so the strap reads as carrying the weight.
         cardRef.current.style.setProperty('--strap-shift', `${(s.angle * 15).toFixed(2)}px`);
         cardRef.current.style.setProperty('--strap-angle', `${(s.angle * 0.42).toFixed(4)}rad`);
+        // Sheen and photo parallax follow the swing, so the card catches light
+        // as it turns instead of sliding as a flat plane.
+        cardRef.current.style.setProperty('--sheen', `${(50 + s.angle * 110).toFixed(1)}%`);
+        cardRef.current.style.setProperty('--tilt', `${(s.angle * 3.2).toFixed(2)}px`);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -223,10 +229,18 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                     }}
                   />
                 </div>
-                <div className="flex items-center justify-between border-b border-white/12 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.28em] text-[#6E6E77]">
-                  <span>Visitor</span>
+                {/* card head: live status + model-card framing */}
+                <div className="flex items-center justify-between border-b border-white/12 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.26em] text-[#8A8A93]">
+                  <span className="flex items-center gap-1.5">
+                    <span className="relative flex h-1.5 w-1.5">
+                      <span className="absolute inset-0 animate-ping rounded-full bg-[#7CFFB2] opacity-70" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#7CFFB2]" />
+                    </span>
+                    Open to work
+                  </span>
                   <span>2026</span>
                 </div>
+
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#101014]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -236,23 +250,70 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                     height={1096}
                     onError={() => setCutoutMissing(true)}
                     className="h-full w-full object-cover object-top grayscale contrast-[1.05]"
+                    style={{ transform: 'translateY(var(--tilt, 0px)) scale(1.04)' }}
                   />
-                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,10,0.85),transparent_55%)]" />
+                  {/* sheen that travels with the swing */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 mix-blend-screen opacity-40"
+                    style={{
+                      background:
+                        'linear-gradient(115deg, transparent 30%, rgba(255,255,255,0.5) 46%, transparent 62%)',
+                      backgroundSize: '220% 100%',
+                      backgroundPosition: 'var(--sheen, 50%) 0',
+                    }}
+                  />
+                  {/* corner registration marks */}
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-2">
+                    <span className="absolute left-0 top-0 h-2.5 w-2.5 border-l border-t border-white/40" />
+                    <span className="absolute right-0 top-0 h-2.5 w-2.5 border-r border-t border-white/40" />
+                    <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-white/40" />
+                    <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-white/40" />
+                  </div>
+                  <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_top,rgba(8,8,10,0.9),transparent_58%)]" />
+                  <span className="absolute bottom-2 left-3 font-mono text-[8px] uppercase tracking-[0.3em] text-white/60">
+                    Model card
+                  </span>
                 </div>
+
                 <div className="px-4 pb-4 pt-3">
-                  <div className="font-display text-[15px] uppercase leading-tight tracking-[-0.01em] text-[#F2F2F3]">
+                  <div className="font-display text-[16px] uppercase leading-none tracking-[-0.01em] text-[#F2F2F3]">
                     {settings?.name || 'Mohamed Alaa'}
                   </div>
-                  <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.26em] text-[#8E8E97]">
+                  <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8E8E97]">
                     {role}
                   </div>
-                  <div className="mt-3 flex items-end justify-between gap-3">
-                    <div className="flex h-6 items-end gap-[2px]" aria-hidden="true">
-                      {[3, 7, 4, 9, 5, 8, 3, 6, 9, 4, 7, 3, 8, 5].map((h, i) => (
-                        <span key={i} className="block w-[2px] bg-white/55" style={{ height: `${h * 2.2}px` }} />
-                      ))}
+
+                  {/* the card's data block: identity as a record */}
+                  <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/12 pt-2.5 font-mono text-[8px] uppercase tracking-[0.18em]">
+                    <div>
+                      <dt className="text-[#6E6E77]">Id</dt>
+                      <dd className="text-[#D6D6DA]">MA-2026-0712</dd>
                     </div>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#6E6E77]">ML / AI</span>
+                    <div>
+                      <dt className="text-[#6E6E77]">Field</dt>
+                      <dd className="text-[#D6D6DA]">ML / Data</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#6E6E77]">Issued</dt>
+                      <dd className="text-[#D6D6DA]">12 / 2026</dd>
+                    </div>
+                    <div>
+                      <dt className="text-[#6E6E77]">Valid</dt>
+                      <dd className="text-[#D6D6DA]">Open ended</dd>
+                    </div>
+                  </dl>
+
+                  <div className="mt-3 flex items-end justify-between gap-3 border-t border-white/12 pt-2.5">
+                    <div>
+                      <div className="flex h-7 items-end gap-[2px]" aria-hidden="true">
+                        {[3, 7, 4, 9, 5, 8, 3, 6, 9, 4, 7, 3, 8, 5, 9, 4, 6, 3, 7, 5].map((h, i) => (
+                          <span key={i} className="block w-[2px] bg-white/60" style={{ height: `${h * 2.6}px` }} />
+                        ))}
+                      </div>
+                      <div className="mt-1 font-mono text-[7px] tracking-[0.32em] text-[#6E6E77]">0 0 7 1 2 0 0 6</div>
+                    </div>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.24em] text-[#6E6E77]">ML / AI</span>
                   </div>
                 </div>
               </div>
