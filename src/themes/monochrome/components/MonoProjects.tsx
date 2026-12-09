@@ -26,6 +26,13 @@ const FOLDER_GRADIENTS = [
 ];
 const FOLDER_TINTS = ['#20948A', '#C45834', '#B7D24A', '#C9C0AE', '#9A6BB0'];
 
+/**
+ * One continuous silhouette: the tab is part of the same cut as the body, so it
+ * can never read as a separate block floating behind the card.
+ */
+const FOLDER_CLIP =
+  'polygon(0 40px, 0 26px, 12px 26px, 30px 4px, 52% 4px, 56% 40px, 100% 40px, 100% 100%, 0 100%)';
+
 export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsList }) => {
   const projects = (projectsList || [])
     .filter((project) => project.status === 'published' && project.enabled !== false)
@@ -49,85 +56,82 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
         <p className="mx-auto mt-12 max-w-[1180px] text-sm text-[#A2937F]">No published projects yet.</p>
       ) : (
         <div
-          className="mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-6 lg:mt-16 lg:snap-none lg:overflow-visible lg:pb-0"
+          className="mx-auto mt-14 flex max-w-[1180px] snap-x snap-mandatory gap-0 overflow-x-auto pb-8 lg:mt-20 lg:snap-none lg:overflow-visible lg:pb-10"
           onMouseLeave={() => setOpenIndex(null)}
         >
           {projects.map((project, i) => {
             const isOpen = openIndex === i;
             const tint = FOLDER_TINTS[i % FOLDER_TINTS.length];
             return (
-              <Reveal
-                key={project.id}
-                delayMs={i * 70}
-                className="shrink-0 snap-center lg:shrink"
-              >
+              <Reveal key={project.id} delayMs={i * 70} className="shrink-0 snap-center lg:shrink">
                 <article
                   data-folder
                   onMouseEnter={() => setOpenIndex(i)}
                   onFocus={() => setOpenIndex(i)}
-                  className="group relative h-full w-[78vw] shrink-0 pt-4 transition-all duration-[520ms] ease-[cubic-bezier(.16,1,.3,1)] sm:w-[60vw] lg:w-auto lg:shrink"
+                  className="group relative w-[74vw] shrink-0 pt-6 transition-all duration-[520ms] ease-[cubic-bezier(.16,1,.3,1)] sm:w-[52vw] lg:w-auto lg:shrink"
                   style={{
-                    flexBasis: undefined,
-                    marginLeft: undefined,
-                    // Overlap: each folder tucks half under the next; the open
-                    // one claims the room and rises above the row.
-                    ...(typeof window !== 'undefined' && window.innerWidth >= 1024
-                      ? { marginLeft: i === 0 ? 0 : isOpen ? '-6%' : '-22%', zIndex: isOpen ? 30 : 10 + i }
-                      : {}),
+                    // Each folder lies on the one to its left: they overlap, and
+                    // the open one takes the room the others give up.
+                    flexBasis: isOpen ? '32%' : '21%',
+                    marginLeft: i === 0 ? 0 : '-10%',
+                    zIndex: isOpen ? 40 : 10 + i,
+                    transform: isOpen ? `translateY(${i * 5 - 12}px)` : `translateY(${i * 5}px)`,
+                    filter: 'drop-shadow(-22px 14px 26px rgba(0,0,0,0.85))',
                   }}
                 >
-                  {/* folder tab */}
+                  {/* the sheet behind: what makes it read as a folder with depth */}
                   <div
                     aria-hidden="true"
-                    className="absolute left-5 top-0 h-[18px] w-[44%] rounded-t-[10px] transition-all duration-500"
-                    style={{
-                      background: FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
-                      boxShadow: `inset 0 1px 0 rgba(255,255,255,0.16), inset 0 -8px 12px -8px ${tint}`,
-                    }}
+                    className="absolute inset-x-[3%] top-2 bottom-0 rounded-[14px] opacity-80"
+                    style={{ background: `linear-gradient(160deg, ${tint}44, rgba(0,0,0,0.5))` }}
                   />
-                  {/* folder body */}
                   <div
-                    className="relative overflow-hidden rounded-[18px] rounded-tl-[6px] border transition-all duration-[520ms]"
+                    className="relative h-full transition-all duration-[520ms]"
                     style={{
+                      clipPath: FOLDER_CLIP,
                       background: FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
-                      borderColor: isOpen ? tint : 'rgba(32,148,138,0.28)',
+                      // the lit left edge is what tells the eye it sits on top
                       boxShadow: isOpen
-                        ? `0 30px 70px -30px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px ${tint}55`
-                        : '0 20px 50px -30px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.1)',
-                      transform: isOpen ? 'translateY(-6px)' : 'translateY(0)',
+                        ? `inset 2px 0 0 ${tint}cc, inset 0 2px 0 rgba(255,255,255,0.22), inset -1px -1px 0 rgba(255,255,255,0.12)`
+                        : `inset 2px 0 0 ${tint}88, inset 0 2px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(255,255,255,0.08)`,
                     }}
                   >
-                    {/* the folder's content: the project image on the face */}
-                    <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-0 top-0 h-[40px]"
+                      style={{
+                        background: `linear-gradient(180deg, ${tint}33, transparent)`,
+                        clipPath: 'polygon(0 26px, 12px 26px, 30px 4px, 52% 4px, 56% 40px, 0 40px)',
+                      }}
+                    />
+                    <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ marginTop: '30px' }}>
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
-                          src={(project.thumbnail_url) as string}
+                          src={project.thumbnail_url}
                           alt={project.title}
-                          className="h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]"
+                          className="h-full w-full object-cover transition-transform duration-[700ms] ease-out group-hover:scale-[1.05]"
                         />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.2em] text-[#A2937F]">
                           {project.title}
                         </div>
                       )}
-                      {/* the sheet of the folder lifting slightly */}
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-x-3 bottom-0 h-8 rounded-t-[10px] opacity-70 transition-transform duration-500 group-hover:-translate-y-1"
-                        style={{ background: `linear-gradient(to top, ${tint}33, transparent)` }}
+                        className="pointer-events-none absolute inset-0"
+                        style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-
-                    <div className="flex flex-col gap-2 p-5">
-                      <h3 className="text-base font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
-                      <p className="line-clamp-2 text-[13px] leading-relaxed text-[#B8AA95]">
+                    <div className="flex flex-col gap-2 px-5 pb-5 pt-3">
+                      <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
+                      <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#B8AA95]">
                         {project.short_description}
                       </p>
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="mt-3 inline-flex w-fit items-center gap-2 rounded-full bg-[#EFE4D2] px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
+                        className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
                       >
                         Details
                         <span aria-hidden="true">→</span>

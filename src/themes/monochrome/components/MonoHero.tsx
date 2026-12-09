@@ -129,7 +129,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       const side = s.len * Math.sin(s.angle);
       const drop = s.len * Math.cos(s.angle);
       if (strapBoxRef.current) {
-        strapBoxRef.current.style.height = `${s.len.toFixed(1)}px`;
+        strapBoxRef.current.style.height = `${(s.len + 8).toFixed(1)}px`;
         strapBoxRef.current.style.transform = `translateX(-50%) rotate(${s.angle.toFixed(4)}rad)`;
         strapBoxRef.current.style.width = `${Math.max(20, 30 - (s.len - REST_LEN) * 0.028).toFixed(1)}px`;
       }
@@ -290,7 +290,10 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               style={{ transformOrigin: '50% 0%', transform: 'translate(-50%, 0)' }}
             >
               {/* metal grip: barrel, jaw and rivet, biting the punch slot */}
-              <div aria-hidden="true" className="relative z-10 mx-auto -mt-1 flex h-[30px] w-[42px] flex-col items-center">
+              <div
+                aria-hidden="true"
+                className="absolute left-1/2 top-[-15px] z-20 flex h-[30px] w-[42px] -translate-x-1/2 flex-col items-center"
+              >
                 <div
                   className="h-[13px] w-[34px] rounded-t-[7px]"
                   style={{
@@ -310,9 +313,9 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                   style={{ background: 'radial-gradient(circle at 35% 30%,#FFF7E8,#8C8477)' }}
                 />
               </div>
-              <div className="relative -mt-[9px] border border-white/20 bg-[#0B0B0E] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
-                {/* punch slot the grip hangs from */}
-                <div aria-hidden="true" className="flex justify-center pt-2">
+              <div className="relative border border-white/20 bg-[#0B0B0E] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+                {/* punch slot: the exact point the strap ends at */}
+                <div aria-hidden="true" className="flex justify-center pt-[5px]">
                   <span
                     className="block h-[6px] w-[34px] rounded-full"
                     style={{
