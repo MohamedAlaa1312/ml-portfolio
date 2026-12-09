@@ -8,21 +8,21 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-white/5 text-slate-300 border-white/10',
-  accent: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
-  gold: 'bg-amber-400/10 text-amber-300 border-amber-400/30',
+  default: 'bg-white/5 text-[#D9CACC] border-white/10',
+  accent: 'bg-[#E01B3C]/10 text-[#FF2E4D] border-[#E01B3C]/30',
+  gold: 'bg-[#FF2E4D]/10 text-[#FF2E4D] border-[#FF2E4D]/30',
   crimson: 'bg-red-500/10 text-red-400 border-red-500/30',
   success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-  outline: 'bg-transparent text-slate-400 border-white/15',
+  outline: 'bg-transparent text-[#B09EA1] border-white/15',
 };
 
 const dotStyles: Record<BadgeVariant, string> = {
-  default: 'bg-slate-400',
-  accent: 'bg-amber-500 animate-pulse',
-  gold: 'bg-amber-400',
+  default: 'bg-[#B09EA1]',
+  accent: 'bg-[#E01B3C] animate-pulse',
+  gold: 'bg-[#FF2E4D]',
   crimson: 'bg-red-500',
   success: 'bg-emerald-400 animate-pulse',
-  outline: 'bg-slate-500',
+  outline: 'bg-[#A08E92]',
 };
 
 export const Badge: React.FC<BadgeProps> = ({

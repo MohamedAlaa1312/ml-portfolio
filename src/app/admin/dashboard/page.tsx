@@ -208,14 +208,14 @@ export default async function AdminDashboardPage() {
       <div className="space-y-6 sm:space-y-8 w-full">
         {/* Unpublished Changes Alert Banner */}
         {draftsCount > 0 && (
-          <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono animate-in fade-in duration-200">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono animate-in fade-in duration-200">
             <div className="flex items-center gap-3">
               <span className="text-xl">⚠️</span>
               <div>
-                <span className="font-bold text-amber-300 block text-sm">
+                <span className="font-bold text-[#FF2E4D] block text-sm">
                   {draftsCount} Unpublished {draftsCount === 1 ? 'Change' : 'Changes'} Pending
                 </span>
-                <span className="text-slate-400 text-xs">
+                <span className="text-[#B09EA1] text-xs">
                   Staged modifications are saved in draft and hidden from normal public visitors.
                 </span>
               </div>
@@ -224,13 +224,13 @@ export default async function AdminDashboardPage() {
               <a
                 href="/admin/preview"
                 target="_blank"
-                className="px-3 py-1.5 rounded-xl border border-amber-500/30 text-amber-300 hover:text-white hover:bg-amber-500/10 transition-colors min-h-[38px] inline-flex items-center"
+                className="px-3 py-1.5 rounded-xl border border-[#E01B3C]/30 text-[#FF2E4D] hover:text-white hover:bg-[#E01B3C]/10 transition-colors min-h-[38px] inline-flex items-center"
               >
                 Preview Drafts ↗
               </a>
               <a
                 href="/admin/publishing"
-                className="px-3.5 py-1.5 rounded-xl bg-amber-500 text-black font-bold hover:bg-amber-400 transition-colors min-h-[38px] inline-flex items-center"
+                className="px-3.5 py-1.5 rounded-xl bg-[#E01B3C] text-black font-bold hover:bg-[#FF2E4D] transition-colors min-h-[38px] inline-flex items-center"
               >
                 Review & Publish
               </a>
@@ -240,9 +240,9 @@ export default async function AdminDashboardPage() {
 
         {/* Backend & Security Infrastructure Status */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs font-mono">
-          <div className="bg-[#0D111A] border border-white/10 rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-[#170D10] border border-white/10 rounded-xl p-4 flex items-center justify-between">
             <div>
-              <span className="text-slate-400 block text-[11px]">Database Security</span>
+              <span className="text-[#B09EA1] block text-[11px]">Database Security</span>
               <span className="text-emerald-400 font-bold text-xs mt-0.5 block">
                 PostgreSQL RLS Active
               </span>
@@ -250,38 +250,38 @@ export default async function AdminDashboardPage() {
             <span className="text-emerald-400 text-lg">🛡️</span>
           </div>
 
-          <div className="bg-[#0D111A] border border-white/10 rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-[#170D10] border border-white/10 rounded-xl p-4 flex items-center justify-between">
             <div>
-              <span className="text-slate-400 block text-[11px]">Storage Buckets</span>
-              <span className="text-amber-400 font-bold text-xs mt-0.5 block">
+              <span className="text-[#B09EA1] block text-[11px]">Storage Buckets</span>
+              <span className="text-[#FF2E4D] font-bold text-xs mt-0.5 block">
                 3 Buckets Configured
               </span>
             </div>
-            <span className="text-amber-400 text-lg">📁</span>
+            <span className="text-[#FF2E4D] text-lg">📁</span>
           </div>
 
-          <div className="bg-[#0D111A] border border-white/10 rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-[#170D10] border border-white/10 rounded-xl p-4 flex items-center justify-between">
             <div>
-              <span className="text-slate-400 block text-[11px]">Session State</span>
-              <span className="text-blue-400 font-bold text-xs mt-0.5 block">
+              <span className="text-[#B09EA1] block text-[11px]">Session State</span>
+              <span className="text-[#FF2E4D] font-bold text-xs mt-0.5 block">
                 Secure SSR Cookies
               </span>
             </div>
-            <span className="text-blue-400 text-lg">🔐</span>
+            <span className="text-[#FF2E4D] text-lg">🔐</span>
           </div>
 
-          <div className="bg-[#0D111A] border border-white/10 rounded-xl p-4 flex items-center justify-between">
+          <div className="bg-[#170D10] border border-white/10 rounded-xl p-4 flex items-center justify-between">
             <div className="space-y-0.5">
-              <span className="text-slate-400 block text-[11px]">Presentation Theme</span>
+              <span className="text-[#B09EA1] block text-[11px]">Presentation Theme</span>
               <a
                 href="/admin/themes"
-                className="text-amber-400 hover:text-amber-300 font-bold text-xs block transition-colors truncate max-w-[180px]"
+                className="text-[#FF2E4D] hover:text-[#FF2E4D] font-bold text-xs block transition-colors truncate max-w-[180px]"
                 title={activeThemeName}
               >
                 {activeThemeName}
               </a>
               {draftThemeName ? (
-                <span className="text-[10px] text-amber-200/80 block font-mono truncate max-w-[180px]">
+                <span className="text-[10px] text-[#FFD9DE]/80 block font-mono truncate max-w-[180px]">
                   Draft: {draftThemeName}
                 </span>
               ) : (
@@ -290,7 +290,7 @@ export default async function AdminDashboardPage() {
                 </span>
               )}
             </div>
-            <span className="text-amber-400 text-lg">🎨</span>
+            <span className="text-[#FF2E4D] text-lg">🎨</span>
           </div>
         </div>
 

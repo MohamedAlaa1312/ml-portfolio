@@ -51,14 +51,14 @@ export const MediaCard: React.FC<MediaCardProps> = ({
           onViewDetails(media);
         }
       }}
-      className={`group relative bg-[#0D111A] border rounded-2xl overflow-hidden transition-all duration-200 cursor-pointer flex flex-col ${
+      className={`group relative bg-[#170D10] border rounded-2xl overflow-hidden transition-all duration-200 cursor-pointer flex flex-col ${
         isSelected
-          ? 'border-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.25)] ring-2 ring-amber-500/50'
-          : 'border-white/10 hover:border-amber-500/40 hover:shadow-lg hover:shadow-amber-500/5'
+          ? 'border-[#E01B3C] shadow-[0_0_20px_rgba(245,158,11,0.25)] ring-2 ring-[#E01B3C]/50'
+          : 'border-white/10 hover:border-[#E01B3C]/40 hover:shadow-lg hover:shadow-[#E01B3C]/5'
       }`}
     >
       {/* 1. Preview Container */}
-      <div className="relative aspect-video w-full bg-[#080B11] border-b border-white/5 overflow-hidden flex items-center justify-center">
+      <div className="relative aspect-video w-full bg-[#080506] border-b border-white/5 overflow-hidden flex items-center justify-center">
         {isImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -72,9 +72,9 @@ export const MediaCard: React.FC<MediaCardProps> = ({
             }}
           />
         ) : (
-          <div className="flex flex-col items-center justify-center gap-2 p-4 text-slate-400">
+          <div className="flex flex-col items-center justify-center gap-2 p-4 text-[#B09EA1]">
             <span className="text-4xl">📄</span>
-            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-amber-400">
+            <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#FF2E4D]">
               {extension} Document
             </span>
           </div>
@@ -95,7 +95,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
               In Use ({media.usageCount})
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-slate-800/80 text-slate-400 border border-white/10 backdrop-blur-sm">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-[#201014]/80 text-[#B09EA1] border border-white/10 backdrop-blur-sm">
               Unused
             </span>
           )}
@@ -106,13 +106,13 @@ export const MediaCard: React.FC<MediaCardProps> = ({
       <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
         <div>
           <h4
-            className="text-sm font-semibold text-slate-100 truncate group-hover:text-amber-400 transition-colors"
+            className="text-sm font-semibold text-[#F6EFEF] truncate group-hover:text-[#FF2E4D] transition-colors"
             title={media.title || media.file_name}
           >
             {media.title || media.file_name}
           </h4>
           <p
-            className="text-xs text-slate-400 font-mono truncate mt-0.5"
+            className="text-xs text-[#B09EA1] font-mono truncate mt-0.5"
             title={media.file_name}
           >
             {media.file_name}
@@ -120,7 +120,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
         </div>
 
         {/* Meta Specs */}
-        <div className="flex items-center justify-between text-[11px] font-mono text-slate-400 pt-2 border-t border-white/5">
+        <div className="flex items-center justify-between text-[11px] font-mono text-[#B09EA1] pt-2 border-t border-white/5">
           <span>{formatBytes(media.file_size)}</span>
           {media.width && media.height ? (
             <span>{media.width}×{media.height}</span>
@@ -139,7 +139,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
               e.stopPropagation();
               onViewDetails(media);
             }}
-            className="flex-1 text-xs font-mono py-1.5 h-auto min-h-0 border-white/10 hover:border-amber-500/40"
+            className="flex-1 text-xs font-mono py-1.5 h-auto min-h-0 border-white/10 hover:border-[#E01B3C]/40"
           >
             Details
           </Button>
@@ -149,7 +149,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
             variant="ghost"
             size="sm"
             onClick={handleCopyUrl}
-            className="text-xs font-mono py-1.5 px-2.5 h-auto min-h-0 text-slate-300 hover:text-amber-400"
+            className="text-xs font-mono py-1.5 px-2.5 h-auto min-h-0 text-[#D9CACC] hover:text-[#FF2E4D]"
             title="Copy Public URL"
           >
             {copied ? '✓ Copied' : '🔗 URL'}
@@ -166,7 +166,7 @@ export const MediaCard: React.FC<MediaCardProps> = ({
               }}
               className={`text-xs font-mono py-1.5 px-2.5 h-auto min-h-0 ${
                 media.inUse
-                  ? 'text-slate-600 hover:text-slate-500 cursor-not-allowed'
+                  ? 'text-[#7A5C61] hover:text-[#A08E92] cursor-not-allowed'
                   : 'text-rose-400 hover:text-rose-300 hover:bg-rose-500/10'
               }`}
               title={

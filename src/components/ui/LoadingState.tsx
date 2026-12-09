@@ -19,7 +19,7 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
     <div
       role="status"
       aria-label="Loading"
-      className={`inline-block rounded-full border-amber-500/20 border-t-amber-500 animate-spin ${sizeMap[size]} ${className}`}
+      className={`inline-block rounded-full border-[#E01B3C]/20 border-t-[#E01B3C] animate-spin ${sizeMap[size]} ${className}`}
     />
   );
 };
@@ -37,7 +37,7 @@ export const SkeletonText: React.FC<SkeletonProps & { lines?: number }> = ({
       {Array.from({ length: lines }).map((_, i) => (
         <div
           key={i}
-          className={`h-3.5 bg-[#1A2234] rounded-md ${
+          className={`h-3.5 bg-[#241216] rounded-md ${
             i === lines - 1 ? 'w-3/5' : 'w-full'
           }`}
         />
@@ -49,14 +49,14 @@ export const SkeletonText: React.FC<SkeletonProps & { lines?: number }> = ({
 export const SkeletonCard: React.FC<SkeletonProps> = ({ className = '' }) => {
   return (
     <div
-      className={`p-6 rounded-2xl bg-[#0D111A] border border-white/5 animate-pulse space-y-4 ${className}`}
+      className={`p-6 rounded-2xl bg-[#170D10] border border-white/5 animate-pulse space-y-4 ${className}`}
     >
-      <div className="w-1/3 h-4 bg-[#1A2234] rounded-md" />
-      <div className="w-full h-3 bg-[#161E31] rounded-md" />
-      <div className="w-2/3 h-3 bg-[#161E31] rounded-md" />
+      <div className="w-1/3 h-4 bg-[#241216] rounded-md" />
+      <div className="w-full h-3 bg-[#201014] rounded-md" />
+      <div className="w-2/3 h-3 bg-[#201014] rounded-md" />
       <div className="pt-2 flex gap-2">
-        <div className="w-16 h-5 bg-[#1A2234] rounded-md" />
-        <div className="w-16 h-5 bg-[#1A2234] rounded-md" />
+        <div className="w-16 h-5 bg-[#241216] rounded-md" />
+        <div className="w-16 h-5 bg-[#241216] rounded-md" />
       </div>
     </div>
   );

@@ -23,29 +23,29 @@ export const AdminPlaceholderModal: React.FC<AdminPlaceholderModalProps> = ({
 }) => {
   return (
     <Modal isOpen={isOpen} onClose={onClose} title={title} className="max-w-md">
-      <div className="space-y-4 text-slate-300">
-        <div className="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-2xl text-amber-400 mx-auto">
+      <div className="space-y-4 text-[#D9CACC]">
+        <div className="w-12 h-12 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex items-center justify-center text-2xl text-[#FF2E4D] mx-auto">
           ⚙️
         </div>
 
         <div className="text-center space-y-2">
-          <p className="font-mono text-xs text-amber-500 font-bold uppercase tracking-wider">
+          <p className="font-mono text-xs text-[#E01B3C] font-bold uppercase tracking-wider">
             {targetPhase} Module
           </p>
-          <h4 className="text-lg font-bold text-slate-100">{moduleName}</h4>
-          <p className="text-xs text-slate-400 leading-relaxed max-w-sm mx-auto">
+          <h4 className="text-lg font-bold text-[#F6EFEF]">{moduleName}</h4>
+          <p className="text-xs text-[#B09EA1] leading-relaxed max-w-sm mx-auto">
             {description}
           </p>
         </div>
 
-        <div className="p-3.5 rounded-xl bg-[#131926] border border-white/5 space-y-1 text-xs font-mono">
-          <div className="flex justify-between text-slate-400">
+        <div className="p-3.5 rounded-xl bg-[#201014] border border-white/5 space-y-1 text-xs font-mono">
+          <div className="flex justify-between text-[#B09EA1]">
             <span>Current Status:</span>
-            <span className="text-amber-400">Phase 5 (Foundation Shell)</span>
+            <span className="text-[#FF2E4D]">Phase 5 (Foundation Shell)</span>
           </div>
-          <div className="flex justify-between text-slate-400">
+          <div className="flex justify-between text-[#B09EA1]">
             <span>Editor Activation:</span>
-            <span className="text-slate-200">{targetPhase} & Beyond</span>
+            <span className="text-[#EDE3E4]">{targetPhase} & Beyond</span>
           </div>
         </div>
 

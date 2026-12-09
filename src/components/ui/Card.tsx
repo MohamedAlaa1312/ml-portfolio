@@ -8,15 +8,15 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantStyles: Record<CardVariant, string> = {
   standard:
-    'bg-[#0D111A] border border-white/10 shadow-md',
+    'bg-[#170D10] border border-white/10 shadow-md',
   elevated:
-    'bg-[#131926] border border-white/15 shadow-xl',
+    'bg-[#201014] border border-white/15 shadow-xl',
   cinematic:
-    'bg-gradient-to-b from-[#161E31]/90 to-[#0D111A]/95 border border-white/10 shadow-2xl backdrop-blur-sm',
+    'bg-gradient-to-b from-[#201014]/90 to-[#170D10]/95 border border-white/10 shadow-2xl backdrop-blur-sm',
   translucent:
-    'bg-[#0D111A]/70 backdrop-blur-md border border-white/10 shadow-lg',
+    'bg-[#170D10]/70 backdrop-blur-md border border-white/10 shadow-lg',
   interactive:
-    'bg-[#0D111A] border border-white/10 hover:border-amber-500/50 hover:shadow-amber-500/10 shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer',
+    'bg-[#170D10] border border-white/10 hover:border-[#E01B3C]/50 hover:shadow-[#E01B3C]/10 shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer',
 };
 
 export const Card: React.FC<CardProps> = ({
@@ -54,7 +54,7 @@ export const CardTitle: React.FC<React.HTMLAttributes<HTMLHeadingElement>> = ({
 }) => {
   return (
     <h3
-      className={`text-lg md:text-xl font-bold tracking-tight text-slate-100 ${className}`}
+      className={`text-lg md:text-xl font-bold tracking-tight text-[#F6EFEF] ${className}`}
       {...props}
     >
       {children}
@@ -68,7 +68,7 @@ export const CardDescription: React.FC<React.HTMLAttributes<HTMLParagraphElement
   ...props
 }) => {
   return (
-    <p className={`text-xs md:text-sm text-slate-400 mt-1 leading-relaxed ${className}`} {...props}>
+    <p className={`text-xs md:text-sm text-[#B09EA1] mt-1 leading-relaxed ${className}`} {...props}>
       {children}
     </p>
   );

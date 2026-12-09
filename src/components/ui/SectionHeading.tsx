@@ -29,11 +29,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
               {badge}
             </Badge>
           )}
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-100">
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-[#F6EFEF]">
             {title}
           </h2>
           {subtitle && (
-            <p className="text-sm md:text-base text-slate-400 mt-2 max-w-2xl leading-relaxed">
+            <p className="text-sm md:text-base text-[#B09EA1] mt-2 max-w-2xl leading-relaxed">
               {subtitle}
             </p>
           )}

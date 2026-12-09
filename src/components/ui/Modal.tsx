@@ -53,17 +53,17 @@ export const Modal: React.FC<ModalProps> = ({
       />
 
       <div
-        className={`relative w-full max-w-lg bg-[#0D111A] border border-white/15 rounded-2xl shadow-2xl p-6 z-10 text-slate-100 ${className}`}
+        className={`relative w-full max-w-lg bg-[#170D10] border border-white/15 rounded-2xl shadow-2xl p-6 z-10 text-[#F6EFEF] ${className}`}
       >
         <div className="flex items-start justify-between mb-4">
           <div>
             {title && (
-              <h3 className="text-lg md:text-xl font-bold tracking-tight text-slate-100">
+              <h3 className="text-lg md:text-xl font-bold tracking-tight text-[#F6EFEF]">
                 {title}
               </h3>
             )}
             {description && (
-              <p className="text-xs md:text-sm text-slate-400 mt-1">
+              <p className="text-xs md:text-sm text-[#B09EA1] mt-1">
                 {description}
               </p>
             )}
@@ -71,7 +71,7 @@ export const Modal: React.FC<ModalProps> = ({
           <button
             onClick={onClose}
             aria-label="Close modal"
-            className="text-slate-400 hover:text-slate-100 p-1.5 rounded-lg hover:bg-white/5 transition-colors focus-ring cursor-pointer"
+            className="text-[#B09EA1] hover:text-[#F6EFEF] p-1.5 rounded-lg hover:bg-white/5 transition-colors focus-ring cursor-pointer"
           >
             ✕
           </button>

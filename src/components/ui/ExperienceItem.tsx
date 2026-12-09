@@ -32,7 +32,7 @@ const renderCompanyLogo = (company: string, logoUrl?: string | null) => {
   const normalized = company.toLowerCase().trim();
   if (normalized === 'google') {
     return (
-      <div className="w-8 h-8 rounded-lg bg-[#131926] border border-white/10 flex items-center justify-center p-1.5 shrink-0" aria-label="Google">
+      <div className="w-8 h-8 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center p-1.5 shrink-0" aria-label="Google">
         <svg viewBox="0 0 24 24" className="w-full h-full" fill="none">
           <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
           <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
@@ -45,7 +45,7 @@ const renderCompanyLogo = (company: string, logoUrl?: string | null) => {
 
   if (normalized === 'microsoft') {
     return (
-      <div className="w-8 h-8 rounded-lg bg-[#131926] border border-white/10 flex items-center justify-center p-1.5 shrink-0" aria-label="Microsoft">
+      <div className="w-8 h-8 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center p-1.5 shrink-0" aria-label="Microsoft">
         <svg viewBox="0 0 23 23" className="w-full h-full">
           <path fill="#f35325" d="M1 1h10v10H1z"/>
           <path fill="#81bc06" d="M12 1h10v10H12z"/>
@@ -58,14 +58,14 @@ const renderCompanyLogo = (company: string, logoUrl?: string | null) => {
 
   if (normalized === 'amazon') {
     return (
-      <div className="w-8 h-8 rounded-lg bg-[#131926] border border-white/10 flex items-center justify-center p-1.5 shrink-0 text-amber-400 font-bold font-mono text-sm" aria-label="Amazon">
+      <div className="w-8 h-8 rounded-lg bg-[#201014] border border-white/10 flex items-center justify-center p-1.5 shrink-0 text-[#FF2E4D] font-bold font-mono text-sm" aria-label="Amazon">
         a
       </div>
     );
   }
 
   return (
-    <div className="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-xs font-mono font-bold text-amber-400 shrink-0">
+    <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex items-center justify-center text-xs font-mono font-bold text-[#FF2E4D] shrink-0">
       {company.slice(0, 2).toUpperCase()}
     </div>
   );
@@ -91,23 +91,23 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({
       className={`relative pl-6 sm:pl-8 pb-10 sm:pb-12 last:pb-2 border-l border-white/10 ${className}`}
     >
       {/* Timeline Node Accent */}
-      <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#080B11] border-2 border-amber-500 shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
+      <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-[#080506] border-2 border-[#E01B3C] shadow-[0_0_10px_rgba(245,158,11,0.5)]" />
 
       {/* Experience Header: Stacks cleanly on mobile */}
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-3">
         <div className="flex items-start gap-3">
           {renderCompanyLogo(company, companyLogo)}
           <div>
-            <h3 className="text-base sm:text-lg font-bold text-slate-100 leading-snug">{role}</h3>
-            <p className="text-xs sm:text-sm font-medium text-amber-400/90 mt-0.5">
+            <h3 className="text-base sm:text-lg font-bold text-[#F6EFEF] leading-snug">{role}</h3>
+            <p className="text-xs sm:text-sm font-medium text-[#FF2E4D]/90 mt-0.5">
               {company}
               {employmentType && (
-                <span className="text-xs font-mono text-slate-400 ml-2">
+                <span className="text-xs font-mono text-[#B09EA1] ml-2">
                   • {employmentType}
                 </span>
               )}
               {location && (
-                <span className="text-xs font-mono text-slate-500 ml-2">
+                <span className="text-xs font-mono text-[#A08E92] ml-2">
                   ({location})
                 </span>
               )}
@@ -116,24 +116,24 @@ export const ExperienceItem: React.FC<ExperienceItemProps> = ({
         </div>
 
         {/* Date Range Badge */}
-        <div className="self-start sm:self-auto text-[11px] sm:text-xs font-mono px-3 py-1 rounded-full bg-[#131926] border border-white/10 text-slate-300 shrink-0">
+        <div className="self-start sm:self-auto text-[11px] sm:text-xs font-mono px-3 py-1 rounded-full bg-[#201014] border border-white/10 text-[#D9CACC] shrink-0">
           {startDate} — {isCurrent ? 'Present' : endDate || 'Present'}
         </div>
       </div>
 
       {/* Description */}
       {description && (
-        <p className="text-xs md:text-sm text-slate-300 mt-2 leading-relaxed">
+        <p className="text-xs md:text-sm text-[#D9CACC] mt-2 leading-relaxed">
           {description}
         </p>
       )}
 
       {/* Responsibilities */}
       {responsibilities.length > 0 && (
-        <ul className="mt-3 space-y-1.5 text-xs text-slate-300">
+        <ul className="mt-3 space-y-1.5 text-xs text-[#D9CACC]">
           {responsibilities.map((resp, i) => (
             <li key={i} className="flex items-start gap-2">
-              <span className="text-amber-500 mt-0.5 shrink-0">•</span>
+              <span className="text-[#E01B3C] mt-0.5 shrink-0">•</span>
               <span className="leading-relaxed">{resp}</span>
             </li>
           ))}

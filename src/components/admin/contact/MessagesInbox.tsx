@@ -85,17 +85,17 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
   return (
     <div className="space-y-6">
       {/* Header Bar */}
-      <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-[#170D10] border border-white/10 rounded-2xl p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h3 className="text-lg font-bold text-slate-100">Visitor Inquiries & Messages</h3>
+            <h3 className="text-lg font-bold text-[#F6EFEF]">Visitor Inquiries & Messages</h3>
             {unreadCount > 0 && (
-              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-amber-500/20 text-amber-400 border border-amber-500/40 font-semibold animate-pulse">
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-mono bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/40 font-semibold animate-pulse">
                 {unreadCount} unread
               </span>
             )}
           </div>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-[#B09EA1] mt-1">
             Real incoming inquiries delivered securely through your portfolio&apos;s contact forms.
           </p>
         </div>
@@ -108,8 +108,8 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
               onClick={() => setFilter('all')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 filter === 'all'
-                  ? 'bg-amber-500/20 text-amber-400 font-semibold border border-amber-500/30'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#E01B3C]/20 text-[#FF2E4D] font-semibold border border-[#E01B3C]/30'
+                  : 'text-[#B09EA1] hover:text-[#EDE3E4]'
               }`}
             >
               All ({messages.length})
@@ -119,8 +119,8 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
               onClick={() => setFilter('unread')}
               className={`px-3 py-1.5 rounded-lg transition-all ${
                 filter === 'unread'
-                  ? 'bg-amber-500/20 text-amber-400 font-semibold border border-amber-500/30'
-                  : 'text-slate-400 hover:text-slate-200'
+                  ? 'bg-[#E01B3C]/20 text-[#FF2E4D] font-semibold border border-[#E01B3C]/30'
+                  : 'text-[#B09EA1] hover:text-[#EDE3E4]'
               }`}
             >
               Unread ({unreadCount})
@@ -131,7 +131,7 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
             type="button"
             onClick={refreshMessages}
             disabled={loading}
-            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-amber-400 text-xs font-mono transition-colors disabled:opacity-50"
+            className="p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[#D9CACC] hover:text-[#FF2E4D] text-xs font-mono transition-colors disabled:opacity-50"
             title="Refresh messages"
           >
             {loading ? '...' : '↻'}
@@ -141,14 +141,14 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
 
       {/* Message List */}
       {filteredMessages.length === 0 ? (
-        <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-12 text-center space-y-3">
-          <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-amber-400 text-2xl mx-auto flex items-center justify-center">
+        <div className="bg-[#170D10] border border-white/10 rounded-2xl p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-[#FF2E4D] text-2xl mx-auto flex items-center justify-center">
             📥
           </div>
-          <h4 className="text-base font-bold text-slate-200">
+          <h4 className="text-base font-bold text-[#EDE3E4]">
             {filter === 'unread' ? 'No Unread Messages' : 'No Inquiries Received Yet'}
           </h4>
-          <p className="text-xs text-slate-400 max-w-sm mx-auto">
+          <p className="text-xs text-[#B09EA1] max-w-sm mx-auto">
             {filter === 'unread'
               ? 'All received inquiries have been marked as read.'
               : 'Messages sent via the public contact interface will appear here in real-time with instant email reply options.'}
@@ -169,50 +169,50 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
             return (
               <div
                 key={msg.id}
-                className={`bg-[#0D111A] border rounded-2xl p-6 transition-all duration-200 ${
+                className={`bg-[#170D10] border rounded-2xl p-6 transition-all duration-200 ${
                   isUnread
-                    ? 'border-amber-500/40 shadow-lg shadow-amber-500/5 bg-gradient-to-r from-amber-500/[0.04] to-transparent'
+                    ? 'border-[#E01B3C]/40 shadow-lg shadow-[#E01B3C]/5 bg-gradient-to-r from-[#E01B3C]/[0.04] to-transparent'
                     : 'border-white/10 hover:border-white/20'
                 }`}
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 pb-4 border-b border-white/5">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-base font-bold text-slate-100">{msg.name}</span>
+                      <span className="text-base font-bold text-[#F6EFEF]">{msg.name}</span>
                       {isUnread ? (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-amber-500/20 text-amber-400 border border-amber-500/40 font-semibold uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/40 font-semibold uppercase tracking-wider">
                           New
                         </span>
                       ) : (
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/5 text-slate-400 border border-white/10 uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono bg-white/5 text-[#B09EA1] border border-white/10 uppercase tracking-wider">
                           Read
                         </span>
                       )}
                     </div>
-                    <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
+                    <div className="flex flex-wrap items-center gap-3 text-xs text-[#B09EA1]">
                       <a
                         href={`mailto:${msg.email}`}
-                        className="text-amber-400 hover:text-amber-300 font-mono underline"
+                        className="text-[#FF2E4D] hover:text-[#FF2E4D] font-mono underline"
                       >
                         {msg.email}
                       </a>
                       {msg.subject && (
                         <>
                           <span className="text-white/20">•</span>
-                          <span className="text-slate-300 font-medium">Subject: {msg.subject}</span>
+                          <span className="text-[#D9CACC] font-medium">Subject: {msg.subject}</span>
                         </>
                       )}
                     </div>
                   </div>
 
-                  <span className="text-xs font-mono text-slate-400 shrink-0">
+                  <span className="text-xs font-mono text-[#B09EA1] shrink-0">
                     {dateFormatted}
                   </span>
                 </div>
 
                 {/* Message Body */}
                 <div className="my-4 p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                  <p className="text-sm text-slate-200 whitespace-pre-wrap leading-relaxed font-sans">
+                  <p className="text-sm text-[#EDE3E4] whitespace-pre-wrap leading-relaxed font-sans">
                     {msg.message}
                   </p>
                 </div>
@@ -224,13 +224,13 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
                       type="button"
                       disabled={actionLoadingId === msg.id}
                       onClick={() => handleToggleRead(msg.id, Boolean(msg.read))}
-                      className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-white transition-colors"
+                      className="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#D9CACC] hover:text-white transition-colors"
                     >
                       {msg.read ? 'Mark as Unread' : '✓ Mark as Read'}
                     </button>
                     <a
                       href={`mailto:${msg.email}?subject=${encodeURIComponent(`Re: Inquiry from ${msg.name}`)}&body=${encodeURIComponent(`Hi ${msg.name},\n\nThank you for reaching out via my portfolio.\n\nRegarding your message:\n> ${msg.message}\n\nBest regards,\nMohamed Alaa`)}`}
-                      className="px-3 py-1.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-xs font-mono text-amber-400 hover:text-amber-300 transition-colors inline-flex items-center gap-1.5 font-semibold"
+                      className="px-3 py-1.5 rounded-xl bg-[#E01B3C]/15 hover:bg-[#E01B3C]/25 border border-[#E01B3C]/30 text-xs font-mono text-[#FF2E4D] hover:text-[#FF2E4D] transition-colors inline-flex items-center gap-1.5 font-semibold"
                     >
                       <span>✉️</span>
                       <span>Reply via Email</span>
@@ -251,7 +251,7 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
                         <button
                           type="button"
                           onClick={() => setDeletingId(null)}
-                          className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-400 text-xs font-mono transition-colors"
+                          className="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-[#B09EA1] text-xs font-mono transition-colors"
                         >
                           Cancel
                         </button>
@@ -260,7 +260,7 @@ export const MessagesInbox: React.FC<MessagesInboxProps> = ({ initialMessages })
                       <button
                         type="button"
                         onClick={() => setDeletingId(msg.id)}
-                        className="px-3 py-1.5 rounded-xl text-slate-400 hover:text-red-400 hover:bg-red-500/10 text-xs font-mono transition-colors"
+                        className="px-3 py-1.5 rounded-xl text-[#B09EA1] hover:text-red-400 hover:bg-red-500/10 text-xs font-mono transition-colors"
                       >
                         🗑️ Delete
                       </button>

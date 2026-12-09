@@ -117,47 +117,47 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
     <div className="space-y-6 sm:space-y-8">
       {/* 1. Stat Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs font-mono">
-        <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+        <div className="bg-[#170D10] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">
+            <span className="text-[#B09EA1] block text-[11px] uppercase tracking-wider">
               Pending Drafts
             </span>
-            <span className="text-2xl font-bold text-amber-400 font-mono mt-1 block">
+            <span className="text-2xl font-bold text-[#FF2E4D] font-mono mt-1 block">
               {draftCount}
             </span>
-            <span className="text-[11px] text-slate-400">Unpublished modifications</span>
+            <span className="text-[11px] text-[#B09EA1]">Unpublished modifications</span>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 text-lg">
+          <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-[#FF2E4D] text-lg">
             📝
           </div>
         </div>
 
-        <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+        <div className="bg-[#170D10] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">
+            <span className="text-[#B09EA1] block text-[11px] uppercase tracking-wider">
               Public Status
             </span>
             <span className="text-2xl font-bold text-emerald-400 font-mono mt-1 block">
               Live
             </span>
-            <span className="text-[11px] text-slate-400">Serving Published Baseline</span>
+            <span className="text-[11px] text-[#B09EA1]">Serving Published Baseline</span>
           </div>
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-lg">
             🌐
           </div>
         </div>
 
-        <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
+        <div className="bg-[#170D10] border border-white/10 rounded-2xl p-4 sm:p-5 flex items-center justify-between">
           <div>
-            <span className="text-slate-400 block text-[11px] uppercase tracking-wider">
+            <span className="text-[#B09EA1] block text-[11px] uppercase tracking-wider">
               Preview Mode
             </span>
-            <span className="text-2xl font-bold text-blue-400 font-mono mt-1 block">
+            <span className="text-2xl font-bold text-[#FF2E4D] font-mono mt-1 block">
               Active
             </span>
-            <span className="text-[11px] text-slate-400">Authenticated Sandbox</span>
+            <span className="text-[11px] text-[#B09EA1]">Authenticated Sandbox</span>
           </div>
-          <div className="w-10 h-10 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 text-lg">
+          <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-[#FF2E4D] text-lg">
             👁️
           </div>
         </div>
@@ -181,7 +181,7 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-slate-400 hover:text-white ml-4 cursor-pointer focus-ring rounded"
+            className="text-[#B09EA1] hover:text-white ml-4 cursor-pointer focus-ring rounded"
           >
             ✕
           </button>
@@ -189,22 +189,22 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
       )}
 
       {/* 3. Main Publishing Panel */}
-      <div className="bg-[#0D111A] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-6">
+      <div className="bg-[#170D10] border border-white/10 rounded-2xl p-6 sm:p-7 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-5">
           <div>
-            <h3 className="text-base font-bold text-slate-100 flex items-center gap-2">
+            <h3 className="text-base font-bold text-[#F6EFEF] flex items-center gap-2">
               <span>Staged Content Changes</span>
               <span
                 className={`px-2 py-0.5 rounded-full text-xs font-mono ${
                   draftCount > 0
-                    ? 'bg-amber-500/20 text-amber-400'
+                    ? 'bg-[#E01B3C]/20 text-[#FF2E4D]'
                     : 'bg-emerald-500/20 text-emerald-400'
                 }`}
               >
                 {draftCount > 0 ? `${draftCount} Pending` : 'All Published'}
               </span>
             </h3>
-            <p className="text-xs font-mono text-slate-400 mt-1">
+            <p className="text-xs font-mono text-[#B09EA1] mt-1">
               Draft changes staged by administrators. Preview modifications before publishing or
               discarding them.
             </p>
@@ -214,7 +214,7 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
             <Link
               href="/admin/preview"
               target="_blank"
-              className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-slate-300 hover:text-amber-400 transition-colors flex items-center gap-1.5 focus-ring"
+              className="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#D9CACC] hover:text-[#FF2E4D] transition-colors flex items-center gap-1.5 focus-ring"
             >
               <span>Preview Staged Site</span>
               <span>↗</span>
@@ -239,7 +239,7 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
                   size="sm"
                   onClick={() => setPublishTarget({ all: true })}
                   disabled={loading}
-                  className="text-xs font-mono bg-amber-500 hover:bg-amber-400 text-black font-bold"
+                  className="text-xs font-mono bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold"
                 >
                   Publish All ({draftCount})
                 </Button>
@@ -250,12 +250,12 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
 
         {/* 4. Drafts List or Clean Empty State */}
         {draftCount === 0 ? (
-          <div className="bg-[#080B11] border border-white/5 rounded-2xl p-10 text-center space-y-3">
+          <div className="bg-[#080506] border border-white/5 rounded-2xl p-10 text-center space-y-3">
             <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 text-2xl mx-auto">
               ✓
             </div>
-            <h4 className="text-base font-bold text-slate-100">Everything is Up to Date</h4>
-            <p className="text-xs font-mono text-slate-400 max-w-md mx-auto">
+            <h4 className="text-base font-bold text-[#F6EFEF]">Everything is Up to Date</h4>
+            <p className="text-xs font-mono text-[#B09EA1] max-w-md mx-auto">
               The public portfolio is currently displaying all approved published content. Any new
               edits saved in the CMS will appear here as drafts for your review.
             </p>
@@ -263,7 +263,7 @@ export const PublishingManager: React.FC<PublishingManagerProps> = ({ initialDra
               <Link
                 href="/"
                 target="_blank"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-slate-300 hover:text-amber-400 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-mono text-[#D9CACC] hover:text-[#FF2E4D] transition-colors"
               >
                 <span>View Live Portfolio</span>
                 <span>↗</span>

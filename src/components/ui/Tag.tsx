@@ -16,12 +16,12 @@ export const Tag: React.FC<TagProps> = ({
     'inline-flex items-center px-2.5 py-1 text-xs font-mono rounded-md border transition-all duration-150 select-none';
 
   const interactiveClasses = interactive
-    ? 'cursor-pointer hover:border-amber-500/50 hover:text-amber-300'
+    ? 'cursor-pointer hover:border-[#E01B3C]/50 hover:text-[#FF2E4D]'
     : '';
 
   const activeClasses = active
-    ? 'bg-amber-500/15 border-amber-500 text-amber-300'
-    : 'bg-[#161E31]/70 border-white/10 text-slate-300';
+    ? 'bg-[#E01B3C]/15 border-[#E01B3C] text-[#FF2E4D]'
+    : 'bg-[#201014]/70 border-white/10 text-[#D9CACC]';
 
   return (
     <span

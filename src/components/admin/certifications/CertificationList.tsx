@@ -61,9 +61,9 @@ export const CertificationList: React.FC<CertificationListProps> = ({
 
   if (certifications.length === 0) {
     return (
-      <div className="text-center py-12 text-slate-400 border border-dashed border-white/10 rounded-2xl bg-[#0D111A]">
-        <p className="text-base font-semibold text-slate-200">No certifications yet.</p>
-        <p className="text-xs text-slate-400 mt-1">
+      <div className="text-center py-12 text-[#B09EA1] border border-dashed border-white/10 rounded-2xl bg-[#170D10]">
+        <p className="text-base font-semibold text-[#EDE3E4]">No certifications yet.</p>
+        <p className="text-xs text-[#B09EA1] mt-1">
           Add your real credentials and specializations using the Add Certification button above.
         </p>
       </div>
@@ -80,7 +80,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
           <Card
             key={cert.id}
             variant="standard"
-            className={`bg-[#0D111A] border-white/10 hover:border-white/20 transition-all ${
+            className={`bg-[#170D10] border-white/10 hover:border-white/20 transition-all ${
               !isEnabled || cert.status === 'draft' ? 'opacity-75' : ''
             }`}
           >
@@ -88,7 +88,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
               {/* Media Badge & Certification Info */}
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 min-w-0 flex-1">
                 {/* Badge/Media Preview */}
-                <div className="w-16 h-16 sm:w-18 sm:h-18 flex-shrink-0 rounded-xl overflow-hidden border border-white/10 bg-[#131926] flex items-center justify-center">
+                <div className="w-16 h-16 sm:w-18 sm:h-18 flex-shrink-0 rounded-xl overflow-hidden border border-white/10 bg-[#201014] flex items-center justify-center">
                   {cert.image_url || cert.image ? (
                     <MediaFrame
                       src={cert.image_url || cert.image}
@@ -107,7 +107,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
                 {/* Details */}
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h3 className="font-bold text-slate-100 text-base truncate">
+                    <h3 className="font-bold text-[#F6EFEF] text-base truncate">
                       {cert.title}
                     </h3>
 
@@ -127,22 +127,22 @@ export const CertificationList: React.FC<CertificationListProps> = ({
                     )}
                   </div>
 
-                  <p className="text-xs text-amber-400 font-mono">
+                  <p className="text-xs text-[#FF2E4D] font-mono">
                     {cert.issuer}
-                    <span className="text-slate-500 ml-2">
+                    <span className="text-[#A08E92] ml-2">
                       • Issued: {cert.issue_date}
                       {cert.expiration_date ? ` • Expires: ${cert.expiration_date}` : ''}
                     </span>
                   </p>
 
                   {cert.credential_id && (
-                    <p className="text-[11px] font-mono text-slate-400">
-                      ID: <span className="text-slate-300">{cert.credential_id}</span>
+                    <p className="text-[11px] font-mono text-[#B09EA1]">
+                      ID: <span className="text-[#D9CACC]">{cert.credential_id}</span>
                     </p>
                   )}
 
                   {cert.description && (
-                    <p className="text-xs text-slate-400 line-clamp-1">
+                    <p className="text-xs text-[#B09EA1] line-clamp-1">
                       {cert.description}
                     </p>
                   )}
@@ -171,12 +171,12 @@ export const CertificationList: React.FC<CertificationListProps> = ({
                     onClick={() => handleMove(index, 'up')}
                     disabled={index === 0 || isReordering}
                     aria-label={`Move ${cert.title} up`}
-                    className="p-1.5 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="p-1.5 text-[#B09EA1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     title="Move Up"
                   >
                     ▲
                   </button>
-                  <span className="text-[10px] font-mono text-slate-500 px-1 select-none">
+                  <span className="text-[10px] font-mono text-[#A08E92] px-1 select-none">
                     #{cert.display_order ?? index + 1}
                   </span>
                   <button
@@ -184,7 +184,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
                     onClick={() => handleMove(index, 'down')}
                     disabled={index === sorted.length - 1 || isReordering}
                     aria-label={`Move ${cert.title} down`}
-                    className="p-1.5 text-slate-400 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+                    className="p-1.5 text-[#B09EA1] hover:text-white disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
                     title="Move Down"
                   >
                     ▼
@@ -198,7 +198,7 @@ export const CertificationList: React.FC<CertificationListProps> = ({
                   className={`p-1.5 px-2.5 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
                     isEnabled
                       ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20'
-                      : 'border-white/10 bg-white/5 text-slate-400 hover:bg-white/10'
+                      : 'border-white/10 bg-white/5 text-[#B09EA1] hover:bg-white/10'
                   }`}
                   title={isEnabled ? 'Click to disable' : 'Click to enable'}
                 >
