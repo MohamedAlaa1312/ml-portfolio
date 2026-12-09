@@ -118,11 +118,11 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               width={627}
               height={1096}
               onError={() => setCutoutMissing(true)}
-              style={PORTRAIT_MASK}
+              style={cutoutMissing ? PORTRAIT_MASK : undefined}
               className={
                 cutoutMissing
                   ? 'relative h-[52vh] max-h-[460px] w-auto object-cover object-top sm:h-[440px] sm:max-h-[440px]'
-                  : 'relative h-[56vh] max-h-[520px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[440px] sm:max-h-[440px]'
+                  : 'relative h-[56vh] max-h-[520px] w-auto object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:h-[440px] sm:max-h-[440px]'
               }
             />
           </div>
