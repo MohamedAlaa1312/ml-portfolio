@@ -23,14 +23,14 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
       <Contour opacity={0.4} />
 
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="pointer-events-none select-none text-center font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F0F0FF]/90 sm:text-[9vw] lg:text-[7.5rem]">
+        <h2 className="pointer-events-none select-none text-center font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F6EFEF]/90 sm:text-[9vw] lg:text-[7.5rem]">
           {heading}
         </h2>
 
         <div className="mt-10 grid items-center gap-10 sm:mt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-8">
           <Reveal className="order-2 md:order-1">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#3C84F6]">{greeting}</p>
-            <h3 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F0F0FF] sm:text-5xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#FF2E4D]">{greeting}</p>
+            <h3 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F6EFEF] sm:text-5xl">
               {nameWords.map((word, index) => (
                 <span key={`${word}-${index}`} className="block">
                   {word}
@@ -38,7 +38,7 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
               ))}
             </h3>
             {settings?.location && (
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-[#8B8BAD]">{settings.location}</p>
+              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-[#A08E92]">{settings.location}</p>
             )}
           </Reveal>
 
@@ -46,7 +46,7 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(44,103,237,0.45),transparent_65%)] blur-2xl"
+                className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(176,18,39,0.45),transparent_65%)] blur-2xl"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -61,23 +61,23 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
 
           <Reveal delayMs={140} className="order-3">
             {lead && (
-              <p className="text-sm font-semibold leading-snug text-[#F0F0FF] sm:text-base">{lead}</p>
+              <p className="text-sm font-semibold leading-snug text-[#F6EFEF] sm:text-base">{lead}</p>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-[#C0C0DC] sm:text-base">{paragraph}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[#C9B8BB] sm:text-base">{paragraph}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               {settings?.resume_url && (
                 <a
                   href={settings.resume_url}
                   target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#2C67ED] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#3C84F6]"
+                  className="rounded-full bg-[#B01227] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D2173A]"
                 >
                   View CV
                 </a>
               )}
               <a
                 href="#projects"
-                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[#F0F0FF] transition-colors hover:border-white/30"
+                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[#F6EFEF] transition-colors hover:border-white/30"
               >
                 View Projects
               </a>

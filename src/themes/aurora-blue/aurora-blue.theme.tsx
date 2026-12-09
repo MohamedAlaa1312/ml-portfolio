@@ -26,7 +26,7 @@ export const auroraBlueTheme: ThemeDefinition = {
   version: '1.0.0',
   previewMetadata: {
     aestheticCategory: 'technical',
-    accentColorPreview: '#2C67ED',
+    accentColorPreview: '#B01227',
     tags: ['Dark', 'Blue', 'Display Type', 'Carousel', 'Glass Navigation'],
     author: 'Portfolio Core Architecture',
   },
@@ -56,8 +56,8 @@ export const auroraBlueTheme: ThemeDefinition = {
     CustomSectionRenderer: ({ section }) => (
       <section id={section.slug} className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#3C84F6]">{section.type}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold text-[#F0F0FF]">{section.title}</h3>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#FF2E4D]">{section.type}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold text-[#F6EFEF]">{section.title}</h3>
         </div>
       </section>
     ),

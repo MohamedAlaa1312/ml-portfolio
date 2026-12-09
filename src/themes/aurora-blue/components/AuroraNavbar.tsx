@@ -90,9 +90,9 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
   }, [links]);
 
   const surface = inverted
-    ? 'bg-white/85 border-black/10 text-[#0B0B1C] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
-    : 'bg-[#0D0D22]/70 border-white/10 text-[#F0F0FF] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
-  const idleItem = inverted ? 'text-[#3B3B55] hover:text-[#0B0B1C]' : 'text-[#C0C0DC] hover:text-white';
+    ? 'bg-white/85 border-black/10 text-[#120A0C] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
+    : 'bg-[#170D10]/70 border-white/10 text-[#F6EFEF] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
+  const idleItem = inverted ? 'text-[#3A1A1E] hover:text-[#120A0C]' : 'text-[#C9B8BB] hover:text-white';
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
@@ -102,7 +102,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
         <a
           href="#hero"
           aria-label={`${name} — ${role}`}
-          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#141433] text-[11px] font-bold tracking-tight"
+          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#201014] text-[11px] font-bold tracking-tight"
         >
           {logoUrl ? (
             <Image
@@ -121,7 +121,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
         <nav aria-label="Main Navigation" className="relative hidden items-center sm:flex">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-full rounded-full bg-[#2C67ED] transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 h-full rounded-full bg-[#B01227] transition-all duration-300 ease-out motion-reduce:transition-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -153,7 +153,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
             href={resumeUrl}
             target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="ml-1 hidden shrink-0 rounded-full bg-[#2C67ED] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#3C84F6] sm:inline-flex"
+            className="ml-1 hidden shrink-0 rounded-full bg-[#B01227] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#D2173A] sm:inline-flex"
           >
             CV
           </a>
@@ -177,7 +177,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
         <div
           id="aurora-mobile-nav"
           className={`pointer-events-auto absolute top-16 left-4 right-4 rounded-3xl border p-4 backdrop-blur-xl sm:hidden ${
-            inverted ? 'border-black/10 bg-white/95 text-[#0B0B1C]' : 'border-white/10 bg-[#0D0D22]/95 text-[#F0F0FF]'
+            inverted ? 'border-black/10 bg-white/95 text-[#120A0C]' : 'border-white/10 bg-[#170D10]/95 text-[#F6EFEF]'
           }`}
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col">
@@ -187,7 +187,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm font-medium ${
-                  link.href === activeHref ? 'bg-[#2C67ED] text-white' : idleItem
+                  link.href === activeHref ? 'bg-[#B01227] text-white' : idleItem
                 }`}
               >
                 {link.label}
@@ -199,7 +199,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
                 target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-2xl bg-[#2C67ED] px-4 py-3 text-center text-sm font-semibold text-white"
+                className="mt-2 rounded-2xl bg-[#B01227] px-4 py-3 text-center text-sm font-semibold text-white"
               >
                 View CV
               </a>

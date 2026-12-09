@@ -30,16 +30,16 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
     <section
       id="projects"
       data-nav-invert="true"
-      className="relative bg-[#FAFAFA] px-4 py-24 text-[#0B0B1C] sm:px-6 sm:py-32"
+      className="relative bg-[#F6F1F0] px-4 py-24 text-[#120A0C] sm:px-6 sm:py-32"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#0B0B1C]/90 sm:text-[8vw] lg:text-[6.5rem]">
+            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#120A0C]/90 sm:text-[8vw] lg:text-[6.5rem]">
               {content?.title || 'Projects'}
             </h2>
             {content?.subtitle && (
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#5B6070] sm:text-base">{content.subtitle}</p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#6E5A5E] sm:text-base">{content.subtitle}</p>
             )}
           </div>
           <div className="flex items-center gap-2">
@@ -47,7 +47,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
               type="button"
               onClick={() => scrollByCard(-1)}
               aria-label="Previous projects"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2C67ED] text-white transition-colors hover:bg-[#3C84F6]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B01227] text-white transition-colors hover:bg-[#D2173A]"
             >
               <span aria-hidden="true">←</span>
             </button>
@@ -55,7 +55,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
               type="button"
               onClick={() => scrollByCard(1)}
               aria-label="Next projects"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#2C67ED] text-white transition-colors hover:bg-[#3C84F6]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#B01227] text-white transition-colors hover:bg-[#D2173A]"
             >
               <span aria-hidden="true">→</span>
             </button>
@@ -63,7 +63,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
         </div>
 
         {projects.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-black/10 bg-white p-6 text-sm text-[#5B6070]">
+          <p className="mt-10 rounded-2xl border border-black/10 bg-white p-6 text-sm text-[#6E5A5E]">
             No projects are published yet.
           </p>
         ) : (
@@ -81,9 +81,9 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
                 >
                   <article
                     data-project-card="true"
-                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-[0_18px_50px_-30px_rgba(11,11,28,0.45)]"
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-black/[0.08] bg-white shadow-[0_18px_50px_-30px_rgba(18,10,12,0.45)]"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EFF1F6]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F3EDEC]">
                       {image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -93,20 +93,20 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#9AA0B0]">
+                        <div className="flex h-full w-full items-center justify-center text-xs uppercase tracking-[0.2em] text-[#B3A0A3]">
                           {project.title}
                         </div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-bold leading-snug text-[#0B0B1C]">{project.title}</h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#5B6070]">
+                      <h3 className="text-lg font-bold leading-snug text-[#120A0C]">{project.title}</h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#6E5A5E]">
                         {project.short_description}
                       </p>
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#2C67ED] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#3C84F6]"
+                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#B01227] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#D2173A]"
                       >
                         Details
                         <span aria-hidden="true">→</span>

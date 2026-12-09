@@ -18,7 +18,7 @@ export const Contour: React.FC<{ className?: string; opacity?: number }> = ({
       viewBox="0 0 1200 800"
       preserveAspectRatio="none"
       fill="none"
-      stroke="#3C84F6"
+      stroke="#FF2E4D"
       strokeOpacity="0.14"
       strokeWidth="1"
     >
