@@ -14,6 +14,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const role = settings?.professional_title || 'Machine Learning Engineer';
   const titleLine = (settings?.hero_title || name).toUpperCase();
   const roleLine = role.toUpperCase();
+  const titleWords = titleLine.split(/\s+/).filter(Boolean);
   const summary = content?.summary || settings?.bio || '';
   const portrait = settings?.profile_image_url || settings?.profile_image || '/images/profile.jpg';
   const badge = content?.badge || role;
@@ -30,12 +31,21 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       />
 
       <div className="relative mx-auto w-full max-w-6xl">
-        <h1 className="relative z-0 text-center font-display text-[15vw] font-extrabold uppercase leading-[0.82] tracking-tighter text-[#F0F0FF] sm:text-[12vw] lg:text-[9rem]">
-          <span className="block">{titleLine}</span>
-          <span className="mt-1 block text-[0.42em] text-[#C0C0DC]">{roleLine}</span>
+        <h1 className="relative z-0 text-center font-display font-extrabold uppercase tracking-tighter text-[#F0F0FF] text-[17vw] leading-[0.92] sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
+          <span className="block">
+            {titleWords.map((word, index) => (
+              <React.Fragment key={`${word}-${index}`}>
+                <span className="block sm:inline">{word}</span>
+                {index < titleWords.length - 1 && <span className="hidden sm:inline"> </span>}
+              </React.Fragment>
+            ))}
+          </span>
+          <span className="mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C0C0DC] sm:mt-3">
+            {roleLine}
+          </span>
         </h1>
 
-        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center">
+        <div className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center sm:absolute sm:inset-x-0 sm:top-1/2 sm:mt-0 sm:-translate-y-1/2">
           <div className="relative">
             <div
               aria-hidden="true"
@@ -47,7 +57,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               alt={`Portrait of ${name}`}
               width={420}
               height={520}
-              className="relative h-[34vh] max-h-[420px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(44,103,237,0.65)] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
+              className="relative h-[31vh] max-h-[300px] w-auto sm:h-[30vh] sm:max-h-[360px] rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(44,103,237,0.65)] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
             />
           </div>
         </div>
