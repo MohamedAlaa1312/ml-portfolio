@@ -152,3 +152,44 @@ body {
     transition: none;
   }
 }
+
+
+/* Welcome intro: the overlay and the hidden hero are decided by an attribute
+   the page sets before first paint, so nothing flashes ahead of the intro. */
+html:not([data-intro]) [data-portfolio-intro] {
+  display: none;
+}
+[data-portfolio-intro] {
+  opacity: 1;
+  transition: opacity 420ms ease-out;
+}
+html[data-intro^='reveal'] [data-portfolio-intro] {
+  opacity: 0;
+}
+html[data-intro] [data-hero-root] {
+  opacity: 0;
+}
+html[data-intro^='reveal'] [data-hero-root] {
+  opacity: 1;
+  transition: opacity 480ms ease-out;
+}
+html[data-intro] [data-hero] {
+  opacity: 0;
+  transition: opacity 720ms cubic-bezier(0.22, 0.61, 0.36, 1), transform 720ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transform: translateY(14px);
+}
+html[data-intro='reveal-1'] [data-hero='photo'],
+html[data-intro='reveal-2'] [data-hero='photo'],
+html[data-intro='reveal-3'] [data-hero='photo'] {
+  opacity: 1;
+  transform: none;
+}
+html[data-intro='reveal-2'] [data-hero='name'],
+html[data-intro='reveal-3'] [data-hero='name'] {
+  opacity: 1;
+  transform: none;
+}
+html[data-intro='reveal-3'] [data-hero='role'] {
+  opacity: 1;
+  transform: none;
+}

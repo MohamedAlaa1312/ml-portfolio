@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { CmsService } from '@/services/cms.service';
 import { ThemeService, ThemedSectionRenderer } from '@/themes';
 import { buildSiteMetadata } from '@/lib/site-metadata';
+import { PortfolioIntro } from '@/components/experience/PortfolioIntro';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -70,6 +71,14 @@ export default async function HomePage(props: HomePageProps) {
       data-theme={activeTheme.id}
       className={themeContainerClass}
     >
+      {/* Decides before paint whether the hero starts hidden for the intro. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('pf-intro-v1')){document.documentElement.dataset.intro='playing'}}catch(e){}",
+        }}
+      />
+      <PortfolioIntro />
       {/* 1. Header Navigation via Active Theme */}
       <renderers.NavigationRenderer
         name={siteSettings?.name || 'Mohamed Alaa'}

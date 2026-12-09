@@ -79,8 +79,9 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(176,18,39,0.22),transparent_65%)]"
       />
 
-      <div className="relative mx-auto w-full max-w-6xl">
+      <div data-hero-root className="relative mx-auto w-full max-w-6xl">
         <h1
+          data-hero="name"
           style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}
           className="relative z-0 text-center font-display font-extrabold uppercase tracking-tighter text-[#F6EFEF] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
           <span className="block">
@@ -96,12 +97,16 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               </React.Fragment>
             ))}
           </span>
-          <span className="mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3">
+          <span
+            data-hero="role"
+            className="mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
+          >
             {roleLine}
           </span>
         </h1>
 
         <div
+          data-hero="photo"
           style={{ transform: `translate3d(${drift.x * 12}px, ${drift.y * 8}px, 0)` }}
           className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-0 sm:mt-0 sm:items-start"
         >
