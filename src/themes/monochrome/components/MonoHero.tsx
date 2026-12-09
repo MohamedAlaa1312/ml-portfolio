@@ -33,6 +33,10 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const role = settings?.professional_title || 'Machine Learning Engineer';
   const titleLine = (settings?.hero_title || name).toUpperCase();
   const roleLine = role.toUpperCase();
+  // Split at the last word so the centre marker lands where the portrait stands.
+  const roleWords = roleLine.trim().split(/\s+/);
+  const roleLead = roleWords.length > 1 ? roleWords.slice(0, -1).join(' ') : '';
+  const roleTail = roleWords.length > 1 ? roleWords[roleWords.length - 1] : roleLine;
   const titleWords = titleLine.split(/\s+/).filter(Boolean);
   const summary = content?.summary || settings?.bio || '';
   const cmsPortrait = settings?.profile_image_url || settings?.profile_image || '/images/profile.jpg';
@@ -82,9 +86,11 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       <div data-hero-root className="relative mx-auto w-full max-w-6xl">
         <h1
           data-hero="name"
-          style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}
-          className="relative z-0 text-center font-display font-extrabold uppercase tracking-tighter text-[#FAFAFA] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
-          <span className="block">
+          className="relative text-center font-display font-extrabold uppercase tracking-tighter text-[#FAFAFA] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
+          <span
+            className="block"
+            style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}
+          >
             {titleWords.map((word, index) => (
               <React.Fragment key={`${word}-${index}`}>
                 <span
@@ -99,9 +105,16 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
           </span>
           <span
             data-hero="role"
-            className="mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#A1A1AA] sm:mt-3"
+            className="relative z-20 mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#A1A1AA] sm:mt-3"
           >
-            {roleLine}
+            <span className="sm:hidden">{roleLine}</span>
+            <span className="hidden sm:grid sm:grid-cols-[1fr_230px_1fr] sm:items-center">
+              <span className="pr-4 text-right">{roleLead}</span>
+              <span aria-hidden="true" className="flex items-center justify-center">
+                <span className="h-px w-20 bg-white/50" />
+              </span>
+              <span className="pl-4 text-left">{roleTail}</span>
+            </span>
           </span>
         </h1>
 
