@@ -1733,7 +1733,7 @@ export const AdminService = {
     if (DevFallbackStore.isConfigured()) {
       try {
         const supabase = await getDbClient();
-        await (supabase as any).from('media').upsert({
+        const { error: upsertError } = await (supabase as any).from('media').upsert({
           id: item.id,
           file_name: item.file_name,
           storage_path: item.storage_path,
@@ -1747,8 +1747,15 @@ export const AdminService = {
           width: item.width || null,
           height: item.height || null,
         });
+        if (upsertError) {
+          // Surface it instead of reporting a successful upload that was never
+          // registered: the library reads this table, so a failed row means the
+          // asset would vanish from the UI.
+          throw new Error(upsertError.message);
+        }
       } catch (err) {
         console.warn('[AdminService.registerMedia] Postgres upsert notice:', err);
+        throw err instanceof Error ? err : new Error('Failed to register media');
       }
     }
 

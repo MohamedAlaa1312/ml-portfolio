@@ -14,7 +14,7 @@ export const DEFAULT_SITE_ORIGIN = 'https://ml-portfolio-theta.vercel.app';
 export const DEFAULT_SITE_DESCRIPTION =
   'Machine Learning Engineer portfolio showcasing AI architectures, deep learning models, data science pipelines, and verified certifications.';
 
-export const DEFAULT_OG_IMAGE_PATH = '/images/og-preview.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/images/og-cover-1200x630.jpg';
 
 /** Resolves the canonical origin, preferring an explicitly configured site URL. */
 export function getSiteOrigin(): string {
@@ -60,11 +60,9 @@ export function buildSiteMetadata(
   const title = settings?.seo_title || `${siteName} | Machine Learning Engineer Portfolio`;
   const description =
     settings?.seo_description || settings?.site_description || DEFAULT_SITE_DESCRIPTION;
-  const ogImageUrl = resolveAbsoluteUrl(
-    settings?.og_image_url || settings?.og_image,
-    origin,
-    DEFAULT_OG_IMAGE_PATH
-  );
+  const cmsOgImage = settings?.og_image_url || settings?.og_image || null;
+  const ogImageSource = cmsOgImage || DEFAULT_OG_IMAGE_PATH;
+  const ogImageUrl = resolveAbsoluteUrl(ogImageSource, origin, DEFAULT_OG_IMAGE_PATH);
   const allowIndexing = settings?.allow_indexing !== false;
   const faviconUrl = settings?.favicon_url || settings?.favicon || '/favicon.ico';
 

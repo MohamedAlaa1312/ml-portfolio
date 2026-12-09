@@ -1983,7 +1983,14 @@ export const DevFallbackStore = {
 
   registerMedia(media: Omit<MediaItem, 'id' | 'created_at'> & { id?: string }): MediaItem {
     const list = this.getMediaList();
-    const id = media.id || `med-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`;
+    // The media table keys on a uuid, so generated ids must be uuids: a
+    // prefixed id like "med-<ts>" is rejected by Postgres and the row silently
+    // never lands, which left the library empty after every upload.
+    const id =
+      media.id ||
+      (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).substring(2, 7)}`);
     const now = new Date().toISOString();
 
     const existingIdx = list.findIndex(
