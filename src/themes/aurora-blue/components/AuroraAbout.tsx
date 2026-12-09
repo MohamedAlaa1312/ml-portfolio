@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { ThemeAboutProps } from '../../types';
 import Contour from './Contour';
 import Reveal from './Reveal';
@@ -15,7 +15,9 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
   const lead = content?.heading || '';
   const name = settings?.name || 'Mohamed Alaa';
   const paragraph = content?.description || settings?.bio || '';
-  const portrait = settings?.profile_image_url || settings?.profile_image || '/images/about-profile.jpg';
+  const cmsPortrait = settings?.profile_image_url || settings?.profile_image || '/images/about-profile.jpg';
+  const [cutoutMissing, setCutoutMissing] = useState(false);
+  const portrait = cutoutMissing ? cmsPortrait : '/images/hero-portrait.png';
   const nameWords = name.split(/\s+/).filter(Boolean);
 
   return (
@@ -46,15 +48,16 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(176,18,39,0.45),transparent_65%)] blur-2xl"
+                className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,46,77,0.40),transparent_68%)] blur-2xl"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={portrait}
+              onError={() => setCutoutMissing(true)}
                 alt={`Portrait of ${name}`}
                 width={360}
                 height={440}
-                className="relative h-[320px] w-[260px] rounded-[2rem] border border-white/10 object-cover object-top sm:h-[420px] sm:w-[340px]"
+                className="relative h-[360px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[460px]"
               />
             </div>
           </Reveal>

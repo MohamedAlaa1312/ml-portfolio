@@ -84,7 +84,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
         <div
           style={{ transform: `translate3d(${drift.x * 12}px, ${drift.y * 8}px, 0)` }}
-          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:-bottom-6 sm:mt-0 sm:items-end"
+          className="pointer-events-none relative z-10 mx-auto mt-5 flex justify-center transition-transform duration-300 ease-out sm:absolute sm:inset-x-0 sm:top-[1rem] sm:bottom-auto sm:mt-0 sm:items-start"
         >
           <div className="relative">
             <div
@@ -102,7 +102,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               className={
                 cutoutMissing
                   ? 'relative h-[31vh] max-h-[300px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(255,46,77,0.45)] sm:h-[30vh] sm:max-h-[360px]'
-                  : 'relative h-[50vh] max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[64vh] sm:max-h-[580px]'
+                  : 'relative h-[50vh] max-h-[430px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[47vh] sm:max-h-[430px]'
               }
             />
           </div>
