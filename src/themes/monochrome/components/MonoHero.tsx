@@ -21,6 +21,16 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const summary = content?.summary || settings?.bio || '';
   const cmsPortrait = settings?.profile_image_url || settings?.profile_image || '/images/profile.jpg';
   const [cutoutMissing, setCutoutMissing] = useState(false);
+  // Background glow variant: teal/petrol by default, terracotta via ?bg=terracotta.
+  const [glow, setGlow] = useState<'teal' | 'terracotta'>('teal');
+  useEffect(() => {
+    const bg = new URLSearchParams(window.location.search).get('bg');
+    if (bg === 'terracotta' || bg === 'teal') setGlow(bg);
+  }, []);
+  const glowLayers =
+    glow === 'terracotta'
+      ? 'radial-gradient(58% 48% at 74% 10%, rgba(196,88,52,0.30), transparent 66%), radial-gradient(46% 40% at 10% 84%, rgba(216,255,74,0.06), transparent 70%)'
+      : 'radial-gradient(58% 48% at 74% 10%, rgba(32,148,138,0.26), transparent 66%), radial-gradient(46% 40% at 10% 84%, rgba(216,255,74,0.07), transparent 70%)';
   const portrait = cutoutMissing ? cmsPortrait : '/images/hero-portrait.png';
 
   const cardRef = useRef<HTMLDivElement | null>(null);
@@ -112,32 +122,40 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px)',
+          backgroundImage: 'linear-gradient(to right, rgba(243,234,218,0.07) 1px, transparent 1px)',
           backgroundSize: 'calc(100% / 6) 100%',
         }}
       />
+      {/* warm beige bloom: the page is warm, not grey */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+        style={{ background: glowLayers }}
+      />
 
-      <div className="mx-auto flex w-full max-w-[1180px] items-baseline justify-between border-b border-white/15 pb-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#7C7C85]">
-        <span>01 — Identity</span>
+      <div className="mx-auto flex w-full max-w-[1180px] items-baseline justify-between border-b border-[#20948A]/35 pb-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8C8071]">
+        <span>
+          <span className="text-[#D8FF4A]">01</span> — Identity
+        </span>
         <span className="hidden sm:inline">Pass / 2026</span>
       </div>
 
       <div className="mx-auto grid w-full max-w-[1180px] flex-1 items-start gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-12 lg:pt-10">
         <div className="order-2 lg:order-1">
           <h1
-            className="font-display uppercase text-[#F2F2F3]"
+            className="font-display uppercase text-[#F3EADA]"
             style={{ fontSize: 'clamp(2.6rem, 6.6vw, 5.4rem)', lineHeight: 0.86, letterSpacing: '-0.04em', fontWeight: 800 }}
           >
             {name}
           </h1>
-          <div className="mt-5 border-t border-white/20 pt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#9C9CA5]">
+          <div className="mt-5 border-t border-white/20 pt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#B0A18C]">
             {role}
           </div>
           {summary && (
-            <p className="mt-6 max-w-[44ch] text-[13.5px] leading-[1.75] text-[#8E8E97]">{summary}</p>
+            <p className="mt-6 max-w-[44ch] text-[13.5px] leading-[1.75] text-[#A2937F]">{summary}</p>
           )}
           <div className="mt-8 flex flex-wrap items-stretch gap-2 font-mono text-[10px] uppercase tracking-[0.24em]">
-            <a href="#projects" className="group inline-flex items-center gap-3 border border-[#F2F2F3] bg-[#F2F2F3] px-5 py-3 text-[#08080A] transition-colors hover:bg-transparent hover:text-[#F2F2F3]">
+            <a href="#projects" className="group inline-flex items-center gap-3 border border-[#F3EADA] bg-[#F3EADA] px-5 py-3 text-[#08080A] transition-colors hover:bg-transparent hover:text-[#F3EADA]">
               View Projects
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </a>
@@ -146,7 +164,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                 href={settings.resume_url}
                 target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-[#D6D6DA] transition-colors hover:border-[#F2F2F3] hover:text-[#F2F2F3]"
+                className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-[#E4D9C6] transition-colors hover:border-[#F3EADA] hover:text-[#F3EADA]"
               >
                 View CV
               </a>
@@ -173,7 +191,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                   style={{
                     clipPath: 'polygon(39% 0, 61% 0, 100% 100%, 0 100%)',
                     background:
-                      'linear-gradient(90deg,#101014 0%,#26262c 14%,#33333a 34%,#1b1b20 52%,#2e2e35 74%,#22222a 88%,#101014 100%)',
+                      'linear-gradient(90deg,#1A1613 0%,#26262c 14%,#33333a 34%,#1b1b20 52%,#2e2e35 74%,#22222a 88%,#1A1613 100%)',
                     boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.09)',
                   }}
                 >
@@ -202,20 +220,20 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                 <div
                   className="h-[13px] w-[34px] rounded-t-[7px]"
                   style={{
-                    background: 'linear-gradient(180deg,#8e8e96 0%,#5a5a62 42%,#2f2f36 100%)',
+                    background: 'linear-gradient(180deg,#CFC7B6 0%,#9A9488 42%,#4A463F 100%)',
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 6px rgba(0,0,0,0.6)',
                   }}
                 />
                 <div
                   className="mt-[1px] h-[15px] w-[26px] rounded-b-[3px]"
                   style={{
-                    background: 'linear-gradient(180deg,#6b6b74 0%,#3a3a41 55%,#23232a 100%)',
+                    background: 'linear-gradient(180deg,#D8CFBD 0%,#9A9284 46%,#4E4A43 100%)',
                     boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.7), inset 1px 0 0 rgba(255,255,255,0.18)',
                   }}
                 />
                 <span
                   className="absolute left-1/2 top-[9px] h-[4px] w-[4px] -translate-x-1/2 rounded-full"
-                  style={{ background: 'radial-gradient(circle at 35% 30%,#d8d8de,#5c5c64)' }}
+                  style={{ background: 'radial-gradient(circle at 35% 30%,#FFF7E8,#8C8477)' }}
                 />
               </div>
               <div className="relative -mt-[9px] border border-white/20 bg-[#0B0B0E] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
@@ -230,18 +248,18 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                   />
                 </div>
                 {/* card head: live status + model-card framing */}
-                <div className="flex items-center justify-between border-b border-white/12 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.26em] text-[#8A8A93]">
-                  <span className="flex items-center gap-1.5">
+                <div className="flex items-center justify-between border-b border-[#20948A]/25 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.26em] text-[#A2937F]">
+                  <span className="flex items-center gap-1.5 text-[#D8FF4A]">
                     <span className="relative flex h-1.5 w-1.5">
-                      <span className="absolute inset-0 animate-ping rounded-full bg-[#7CFFB2] opacity-70" />
-                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#7CFFB2]" />
+                      <span className="absolute inset-0 animate-ping rounded-full bg-[#D8FF4A] opacity-80" />
+                      <span className="relative h-1.5 w-1.5 rounded-full bg-[#D8FF4A]" />
                     </span>
                     Open to work
                   </span>
                   <span>2026</span>
                 </div>
 
-                <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#101014]">
+                <div className="relative h-[clamp(170px,32vh,300px)] w-full overflow-hidden bg-[#0D1717]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={portrait}
@@ -277,43 +295,43 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                 </div>
 
                 <div className="px-4 pb-4 pt-3">
-                  <div className="font-display text-[16px] uppercase leading-none tracking-[-0.01em] text-[#F2F2F3]">
+                  <div className="font-display text-[16px] uppercase leading-none tracking-[-0.01em] text-[#F3EADA]">
                     {settings?.name || 'Mohamed Alaa'}
                   </div>
-                  <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-[#8E8E97]">
+                  <div className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.24em] text-[#A2937F]">
                     {role}
                   </div>
 
                   {/* the card's data block: identity as a record */}
-                  <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-white/12 pt-2.5 font-mono text-[8px] uppercase tracking-[0.18em]">
+                  <dl className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 border-t border-[#20948A]/25 pt-2.5 font-mono text-[8px] uppercase tracking-[0.18em]">
                     <div>
-                      <dt className="text-[#6E6E77]">Id</dt>
-                      <dd className="text-[#D6D6DA]">MA-2026-0712</dd>
+                      <dt className="text-[#8C8071]">Id</dt>
+                      <dd className="text-[#E4D9C6]">MA-2026-0712</dd>
                     </div>
                     <div>
-                      <dt className="text-[#6E6E77]">Field</dt>
-                      <dd className="text-[#D6D6DA]">ML / Data</dd>
+                      <dt className="text-[#8C8071]">Field</dt>
+                      <dd className="text-[#E4D9C6]">ML / Data</dd>
                     </div>
                     <div>
-                      <dt className="text-[#6E6E77]">Issued</dt>
-                      <dd className="text-[#D6D6DA]">12 / 2026</dd>
+                      <dt className="text-[#8C8071]">Issued</dt>
+                      <dd className="text-[#E4D9C6]">12 / 2026</dd>
                     </div>
                     <div>
-                      <dt className="text-[#6E6E77]">Valid</dt>
-                      <dd className="text-[#D6D6DA]">Open ended</dd>
+                      <dt className="text-[#8C8071]">Valid</dt>
+                      <dd className="text-[#E4D9C6]">Open ended</dd>
                     </div>
                   </dl>
 
-                  <div className="mt-3 flex items-end justify-between gap-3 border-t border-white/12 pt-2.5">
+                  <div className="mt-3 flex items-end justify-between gap-3 border-t border-[#20948A]/25 pt-2.5">
                     <div>
                       <div className="flex h-7 items-end gap-[2px]" aria-hidden="true">
                         {[3, 7, 4, 9, 5, 8, 3, 6, 9, 4, 7, 3, 8, 5, 9, 4, 6, 3, 7, 5].map((h, i) => (
-                          <span key={i} className="block w-[2px] bg-white/60" style={{ height: `${h * 2.6}px` }} />
+                          <span key={i} className="block w-[2px] bg-[#D8FF4A]/75" style={{ height: `${h * 2.6}px` }} />
                         ))}
                       </div>
-                      <div className="mt-1 font-mono text-[7px] tracking-[0.32em] text-[#6E6E77]">0 0 7 1 2 0 0 6</div>
+                      <div className="mt-1 font-mono text-[7px] tracking-[0.32em] text-[#8C8071]">0 0 7 1 2 0 0 6</div>
                     </div>
-                    <span className="font-mono text-[8px] uppercase tracking-[0.24em] text-[#6E6E77]">ML / AI</span>
+                    <span className="font-mono text-[8px] uppercase tracking-[0.24em] text-[#8C8071]">ML / AI</span>
                   </div>
                 </div>
               </div>
@@ -324,7 +342,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
       <a
         href="#about"
-        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#6E6E77] transition-colors hover:text-[#F2F2F3]"
+        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8C8071] transition-colors hover:text-[#F3EADA]"
       >
         <span aria-hidden="true" className="block h-8 w-px bg-white/30" />
         Scroll

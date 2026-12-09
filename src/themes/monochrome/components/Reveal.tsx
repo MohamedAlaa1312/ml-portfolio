@@ -10,10 +10,13 @@ interface RevealProps {
 }
 
 /**
- * Scroll-reveal wrapper for the monochrome theme: content is uncovered by a
+ * Scroll-reveal wrapper for the second theme: content is uncovered by a
  * clip-path wipe from the baseline, with no vertical float, so the motion reads
  * as a mechanical reveal rather than the dark-red theme's fade-and-lift.
- * Content is visible by default and only animates once observed.
+ *
+ * It measures geometry on scroll instead of using IntersectionObserver: a
+ * clipped ancestor (a revealed section wrapping revealed cards) zeroes the
+ * intersection rect and would deadlock every nested reveal.
  */
 export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayMs = 0, as = 'div' }) => {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -23,29 +26,41 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
     const node = ref.current;
     if (!node) return;
 
-    const reduceMotion =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (reduceMotion || typeof IntersectionObserver === 'undefined') {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion) {
       setShown(true);
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setShown(true);
-            observer.disconnect();
-          }
-        });
-      },
-      { rootMargin: '0px 0px -10% 0px', threshold: 0.05 }
-    );
+    let done = false;
+    const check = () => {
+      if (done) return;
+      const rect = node.getBoundingClientRect();
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.top < vh * 0.9 && rect.bottom > 0) {
+        done = true;
+        setShown(true);
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      }
+    };
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        ticking = false;
+        check();
+      });
+    };
 
-    observer.observe(node);
-    return () => observer.disconnect();
+    check();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   const Tag = as as 'div';
@@ -53,16 +68,14 @@ export const Reveal: React.FC<RevealProps> = ({ children, className = '', delayM
   return (
     <Tag
       ref={ref}
+      data-shown={shown ? 'true' : 'false'}
       style={{
         transitionDelay: `${delayMs}ms`,
-        // A hard wipe up from the baseline instead of a float: content is
-        // uncovered, not lifted.
         clipPath: shown ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)',
+        opacity: shown ? 1 : 0,
+        transition: 'clip-path 900ms cubic-bezier(.16,1,.3,1), opacity 700ms ease-out',
       }}
-      className={`transition-[clip-path,opacity] duration-[900ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none ${
-        shown ? 'opacity-100' : 'opacity-0'
-      } ${className}`}
-      data-shown={shown ? 'true' : 'false'}
+      className={`motion-reduce:transition-none ${className}`}
     >
       {children}
     </Tag>

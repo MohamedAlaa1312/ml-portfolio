@@ -27,7 +27,7 @@ export const monochromeTheme: ThemeDefinition = {
   version: '1.0.0',
   previewMetadata: {
     aestheticCategory: 'minimal',
-    accentColorPreview: '#FAFAFA',
+    accentColorPreview: '#F3EADA',
     tags: ['Dark', 'Monochrome', 'Minimal', 'Display Type', 'Carousel', 'Glass Navigation'],
     author: 'Portfolio Core Architecture',
   },
@@ -39,7 +39,7 @@ export const monochromeTheme: ThemeDefinition = {
     gridGap: 'gap-8',
   },
   containerClass:
-    'min-h-screen bg-[linear-gradient(180deg,#111114_0%,#0B0B0D_38%,#070708_72%,#050506_100%)] text-[#FAFAFA] flex flex-col font-sans selection:bg-white/20 selection:text-white overflow-x-hidden w-full',
+    'min-h-screen bg-[linear-gradient(180deg,#111114_0%,#0B0B0D_38%,#070708_72%,#0C0A08_100%)] text-[#F3EADA] flex flex-col font-sans selection:bg-white/20 selection:text-white overflow-x-hidden w-full',
   renderers: {
     NavigationRenderer: (props) => <MonoNavbar {...props} />,
     HeroRenderer: (props) => <MonoHero content={props.content} settings={props.settings} />,
@@ -59,8 +59,8 @@ export const monochromeTheme: ThemeDefinition = {
     CustomSectionRenderer: ({ section }) => (
       <section id={section.slug} className="px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#FAFAFA]">{section.type}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold text-[#FAFAFA]">{section.title}</h3>
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#F3EADA]">{section.type}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold text-[#F3EADA]">{section.title}</h3>
         </div>
       </section>
     ),

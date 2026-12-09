@@ -84,13 +84,13 @@ export const MonoIntro: React.FC = () => {
         >
           <div className="h-2 w-8 rounded-b-[2px] border border-white/40 bg-[#15151A]" />
           <div className="mt-1 flex h-[190px] w-[150px] flex-col justify-between border border-white/25 bg-[#0C0C10] px-3 py-3">
-            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-[#6E6E77]">Pass</span>
-            <span className="font-display text-[13px] uppercase leading-tight tracking-[-0.01em] text-[#F2F2F3]">
+            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-[#8C8071]">Pass</span>
+            <span className="font-display text-[13px] uppercase leading-tight tracking-[-0.01em] text-[#F3EADA]">
               Mohamed
               <br />
               Alaa
             </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-[#6E6E77]">ML / AI</span>
+            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-[#8C8071]">ML / AI</span>
           </div>
         </div>
       </div>

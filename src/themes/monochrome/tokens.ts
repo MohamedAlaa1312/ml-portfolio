@@ -1,28 +1,29 @@
 import type { ThemeTokens } from '../types';
 
 /**
- * Monochrome tokens.
+ * Neon beige tokens.
  *
- * A second skin beside the live dark-red theme: near-black base, no colour
- * accent at all, white as the only highlight, grey for secondary copy.
+ * A second skin beside the live dark-red theme: warm charcoal base, sand and
+ * beige for type, chrome for hardware, and one acid accent that reads neon
+ * against the warm neutrals.
  */
 export const monochromeTokens: ThemeTokens = {
   colors: {
-    bgPrimary: '#050506',
-    bgSecondary: '#0E0E10',
-    surface: '#141416',
-    surfaceElevated: '#1A1A1D',
+    bgPrimary: '#0C0A08',
+    bgSecondary: '#1A1613',
+    surface: '#1F1A15',
+    surfaceElevated: '#262019',
     surfaceTranslucent: 'rgba(20,20,22, 0.72)',
-    textPrimary: '#FAFAFA',
-    textSecondary: '#A1A1AA',
-    textMuted: '#8A8A93',
+    textPrimary: '#F3EADA',
+    textSecondary: '#B8AA95',
+    textMuted: '#A2937F',
     borderSubtle: 'rgba(255, 255, 255, 0.06)',
     borderDefault: 'rgba(255, 255, 255, 0.08)',
     borderStrong: 'rgba(255, 255, 255, 0.18)',
-    borderFocus: '#FAFAFA',
-    accent: '#F4F4F5',
-    accentHover: '#FAFAFA',
-    accentSecondary: '#FAFAFA',
+    borderFocus: '#D8FF4A',
+    accent: '#D8FF4A',
+    accentHover: '#E7FF8F',
+    accentSecondary: '#EFE4D2',
     success: '#10B981',
     warning: '#F59E0B',
     error: '#EF4444',

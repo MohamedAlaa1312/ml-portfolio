@@ -5,6 +5,7 @@ import type { ThemeExperienceProps } from '../../types';
 import type { Experience } from '@/lib/supabase/types';
 import Contour from './Contour';
 import Reveal from './Reveal';
+import { MonoSectionRail } from './MonoSectionRail';
 
 const EDUCATION = /education|degree|university|college|student|bachelor|master|school|academy|faculty|institute/i;
 
@@ -18,9 +19,9 @@ const formatRange = (item: Experience) => {
 const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: boolean }> = ({ title, items, showTitle }) => (
   <div>
     {showTitle && (
-      <h3 className="mb-6 font-display text-xl font-bold tracking-tight text-[#FAFAFA] sm:text-2xl">{title}</h3>
+      <h3 className="mb-6 font-display text-xl font-bold tracking-tight text-[#F3EADA] sm:text-2xl">{title}</h3>
     )}
-    <ol className="relative space-y-7 border-l border-white/10 pl-6">
+    <ol className="relative space-y-7 border-l border-[#20948A]/30 pl-6">
       {items.map((item, index) => {
         const logo = item.company_logo_url || item.company_logo || null;
         const tags = [item.employment_type, item.location].filter(Boolean).slice(0, 2);
@@ -28,7 +29,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
           <Reveal as="li" key={item.id} delayMs={index * 60} className="relative">
             <span
               aria-hidden="true"
-              className="absolute -left-[2.15rem] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#141416] text-[11px] font-semibold text-[#A1A1AA]"
+              className="absolute -left-[2.15rem] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-[#20948A]/35 bg-[#0F1A1A] text-[11px] font-semibold text-[#B8AA95]"
             >
               {index + 1}
             </span>
@@ -41,17 +42,17 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                     alt=""
                     width={36}
                     height={36}
-                    className="h-9 w-9 shrink-0 rounded-xl border border-white/10 bg-white/5 object-contain p-1"
+                    className="h-9 w-9 shrink-0 rounded-xl border border-[#20948A]/30 bg-[#20948A]/10 object-contain p-1"
                   />
                 )}
                 <div>
-                  <p className="text-sm font-semibold text-[#FAFAFA]">{item.company}</p>
+                  <p className="text-sm font-semibold text-[#F3EADA]">{item.company}</p>
                   <p className="mt-1 text-base font-semibold leading-snug text-white">{item.role}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#A1A1AA]"
+                        className="rounded-full border border-[#20948A]/30 bg-[#20948A]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[#B8AA95]"
                       >
                         {tag}
                       </span>
@@ -59,12 +60,12 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                   </div>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#A1A1AA]">
+              <span className="shrink-0 rounded-full border border-[#20948A]/30 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[#B8AA95]">
                 {formatRange(item)}
               </span>
             </div>
             {item.description && (
-              <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#8A8A93]">{item.description}</p>
+              <p className="mt-3 max-w-prose text-sm leading-relaxed text-[#A2937F]">{item.description}</p>
             )}
           </Reveal>
         );
@@ -94,10 +95,11 @@ export const MonoTimeline: React.FC<ThemeExperienceProps> = ({ content, experien
       <Contour opacity={0.35} />
       <div className="relative mx-auto max-w-6xl">
         <div className="max-w-2xl">
-          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#FAFAFA] sm:text-5xl">
+          <MonoSectionRail index="03" label="Experience" metric="Track record" />
+          <h2 className="font-display text-4xl font-extrabold uppercase tracking-tight text-[#F3EADA] sm:text-5xl">
             {heading}
           </h2>
-          {subtitle && <p className="mt-4 text-sm leading-relaxed text-[#8A8A93] sm:text-base">{subtitle}</p>}
+          {subtitle && <p className="mt-4 text-sm leading-relaxed text-[#A2937F] sm:text-base">{subtitle}</p>}
         </div>
 
         <div
@@ -114,7 +116,7 @@ export const MonoTimeline: React.FC<ThemeExperienceProps> = ({ content, experien
         </div>
 
         {published.length === 0 && (
-          <p className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-[#8A8A93]">
+          <p className="mt-10 rounded-2xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 text-sm text-[#A2937F]">
             No experience entries are published yet.
           </p>
         )}

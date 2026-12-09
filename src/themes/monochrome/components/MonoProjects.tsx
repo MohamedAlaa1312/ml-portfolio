@@ -5,6 +5,7 @@ import type { ThemeProjectsProps } from '../../types';
 import type { Project } from '@/lib/supabase/types';
 import { ProjectDetailsModal } from '@/components/ui/ProjectDetailsModal';
 import Reveal from './Reveal';
+import { MonoSectionRail } from './MonoSectionRail';
 
 /**
  * Projects on the light section. A horizontal snap carousel with round arrow
@@ -29,16 +30,17 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
   return (
     <section
       id="projects"
-      className="relative px-4 py-20 text-[#FAFAFA] sm:px-6 sm:py-24"
+      className="relative px-4 py-20 text-[#F3EADA] sm:px-6 sm:py-24"
     >
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#FAFAFA] sm:text-[8vw] lg:text-[6.5rem]">
+            <MonoSectionRail index="05" label="Projects" metric="Selected work" />
+            <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F3EADA] sm:text-[8vw] lg:text-[6.5rem]">
               {content?.title || 'Projects'}
             </h2>
             {content?.subtitle && (
-              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#A1A1AA] sm:text-base">{content.subtitle}</p>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#B8AA95] sm:text-base">{content.subtitle}</p>
             )}
           </div>
           <div className="flex items-center gap-2">
@@ -46,7 +48,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
               type="button"
               onClick={() => scrollByCard(-1)}
               aria-label="Previous projects"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F4F5] text-[#0A0A0B] transition-colors hover:bg-[#FFFFFF]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE4D2] text-[#12100D] transition-colors hover:bg-[#FFF7E8]"
             >
               <span aria-hidden="true">←</span>
             </button>
@@ -54,7 +56,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
               type="button"
               onClick={() => scrollByCard(1)}
               aria-label="Next projects"
-              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F4F4F5] text-[#0A0A0B] transition-colors hover:bg-[#FFFFFF]"
+              className="flex h-11 w-11 items-center justify-center rounded-full bg-[#EFE4D2] text-[#12100D] transition-colors hover:bg-[#FFF7E8]"
             >
               <span aria-hidden="true">→</span>
             </button>
@@ -62,7 +64,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
         </div>
 
         {projects.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-white/10 bg-white/[0.03] p-6 text-sm text-[#A1A1AA]">
+          <p className="mt-10 rounded-2xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 text-sm text-[#B8AA95]">
             No projects are published yet.
           </p>
         ) : (
@@ -80,9 +82,9 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                 >
                   <article
                     data-project-card="true"
-                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] transition-colors hover:border-white/25"
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#20948A]/30 bg-[#20948A]/[0.07] transition-colors hover:border-white/25"
                   >
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#141416]">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0F1A1A]">
                       {image ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -92,20 +94,20 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                           loading="lazy"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.2em] text-[#8A8A93]">
+                        <div className="flex h-full w-full items-center justify-center px-4 text-center text-xs uppercase tracking-[0.2em] text-[#A2937F]">
                           {project.title}
                         </div>
                       )}
                     </div>
                     <div className="flex flex-1 flex-col p-5">
-                      <h3 className="text-lg font-bold leading-snug text-[#FAFAFA]">{project.title}</h3>
-                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#A1A1AA]">
+                      <h3 className="text-lg font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
+                      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#B8AA95]">
                         {project.short_description}
                       </p>
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#F4F4F5] px-4 py-2 text-xs font-semibold text-[#0A0A0B] transition-colors hover:bg-[#FFFFFF]"
+                        className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#EFE4D2] px-4 py-2 text-xs font-semibold text-[#12100D] transition-colors hover:bg-[#FFF7E8]"
                       >
                         Details
                         <span aria-hidden="true">→</span>

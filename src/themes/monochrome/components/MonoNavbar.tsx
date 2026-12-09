@@ -97,9 +97,9 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
   }, [links]);
 
   const surface = inverted
-    ? 'bg-white/85 border-black/10 text-[#0E0E10] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
-    : 'bg-[#141416]/70 border-white/10 text-[#FAFAFA] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
-  const idleItem = inverted ? 'text-[#3A1A1E] hover:text-[#0E0E10]' : 'text-[#A1A1AA] hover:text-white';
+    ? 'bg-white/85 border-black/10 text-[#1A1613] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
+    : 'bg-[#0F1A1A]/70 border-[#20948A]/30 text-[#F3EADA] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
+  const idleItem = inverted ? 'text-[#3A1A1E] hover:text-[#1A1613]' : 'text-[#B8AA95] hover:text-white';
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
@@ -109,7 +109,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <a
           href="#hero"
           aria-label={`${name} — ${role}`}
-          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#201014] text-[11px] font-bold tracking-tight"
+          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#20948A]/35 bg-[#201014] text-[11px] font-bold tracking-tight"
         >
           {logoUrl ? (
             <Image
@@ -128,7 +128,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <nav aria-label="Main Navigation" className="relative hidden items-center sm:flex">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-full rounded-full bg-[#F4F4F5] transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 h-full rounded-full bg-[#EFE4D2] transition-all duration-300 ease-out motion-reduce:transition-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -160,7 +160,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
             href={resumeUrl}
             target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="ml-1 hidden shrink-0 rounded-full bg-[#F4F4F5] px-4 py-2 text-[13px] font-semibold text-[#0A0A0B] transition-colors hover:bg-[#FFFFFF] sm:inline-flex"
+            className="ml-1 hidden shrink-0 rounded-full bg-[#EFE4D2] px-4 py-2 text-[13px] font-semibold text-[#12100D] transition-colors hover:bg-[#FFF7E8] sm:inline-flex"
           >
             CV
           </a>
@@ -173,7 +173,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
           aria-controls="aurora-mobile-nav"
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
           className={`flex h-9 w-9 items-center justify-center rounded-full border text-sm sm:hidden ${
-            inverted ? 'border-black/10' : 'border-white/15'
+            inverted ? 'border-black/10' : 'border-[#20948A]/35'
           }`}
         >
           <span aria-hidden="true">{open ? '✕' : '☰'}</span>
@@ -184,7 +184,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <div
           id="aurora-mobile-nav"
           className={`pointer-events-auto absolute top-16 left-4 right-4 rounded-3xl border p-4 backdrop-blur-xl sm:hidden ${
-            inverted ? 'border-black/10 bg-white/95 text-[#0E0E10]' : 'border-white/10 bg-[#141416]/95 text-[#FAFAFA]'
+            inverted ? 'border-black/10 bg-white/95 text-[#1A1613]' : 'border-[#20948A]/30 bg-[#0F1A1A]/95 text-[#F3EADA]'
           }`}
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col">
@@ -194,7 +194,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm font-medium ${
-                  link.href === activeHref ? 'bg-[#F4F4F5] text-[#0A0A0B]' : idleItem
+                  link.href === activeHref ? 'bg-[#EFE4D2] text-[#12100D]' : idleItem
                 }`}
               >
                 {link.label}
@@ -206,7 +206,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
                 target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-2xl bg-[#F4F4F5] px-4 py-3 text-center text-sm font-semibold text-[#0A0A0B]"
+                className="mt-2 rounded-2xl bg-[#EFE4D2] px-4 py-3 text-center text-sm font-semibold text-[#12100D]"
               >
                 View CV
               </a>
