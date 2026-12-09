@@ -163,6 +163,7 @@ html:not([data-intro]) [data-portfolio-intro] {
   opacity: 1;
   transition: opacity 420ms ease-out;
 }
+html[data-intro='leaving'] [data-portfolio-intro],
 html[data-intro^='reveal'] [data-portfolio-intro] {
   opacity: 0;
 }
