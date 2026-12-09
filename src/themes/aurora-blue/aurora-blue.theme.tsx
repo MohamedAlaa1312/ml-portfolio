@@ -20,14 +20,14 @@ import { AuroraFooter } from './components/AuroraFooter';
  */
 export const auroraBlueTheme: ThemeDefinition = {
   id: 'aurora-blue',
-  name: 'Aurora Blue',
+  name: 'Neon Ember',
   description:
-    'Dark blue portfolio with oversized display typography, a floating glass navigation pill, twin education and experience timelines and a light projects carousel.',
+    'Near-black portfolio with dark red surfaces and one restrained neon accent: oversized display typography with a cut-out portrait, a floating glass navigation pill, twin education and experience timelines, certificate image cards and a light projects carousel.',
   version: '1.0.0',
   previewMetadata: {
     aestheticCategory: 'technical',
     accentColorPreview: '#B01227',
-    tags: ['Dark', 'Blue', 'Display Type', 'Carousel', 'Glass Navigation'],
+    tags: ['Dark', 'Red', 'Neon', 'Display Type', 'Carousel', 'Glass Navigation'],
     author: 'Portfolio Core Architecture',
   },
   tokens: auroraBlueTokens,

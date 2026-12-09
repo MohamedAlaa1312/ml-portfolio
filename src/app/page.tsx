@@ -62,16 +62,8 @@ export default async function HomePage(props: HomePageProps) {
   const visibleSections = sections.filter((s) => s.enabled && s.status === 'published');
   const hasDynamicSections = visibleSections.length > 0;
 
-  let themeContainerClass = "min-h-screen bg-[#080B11] text-slate-100 flex flex-col font-sans selection:bg-amber-500/30 selection:text-amber-200 overflow-x-hidden w-full";
-  if (activeTheme.id === 'modern-editorial') {
-    themeContainerClass = "min-h-screen bg-[#0C0D0E] text-[#EDEDEC] flex flex-col font-sans selection:bg-[#C25E34]/30 selection:text-[#EDEDEC] overflow-x-hidden w-full";
-  } else if (activeTheme.id === 'precision-dark') {
-    themeContainerClass = "min-h-screen bg-[#08090B] text-[#F1F5F9] flex flex-col font-sans selection:bg-amber-500/25 selection:text-amber-200 overflow-x-hidden w-full";
-  } else if (activeTheme.id === 'structured-monochrome') {
-    themeContainerClass = "min-h-screen bg-[#050505] text-[#FFFFFF] flex flex-col font-sans selection:bg-white selection:text-black overflow-x-hidden w-full";
-  } else if (activeTheme.id === 'aurora-blue') {
-    themeContainerClass = "min-h-screen bg-[#050510] text-[#F0F0FF] flex flex-col font-sans selection:bg-[#2C67ED]/40 selection:text-white overflow-x-hidden w-full";
-  }
+  const themeContainerClass =
+    "min-h-screen bg-[linear-gradient(180deg,#2A0A0D_0%,#1A0709_38%,#0C0507_72%,#080506_100%)] text-[#F6EFEF] flex flex-col font-sans selection:bg-[#FF2E4D]/30 selection:text-[#FFD9DE] overflow-x-hidden w-full";
 
   return (
     <div
