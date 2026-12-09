@@ -8,4 +8,3 @@ export * from './types';
 export * from './registry';
 export * from './theme.service';
 export * from './components/ThemedSectionRenderer';
-export * from './definitions/default.theme';

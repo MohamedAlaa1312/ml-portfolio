@@ -1,5 +1,4 @@
 import type { ThemeDefinition, ThemeValidationResult } from './types';
-import { defaultTheme } from './definitions/default.theme';
 import { auroraBlueTheme } from './aurora-blue';
 
 /**
@@ -114,23 +113,10 @@ class ThemeRegistryManager {
   private themes: Map<string, ThemeDefinition> = new Map();
   private defaultThemeId: string = 'aurora-blue';
 
-  /**
-   * Theme ids that older site settings still store. They resolve to the theme
-   * that replaced them, so an existing saved choice keeps working and renders
-   * the current design instead of resurrecting a retired component set.
-   */
-  private legacyAliases: Record<string, string> = {
-    default: 'aurora-blue',
-    'modern-developer': 'aurora-blue',
-  };
-
   constructor() {
-    // Automatically register the baseline/default theme
-    this.register(defaultTheme);
-
-    // Register Theme 4: Aurora Blue (restyle requested by the owner)
+    // Neon Ember is the portfolio's single theme. A retired theme id stored in
+    // site settings resolves to it through the normal unregistered-id fallback.
     this.register(auroraBlueTheme);
-
   }
 
   /**
@@ -160,8 +146,7 @@ class ThemeRegistryManager {
    */
   public get(id: string): ThemeDefinition | undefined {
     if (!id) return undefined;
-    const normalized = this.legacyAliases[id.toLowerCase().trim()] || id.toLowerCase().trim();
-    return this.themes.get(normalized);
+    return this.themes.get(id.toLowerCase().trim());
   }
 
   /**
@@ -177,7 +162,7 @@ class ThemeRegistryManager {
   public getDefault(): ThemeDefinition {
     const baseline = this.themes.get(this.defaultThemeId);
     if (!baseline) {
-      return defaultTheme;
+      throw new Error(`[ThemeRegistry] Default theme "${this.defaultThemeId}" is not registered.`);
     }
     return baseline;
   }

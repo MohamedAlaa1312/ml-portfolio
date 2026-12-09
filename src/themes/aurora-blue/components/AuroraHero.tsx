@@ -135,10 +135,6 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       </div>
 
       <div className="relative z-20 mx-auto mt-8 w-full max-w-3xl text-center sm:mt-8">
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#C9B8BB]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[#FF2E4D]" aria-hidden="true" />
-          {badge}
-        </p>
         {summary && (
           <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#C9B8BB] sm:text-base">
             {summary}
