@@ -14,7 +14,16 @@ export const DEFAULT_SITE_ORIGIN = 'https://ml-portfolio-theta.vercel.app';
 export const DEFAULT_SITE_DESCRIPTION =
   'Machine Learning Engineer portfolio showcasing AI architectures, deep learning models, data science pipelines, and verified certifications.';
 
-export const DEFAULT_OG_IMAGE_PATH = '/images/og-preview.jpg';
+export const DEFAULT_OG_IMAGE_PATH = '/images/og-cover-1200x630.jpg';
+
+/**
+ * The retired MA monogram that still sits in the stored settings. Uploads are
+ * broken in the admin right now, so the stored value cannot be replaced from
+ * there; while it still points at that artwork the static card below wins, so
+ * shared links show the current hero instead of the old monogram. Any other
+ * value the CMS holds is still honoured.
+ */
+const RETIRED_OG_IMAGE = /Gemini_Generated_Image_ivgoaeivgoaeivgo/i;
 
 /** Resolves the canonical origin, preferring an explicitly configured site URL. */
 export function getSiteOrigin(): string {
@@ -60,11 +69,9 @@ export function buildSiteMetadata(
   const title = settings?.seo_title || `${siteName} | Machine Learning Engineer Portfolio`;
   const description =
     settings?.seo_description || settings?.site_description || DEFAULT_SITE_DESCRIPTION;
-  const ogImageUrl = resolveAbsoluteUrl(
-    settings?.og_image_url || settings?.og_image,
-    origin,
-    DEFAULT_OG_IMAGE_PATH
-  );
+  const cmsOgImage = settings?.og_image_url || settings?.og_image || null;
+  const ogImageSource = cmsOgImage && !RETIRED_OG_IMAGE.test(cmsOgImage) ? cmsOgImage : DEFAULT_OG_IMAGE_PATH;
+  const ogImageUrl = resolveAbsoluteUrl(ogImageSource, origin, DEFAULT_OG_IMAGE_PATH);
   const allowIndexing = settings?.allow_indexing !== false;
   const faviconUrl = settings?.favicon_url || settings?.favicon || '/favicon.ico';
 
