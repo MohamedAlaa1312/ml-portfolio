@@ -80,8 +80,10 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       }
       if (cardRef.current) {
         cardRef.current.style.transform = `rotate(${s.angle.toFixed(4)}rad)`;
-        // The strap leans a fraction of the card angle, like real webbing.
-        cardRef.current.style.setProperty('--strap-shift', `${(s.angle * 14).toFixed(2)}px`);
+        // The webbing above the clip leans a fraction of the card angle and
+        // shifts sideways with it, so the strap reads as carrying the weight.
+        cardRef.current.style.setProperty('--strap-shift', `${(s.angle * 15).toFixed(2)}px`);
+        cardRef.current.style.setProperty('--strap-angle', `${(s.angle * 0.42).toFixed(4)}rad`);
       }
       raf = requestAnimationFrame(tick);
     };
@@ -149,12 +151,39 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         {/* The badge: strap from the top of the frame, clip, then the card */}
         <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
           <div className="relative flex w-full max-w-[340px] flex-col items-center" style={{ perspective: '900px' }}>
-            {/* lanyard webbing */}
-            <div aria-hidden="true" className="relative h-24 w-full sm:h-28">
+            {/* lanyard webbing: stitched edge, woven face, flares into the clip */}
+            <div aria-hidden="true" className="relative h-20 w-full sm:h-24">
               <div
-                className="absolute left-1/2 top-0 h-full w-[3px] -translate-x-1/2 bg-[repeating-linear-gradient(to_bottom,rgba(242,242,243,0.85)_0_6px,rgba(242,242,243,0.35)_6px_12px)]"
-                style={{ transform: 'translateX(calc(-50% + var(--strap-shift, 0px)))' }}
-              />
+                className="absolute left-1/2 top-0 h-full origin-top"
+                style={{
+                  width: '30px',
+                  transform:
+                    'translateX(calc(-50% + var(--strap-shift, 0px))) rotate(var(--strap-angle, 0deg))',
+                  filter: 'drop-shadow(0 6px 10px rgba(0,0,0,0.55))',
+                }}
+              >
+                <div
+                  className="relative h-full w-full"
+                  style={{
+                    clipPath: 'polygon(39% 0, 61% 0, 100% 100%, 0 100%)',
+                    background:
+                      'linear-gradient(90deg,#101014 0%,#26262c 14%,#33333a 34%,#1b1b20 52%,#2e2e35 74%,#22222a 88%,#101014 100%)',
+                    boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.09)',
+                  }}
+                >
+                  {/* woven texture */}
+                  <div
+                    className="absolute inset-0 opacity-[0.22]"
+                    style={{
+                      backgroundImage:
+                        'repeating-linear-gradient(45deg, rgba(255,255,255,0.55) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.6) 0 1px, transparent 1px 3px)',
+                    }}
+                  />
+                  {/* stitched edges */}
+                  <div className="absolute inset-y-[3px] left-[15%] w-px bg-[repeating-linear-gradient(to_bottom,rgba(255,255,255,0.5)_0_4px,transparent_4px_8px)]" />
+                  <div className="absolute inset-y-[3px] right-[15%] w-px bg-[repeating-linear-gradient(to_bottom,rgba(255,255,255,0.5)_0_4px,transparent_4px_8px)]" />
+                </div>
+              </div>
             </div>
             <div
               ref={cardRef}
@@ -162,9 +191,38 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               className="relative w-full origin-top will-change-transform"
               style={{ transformOrigin: '50% 0%' }}
             >
-              {/* clip */}
-              <div aria-hidden="true" className="mx-auto -mt-[2px] h-3 w-10 rounded-b-[3px] border border-white/40 bg-[#15151A]" />
-              <div className="mt-1 border border-white/20 bg-[#0B0B0E] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+              {/* metal grip: barrel, jaw and rivet, biting the punch slot */}
+              <div aria-hidden="true" className="relative z-10 mx-auto -mt-1 flex h-[30px] w-[42px] flex-col items-center">
+                <div
+                  className="h-[13px] w-[34px] rounded-t-[7px]"
+                  style={{
+                    background: 'linear-gradient(180deg,#8e8e96 0%,#5a5a62 42%,#2f2f36 100%)',
+                    boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 6px rgba(0,0,0,0.6)',
+                  }}
+                />
+                <div
+                  className="mt-[1px] h-[15px] w-[26px] rounded-b-[3px]"
+                  style={{
+                    background: 'linear-gradient(180deg,#6b6b74 0%,#3a3a41 55%,#23232a 100%)',
+                    boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.7), inset 1px 0 0 rgba(255,255,255,0.18)',
+                  }}
+                />
+                <span
+                  className="absolute left-1/2 top-[9px] h-[4px] w-[4px] -translate-x-1/2 rounded-full"
+                  style={{ background: 'radial-gradient(circle at 35% 30%,#d8d8de,#5c5c64)' }}
+                />
+              </div>
+              <div className="relative -mt-[9px] border border-white/20 bg-[#0B0B0E] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.9)]">
+                {/* punch slot the grip hangs from */}
+                <div aria-hidden="true" className="flex justify-center pt-2">
+                  <span
+                    className="block h-[6px] w-[34px] rounded-full"
+                    style={{
+                      background: 'linear-gradient(180deg,#000 0%,#141419 60%,#2a2a31 100%)',
+                      boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.14)',
+                    }}
+                  />
+                </div>
                 <div className="flex items-center justify-between border-b border-white/12 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.28em] text-[#6E6E77]">
                   <span>Visitor</span>
                   <span>2026</span>
