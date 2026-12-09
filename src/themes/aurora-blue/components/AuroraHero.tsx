@@ -35,7 +35,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
           <span className="mt-1 block text-[0.42em] text-[#C0C0DC]">{roleLine}</span>
         </h1>
 
-        <div className="pointer-events-none absolute inset-x-0 -bottom-4 z-10 flex justify-center sm:-bottom-10">
+        <div className="pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-center">
           <div className="relative">
             <div
               aria-hidden="true"
@@ -47,13 +47,13 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               alt={`Portrait of ${name}`}
               width={420}
               height={520}
-              className="relative h-[42vh] max-h-[520px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(44,103,237,0.65)] [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)] sm:h-[52vh]"
+              className="relative h-[34vh] max-h-[420px] w-auto rounded-[2rem] border border-white/10 object-cover object-top shadow-[0_40px_120px_-40px_rgba(44,103,237,0.65)] [mask-image:linear-gradient(to_bottom,black_80%,transparent_100%)]"
             />
           </div>
         </div>
       </div>
 
-      <div className="relative z-20 mx-auto mt-[38vh] w-full max-w-3xl text-center sm:mt-[44vh]">
+      <div className="relative z-20 mx-auto mt-10 w-full max-w-3xl text-center">
         <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] uppercase tracking-[0.18em] text-[#C0C0DC]">
           <span className="h-1.5 w-1.5 rounded-full bg-[#3C84F6]" aria-hidden="true" />
           {badge}

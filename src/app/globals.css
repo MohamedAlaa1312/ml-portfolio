@@ -1,5 +1,10 @@
 @import "tailwindcss";
 
+@theme {
+  /* Display face for the oversized section headings */
+  --font-display: Verdana, Geneva, Tahoma, sans-serif;
+}
+
 :root {
   /* Atmosphere & Surfaces */
   --bg-primary: #080b11;

@@ -15,9 +15,11 @@ const formatRange = (item: Experience) => {
   return end ? `${start} — ${end}` : start;
 };
 
-const TimelineColumn: React.FC<{ title: string; items: Experience[] }> = ({ title, items }) => (
+const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: boolean }> = ({ title, items, showTitle }) => (
   <div>
-    <h3 className="mb-6 font-display text-xl font-bold tracking-tight text-[#F0F0FF] sm:text-2xl">{title}</h3>
+    {showTitle && (
+      <h3 className="mb-6 font-display text-xl font-bold tracking-tight text-[#F0F0FF] sm:text-2xl">{title}</h3>
+    )}
     <ol className="relative space-y-7 border-l border-white/10 pl-6">
       {items.map((item, index) => {
         const logo = item.company_logo_url || item.company_logo || null;
@@ -103,8 +105,12 @@ export const AuroraTimeline: React.FC<ThemeExperienceProps> = ({ content, experi
             education.length > 0 && work.length > 0 ? 'md:grid-cols-2' : 'max-w-3xl'
           }`}
         >
-          {education.length > 0 && <TimelineColumn title="Education" items={education} />}
-          {work.length > 0 && <TimelineColumn title="Experience" items={work} />}
+          {education.length > 0 && (
+            <TimelineColumn title="Education" items={education} showTitle={work.length > 0} />
+          )}
+          {work.length > 0 && (
+            <TimelineColumn title="Experience" items={work} showTitle={education.length > 0} />
+          )}
         </div>
 
         {published.length === 0 && (

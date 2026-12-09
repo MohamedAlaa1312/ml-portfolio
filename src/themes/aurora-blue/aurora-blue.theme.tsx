@@ -1,0 +1,67 @@
+import React from 'react';
+import type { ThemeDefinition } from '../types';
+import { auroraBlueTokens } from './tokens';
+import { AuroraNavbar } from './components/AuroraNavbar';
+import { AuroraHero } from './components/AuroraHero';
+import { AuroraAbout } from './components/AuroraAbout';
+import { AuroraTimeline } from './components/AuroraTimeline';
+import { AuroraSkills } from './components/AuroraSkills';
+import { AuroraProjects } from './components/AuroraProjects';
+import { AuroraCertifications } from './components/AuroraCertifications';
+import { AuroraContact } from './components/AuroraContact';
+import { AuroraFooter } from './components/AuroraFooter';
+
+/**
+ * Theme: Aurora Blue
+ *
+ * A dark blue portfolio with an oversized display type hero, a floating glass
+ * navigation pill, twin timelines and a light projects carousel. Every string and
+ * image comes from the CMS through the standard renderer props.
+ */
+export const auroraBlueTheme: ThemeDefinition = {
+  id: 'aurora-blue',
+  name: 'Aurora Blue',
+  description:
+    'Dark blue portfolio with oversized display typography, a floating glass navigation pill, twin education and experience timelines and a light projects carousel.',
+  version: '1.0.0',
+  previewMetadata: {
+    aestheticCategory: 'technical',
+    accentColorPreview: '#2C67ED',
+    tags: ['Dark', 'Blue', 'Display Type', 'Carousel', 'Glass Navigation'],
+    author: 'Portfolio Core Architecture',
+  },
+  tokens: auroraBlueTokens,
+  layout: {
+    containerMaxWidth: 'max-w-6xl',
+    navPosition: 'floating',
+    sectionPadding: 'py-24 sm:py-32',
+    gridGap: 'gap-8',
+  },
+  renderers: {
+    NavigationRenderer: (props) => <AuroraNavbar {...props} />,
+    HeroRenderer: (props) => <AuroraHero content={props.content} settings={props.settings} />,
+    AboutRenderer: (props) => <AuroraAbout content={props.content} settings={props.settings} />,
+    ExperienceRenderer: (props) => (
+      <AuroraTimeline content={props.content} experienceList={props.experienceList} />
+    ),
+    SkillsRenderer: (props) => <AuroraSkills content={props.content} skillsList={props.skillsList} />,
+    ProjectsRenderer: (props) => (
+      <AuroraProjects content={props.content} projectsList={props.projectsList} />
+    ),
+    CertificationsRenderer: (props) => (
+      <AuroraCertifications content={props.content} certificationsList={props.certificationsList} />
+    ),
+    ContactRenderer: (props) => <AuroraContact content={props.content} settings={props.settings} />,
+    FooterRenderer: (props) => <AuroraFooter {...props} />,
+    CustomSectionRenderer: ({ section }) => (
+      <section id={section.slug} className="px-4 py-20 sm:px-6">
+        <div className="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-white/[0.03] p-8">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[#3C84F6]">{section.type}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold text-[#F0F0FF]">{section.title}</h3>
+        </div>
+      </section>
+    ),
+  },
+};
+
+export default auroraBlueTheme;

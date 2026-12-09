@@ -69,6 +69,8 @@ export default async function HomePage(props: HomePageProps) {
     themeContainerClass = "min-h-screen bg-[#08090B] text-[#F1F5F9] flex flex-col font-sans selection:bg-amber-500/25 selection:text-amber-200 overflow-x-hidden w-full";
   } else if (activeTheme.id === 'structured-monochrome') {
     themeContainerClass = "min-h-screen bg-[#050505] text-[#FFFFFF] flex flex-col font-sans selection:bg-white selection:text-black overflow-x-hidden w-full";
+  } else if (activeTheme.id === 'aurora-blue') {
+    themeContainerClass = "min-h-screen bg-[#050510] text-[#F0F0FF] flex flex-col font-sans selection:bg-[#2C67ED]/40 selection:text-white overflow-x-hidden w-full";
   }
 
   return (

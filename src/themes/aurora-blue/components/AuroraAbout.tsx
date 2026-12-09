@@ -10,8 +10,9 @@ import Reveal from './Reveal';
  * greeting above it, portrait with a glow, one paragraph and two actions.
  */
 export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) => {
-  const heading = content?.heading || content?.badge || 'About Me';
-  const greeting = content?.badge || "Hi, I'm";
+  const heading = content?.badge || 'About Me';
+  const greeting = "Hi, I'm";
+  const lead = content?.heading || '';
   const name = settings?.name || 'Mohamed Alaa';
   const paragraph = content?.description || settings?.bio || '';
   const portrait = settings?.profile_image_url || settings?.profile_image || '/images/about-profile.jpg';
@@ -59,7 +60,10 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
           </Reveal>
 
           <Reveal delayMs={140} className="order-3">
-            <p className="text-sm leading-relaxed text-[#C0C0DC] sm:text-base">{paragraph}</p>
+            {lead && (
+              <p className="text-sm font-semibold leading-snug text-[#F0F0FF] sm:text-base">{lead}</p>
+            )}
+            <p className="mt-3 text-sm leading-relaxed text-[#C0C0DC] sm:text-base">{paragraph}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               {settings?.resume_url && (
                 <a

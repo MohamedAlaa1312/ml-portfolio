@@ -1,6 +1,14 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  images: {
+    // CMS media lives in Supabase storage; letting next/image size it means a
+    // 40px avatar no longer ships a multi-megabyte source file.
+    remotePatterns: [
+      { protocol: 'https', hostname: '**.supabase.co' },
+      { protocol: 'https', hostname: '**.supabase.in' },
+    ],
+  },
   async headers() {
     return [
       {
