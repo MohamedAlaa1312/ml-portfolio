@@ -38,11 +38,9 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
       className={`relative w-full overflow-hidden rounded-2xl bg-[#201014] border border-white/10 ${aspectRatioStyles[aspectRatio]} ${className}`}
       {...props}
     >
-      {/* Loading Skeleton */}
+      {/* Loading Skeleton (shimmer only, no placeholder wording on live pages) */}
       {isLoading && !hasError && src && (
-        <div className="absolute inset-0 bg-[#241216] animate-pulse flex items-center justify-center">
-          <span className="text-xs font-mono text-[#A08E92]">Loading asset...</span>
-        </div>
+        <div className="absolute inset-0 bg-[#241216] animate-pulse" aria-hidden="true" />
       )}
 
       {/* Actual Media Image */}

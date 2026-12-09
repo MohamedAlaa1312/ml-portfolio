@@ -46,10 +46,25 @@ export const AdminMotion: React.FC = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (typeof IntersectionObserver === 'undefined') return;
 
-    const main = document.querySelector('main');
-    if (!main) return;
+    // The console's <main> can stream in after this component mounts, so wait for
+    // it instead of giving up on the first look. Without this the reveals never
+    // start on a streamed page.
+    let cancelled = false;
+    let main: HTMLElement | null = null;
+    let teardown: (() => void) | null = null;
+    const waiters: number[] = [];
+    const boot = (attempt: number) => {
+      if (cancelled) return;
+      main = document.querySelector('main');
+      if (!main) {
+        if (attempt < 120) waiters.push(window.setTimeout(() => boot(attempt + 1), 100));
+        return;
+      }
+      start(main);
+    };
 
     const selector = 'section, article, [class*="rounded-2xl"], [class*="rounded-xl"]';
+    const start = (main: HTMLElement) => {
     const show = (element: HTMLElement) => {
       element.style.opacity = '1';
       element.style.transform = 'none';
@@ -95,6 +110,13 @@ export const AdminMotion: React.FC = () => {
     };
 
     scan();
+    (window as unknown as Record<string, unknown>).__adminReveal = () => ({
+      marked: main.querySelectorAll<HTMLElement>('[data-admin-reveal="1"]').length,
+      revealed: main.querySelectorAll<HTMLElement>('[data-admin-reveal="1"]').length -
+        Array.from(main.querySelectorAll<HTMLElement>('[data-admin-reveal="1"]')).filter(
+          (element) => element.style.opacity === '0'
+        ).length,
+    });
     const mutations = new MutationObserver(() => scan());
     mutations.observe(main, { childList: true, subtree: true });
     const timers = [400, 1200, 2500].map((delay) => window.setTimeout(scan, delay));
@@ -102,11 +124,25 @@ export const AdminMotion: React.FC = () => {
       main.querySelectorAll<HTMLElement>('[data-admin-reveal="1"]').forEach(show);
     }, 6000);
 
-    return () => {
+    teardown = () => {
       mutations.disconnect();
       timers.forEach((timer) => window.clearTimeout(timer));
       window.clearTimeout(safety);
       observer.disconnect();
+    };
+    };
+
+    boot(0);
+
+    return () => {
+      cancelled = true;
+      waiters.forEach((timer) => window.clearTimeout(timer));
+      teardown?.();
+      main?.querySelectorAll<HTMLElement>('[data-admin-reveal="1"]').forEach((element) => {
+        element.style.opacity = '';
+        element.style.transform = '';
+        element.style.transition = '';
+      });
     };
   }, []);
 
