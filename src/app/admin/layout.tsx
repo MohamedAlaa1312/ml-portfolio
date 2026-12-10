@@ -1,5 +1,6 @@
 import React from 'react';
 import { ThemeService } from '@/themes';
+import { AdminModeSync } from '@/components/admin/AdminModeSync';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,6 +21,7 @@ export default async function AdminRootLayout({ children }: { children: React.Re
             "try{if(localStorage.getItem('mono-mode')==='light'){document.documentElement.setAttribute('data-mono-mode','light');}else{document.documentElement.removeAttribute('data-mono-mode');}}catch(e){}",
         }}
       />
+      <AdminModeSync />
       {children}
     </div>
   );
