@@ -57,6 +57,7 @@ export default async function AdminPreviewPage(props: AdminPreviewPageProps) {
   return (
     <div
       data-theme={activeTheme.id}
+      data-admin-theme={activeTheme.id?.toLowerCase() === 'monochrome' ? 'mono' : 'ember'}
       className={themeContainerClass}
     >
       {/* 1. Preview Mode Header Banner */}

@@ -279,7 +279,8 @@ html[data-mono-mode='light'] {
    Monochrome palette when that theme is live. Mono light mode flips the --m-*
    tokens, and these follow because they point at them.
 --------------------------------------------------------------------------- */
-:root {
+:root,
+[data-admin-theme='ember'] {
   --a-bg: #080506;
   --a-surface: #0C0507;
   --a-panel: #170D10;
