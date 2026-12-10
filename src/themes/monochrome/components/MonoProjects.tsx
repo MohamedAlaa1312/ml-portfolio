@@ -39,6 +39,10 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
   const [selected, setSelected] = useState<Project | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  // One folder width that makes the whole row fit the container with every
+  // folder covering exactly half of the one to its left: n*w - (n-1)*w/2 = 100%.
+  const count = Math.max(1, projects.length);
+  const folderWidth = 100 / (1 + (count - 1) / 2);
 
   return (
     <section id="projects" className="relative overflow-hidden px-4 py-20 text-[#F3EADA] sm:px-6 sm:py-24">
@@ -63,20 +67,31 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
             const isOpen = openIndex === i;
             const tint = FOLDER_TINTS[i % FOLDER_TINTS.length];
             return (
-              <Reveal key={project.id} delayMs={i * 70} className="shrink-0 snap-center lg:shrink">
+              <div
+                key={project.id}
+                className={`shrink-0 snap-center lg:w-[var(--fw)] ${
+                  i === 0 ? 'w-[74vw] sm:w-[52vw] lg:ml-0' : 'w-[74vw] sm:w-[52vw] lg:ml-[calc(var(--fw)/-2)]'
+                }`}
+                style={{
+                  // A shelf of books: every folder the same size, standing on the
+                  // same line, each covering half of the one on its left.
+                  ['--fw' as string]: `${folderWidth}%`,
+                  zIndex: isOpen ? 40 : 10 + i,
+                }}
+              >
+                <Reveal delayMs={i * 70} className="h-full">
                 <article
                   data-folder
                   onMouseEnter={() => setOpenIndex(i)}
                   onFocus={() => setOpenIndex(i)}
-                  className="group relative w-[74vw] shrink-0 pt-6 transition-all duration-[520ms] ease-[cubic-bezier(.16,1,.3,1)] sm:w-[52vw] lg:w-auto lg:shrink"
+                  className="group relative h-full w-full transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
                   style={{
-                    // Each folder lies on the one to its left: they overlap, and
-                    // the open one takes the room the others give up.
-                    flexBasis: isOpen ? '32%' : '21%',
-                    marginLeft: i === 0 ? 0 : '-10%',
-                    zIndex: isOpen ? 40 : 10 + i,
-                    transform: isOpen ? `translateY(${i * 5 - 12}px)` : `translateY(${i * 5}px)`,
-                    filter: 'drop-shadow(-22px 14px 26px rgba(0,0,0,0.85))',
+                    // Hovering lifts one out and raises it above its neighbour, so
+                    // it shows itself whole without resizing the row.
+                    transform: isOpen ? 'translateY(-16px) scale(1.16)' : 'none',
+                    filter: isOpen
+                      ? 'drop-shadow(0 26px 40px rgba(0,0,0,0.85))'
+                      : 'drop-shadow(-16px 10px 22px rgba(0,0,0,0.8))',
                   }}
                 >
                   {/* the sheet behind: what makes it read as a folder with depth */}
@@ -104,7 +119,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         clipPath: 'polygon(0 26px, 12px 26px, 30px 4px, 52% 4px, 56% 40px, 0 40px)',
                       }}
                     />
-                    <div className="relative aspect-[16/10] w-full overflow-hidden" style={{ marginTop: '30px' }}>
+                    <div className="relative w-full overflow-hidden" style={{ marginTop: '30px', height: '190px' }}>
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -123,7 +138,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-                    <div className="flex flex-col gap-2 px-5 pb-5 pt-3">
+                    <div className="flex h-[132px] flex-col gap-2 overflow-hidden px-5 pb-4 pt-3">
                       <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
                       <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#B8AA95]">
                         {project.short_description}
@@ -139,7 +154,8 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                     </div>
                   </div>
                 </article>
-              </Reveal>
+                </Reveal>
+              </div>
             );
           })}
         </div>
