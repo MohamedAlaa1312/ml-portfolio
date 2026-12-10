@@ -243,7 +243,8 @@ html[data-intro='reveal-3'] [data-hero='role'] {
     radial-gradient(46% 26% at 76% 14%, rgba(32, 148, 138, 0.24), transparent 70%),
     radial-gradient(34% 20% at 8% 62%, rgba(32, 148, 138, 0.13), transparent 72%);
 }
-html[data-mono-mode='light'] {
+html[data-mono-mode='light'],
+html[data-mode='light'] {
   --m-bg: #F2ECE1;
   --m-panel: #FFFDF8;
   --m-ink: #16130F;
@@ -301,6 +302,40 @@ html[data-mono-mode='light'] {
   --a-muted-3: #7A5C61;
   --a-glow-strong: rgba(255, 46, 77, 0.16);
   --a-glow-soft: rgba(255, 46, 77, 0.05);
+  --a-veil: rgba(255, 255, 255, 0.05);
+  --a-veil-strong: rgba(255, 255, 255, 0.1);
+  --a-line-strong: rgba(255, 255, 255, 0.18);
+}
+
+/* Neon Ember in light mode: the same red, on warm paper instead of near-black.
+   Only the surfaces, lines and ink flip; the reds stay red so white type on a
+   red button still reads. */
+html[data-mode='light'],
+html[data-mode='light'] [data-admin-theme='ember'],
+html[data-mode='light'][data-admin-theme='ember'] {
+  --a-bg: #FBF4F3;
+  --a-surface: #FFF9F8;
+  --a-panel: #FFFFFF;
+  --a-panel-2: #FAEFED;
+  --a-panel-3: #F7E4E2;
+  --a-deep: #F4E7E5;
+  --a-field: #FFFFFF;
+  --a-line: rgba(26, 15, 17, 0.14);
+  --a-line-strong: rgba(26, 15, 17, 0.24);
+  --a-accent: #C8142F;
+  --a-accent-2: #A50E24;
+  --a-accent-3: #B01227;
+  --a-ink: #1A0F11;
+  --a-ink-2: #2B1C1F;
+  --a-ink-3: #4A3438;
+  --a-ink-warm: #7A2A33;
+  --a-muted: #6E555A;
+  --a-muted-2: #7D6367;
+  --a-muted-3: #97787C;
+  --a-veil: rgba(26, 15, 17, 0.04);
+  --a-veil-strong: rgba(26, 15, 17, 0.07);
+  --a-glow-strong: rgba(200, 20, 47, 0.1);
+  --a-glow-soft: rgba(200, 20, 47, 0.04);
 }
 [data-admin-theme='mono'] {
   --a-bg: var(--m-bg);
@@ -343,6 +378,19 @@ html[data-mono-mode='light'] {
   --f-accent-ink: #000000;
   --f-accent-soft: rgba(245, 158, 11, 0.08);
   --f-accent-line: rgba(245, 158, 11, 0.3);
+}
+html[data-mode='light'][data-site-theme='ember'] {
+  --f-bg: #FBF4F3;
+  --f-panel: #FFFFFF;
+  --f-line: rgba(26, 15, 17, 0.14);
+  --f-text: #1A0F11;
+  --f-body: #6E555A;
+  --f-accent: #C8142F;
+  --f-accent-hover: #A50E24;
+  --f-accent-text: #A50E24;
+  --f-accent-ink: #FFFFFF;
+  --f-accent-soft: rgba(200, 20, 47, 0.08);
+  --f-accent-line: rgba(200, 20, 47, 0.28);
 }
 html[data-site-theme='mono'] {
   --f-bg: var(--m-bg);

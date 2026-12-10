@@ -20,6 +20,7 @@ export const viewport: Viewport = {
 
 import { CmsService } from "@/services/cms.service";
 import { ThemeService } from "@/themes";
+import { SITE_MODE_INIT_SCRIPT } from "@/lib/site-mode";
 import { buildSiteMetadata } from "@/lib/site-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -41,6 +42,10 @@ export default async function RootLayout({
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
+      <head>
+        {/* Applies the visitor's saved light/dark choice before anything paints. */}
+        <script dangerouslySetInnerHTML={{ __html: SITE_MODE_INIT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-[var(--f-bg)] text-[var(--f-text)]">{children}</body>
     </html>
   );

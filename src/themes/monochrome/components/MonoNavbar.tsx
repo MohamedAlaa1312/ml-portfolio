@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { buildSectionNavLinks } from '@/lib/nav-links';
 import { getInitials } from '@/lib/initials';
 import type { ThemeNavigationProps } from '../../types';
+import { applySiteMode, readStoredMode, storeMode } from '@/lib/site-mode';
 
 /**
  * Floating glass pill navigation. The active item is a solid blue pill that
@@ -25,25 +26,15 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
   // switch only has to set one attribute on the document.
   const [mode, setMode] = useState<'dark' | 'light'>('dark');
   useEffect(() => {
-    let stored: string | null = null;
-    try {
-      stored = window.localStorage.getItem('mono-mode');
-    } catch {
-      stored = null;
-    }
-    const next = stored === 'light' ? 'light' : 'dark';
+    const next = readStoredMode() ?? 'dark';
     setMode(next);
-    document.documentElement.dataset.monoMode = next;
+    applySiteMode(next);
   }, []);
   const toggleMode = useCallback(() => {
     setMode((prev) => {
       const next = prev === 'light' ? 'dark' : 'light';
-      document.documentElement.dataset.monoMode = next;
-      try {
-        window.localStorage.setItem('mono-mode', next);
-      } catch {
-        /* storage blocked: the switch still works for this page */
-      }
+      applySiteMode(next);
+      storeMode(next);
       return next;
     });
   }, []);

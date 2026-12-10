@@ -16,21 +16,21 @@ export const AuroraSkills: React.FC<ThemeSkillsProps> = ({ content, skillsList }
   return (
     <section id="skills" className="relative px-4 py-20 sm:px-6 sm:py-24">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F6EFEF] sm:text-4xl">
+        <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[var(--a-ink)] sm:text-4xl">
           {content?.title || 'Skills'}
         </h2>
         {content?.subtitle && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A08E92]">{content.subtitle}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--a-muted-2)]">{content.subtitle}</p>
         )}
         <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {Object.entries(groups).map(([category, names], index) => (
             <Reveal key={category} delayMs={index * 60}>
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#FF2E4D]">{category}</p>
+              <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--a-accent-2)]">{category}</p>
               <ul className="mt-3 flex flex-wrap gap-2">
                 {names.map((name) => (
                   <li
                     key={name}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-[#C9B8BB]"
+                    className="rounded-full border border-[var(--a-line)] bg-[var(--a-veil)] px-3 py-1.5 text-xs text-[var(--a-ink-3)]"
                   >
                     {name}
                   </li>

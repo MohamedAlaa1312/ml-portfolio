@@ -25,14 +25,14 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
       <Contour opacity={0.4} />
 
       <div className="relative mx-auto max-w-6xl">
-        <h2 className="pointer-events-none select-none text-center font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F6EFEF]/90 sm:text-[9vw] lg:text-[7.5rem]">
+        <h2 className="pointer-events-none select-none text-center font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[var(--a-ink)]/90 sm:text-[9vw] lg:text-[7.5rem]">
           {heading}
         </h2>
 
         <div className="mt-10 grid items-center gap-10 sm:mt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)_minmax(0,1fr)] md:gap-8">
           <Reveal className="order-2 md:order-1">
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#FF2E4D]">{greeting}</p>
-            <h3 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[#F6EFEF] sm:text-5xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--a-accent-2)]">{greeting}</p>
+            <h3 className="mt-2 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-[var(--a-ink)] sm:text-5xl">
               {nameWords.map((word, index) => (
                 <span key={`${word}-${index}`} className="block">
                   {word}
@@ -40,7 +40,7 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
               ))}
             </h3>
             {settings?.location && (
-              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-[#A08E92]">{settings.location}</p>
+              <p className="mt-3 text-xs uppercase tracking-[0.16em] text-[var(--a-muted-2)]">{settings.location}</p>
             )}
           </Reveal>
 
@@ -64,23 +64,23 @@ export const AuroraAbout: React.FC<ThemeAboutProps> = ({ content, settings }) =>
 
           <Reveal delayMs={140} className="order-3">
             {lead && (
-              <p className="text-sm font-semibold leading-snug text-[#F6EFEF] sm:text-base">{lead}</p>
+              <p className="text-sm font-semibold leading-snug text-[var(--a-ink)] sm:text-base">{lead}</p>
             )}
-            <p className="mt-3 text-sm leading-relaxed text-[#C9B8BB] sm:text-base">{paragraph}</p>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--a-ink-3)] sm:text-base">{paragraph}</p>
             <div className="mt-7 flex flex-wrap gap-3">
               {settings?.resume_url && (
                 <a
                   href={settings.resume_url}
                   target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[#B01227] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#D2173A]"
+                  className="rounded-full bg-[var(--a-accent-3)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--a-accent-2)]"
                 >
                   View CV
                 </a>
               )}
               <a
                 href="#projects"
-                className="rounded-full border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-semibold text-[#F6EFEF] transition-colors hover:border-white/30"
+                className="rounded-full border border-[var(--a-line-strong)] bg-[var(--a-veil)] px-5 py-2.5 text-sm font-semibold text-[var(--a-ink)] transition-colors hover:border-[var(--a-line-strong)]"
               >
                 View Projects
               </a>

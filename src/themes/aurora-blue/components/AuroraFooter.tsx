@@ -11,19 +11,19 @@ export const AuroraFooter: React.FC<ThemeFooterProps> = ({ name = 'Mohamed Alaa'
   return (
     <footer className="border-t border-white/[0.06] px-4 py-10 sm:px-6">
       <Reveal className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 sm:flex-row">
-        <p className="text-xs text-[#A08E92]">
+        <p className="text-xs text-[var(--a-muted-2)]">
           © {year} {name}
           {role ? ` — ${role}` : ''}
         </p>
         {socials.length > 0 && (
-          <ul className="flex flex-wrap items-center gap-4 text-xs text-[#C9B8BB]">
+          <ul className="flex flex-wrap items-center gap-4 text-xs text-[var(--a-ink-3)]">
             {socials.map((social) => (
               <li key={social.id}>
                 <a
                   href={social.url}
                   target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-[#FF2E4D]"
+                  className="transition-colors hover:text-[var(--a-accent-2)]"
                 >
                   {social.label || social.platform}
                 </a>

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { buildSectionNavLinks } from '@/lib/nav-links';
 import { getInitials } from '@/lib/initials';
 import type { ThemeNavigationProps } from '../../types';
+import { applySiteMode, readStoredMode, storeMode } from '@/lib/site-mode';
 
 /**
  * Floating glass pill navigation. The active item is a solid blue pill that
@@ -20,7 +21,23 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
 }) => {
   const links = buildSectionNavLinks(sections);
   const [activeHref, setActiveHref] = useState(links[0]?.href ?? '#hero');
-  const [inverted, setInverted] = useState(false);
+  // The bar flips to dark-on-light over the light projects section, and in light
+  // mode the whole page is light, so it stays flipped there.
+  const [overLightSection, setOverLightSection] = useState(false);
+  const [mode, setMode] = useState<'dark' | 'light'>('dark');
+  useEffect(() => {
+    const next = readStoredMode() ?? 'dark';
+    setMode(next);
+    applySiteMode(next);
+  }, []);
+  const toggleMode = useCallback(() => {
+    setMode((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      applySiteMode(next);
+      storeMode(next);
+      return next;
+    });
+  }, []);
   const [open, setOpen] = useState(false);
   const [pill, setPill] = useState<{ left: number; width: number; visible: boolean }>({
     left: 0,
@@ -79,9 +96,9 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
     const lightObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.isIntersecting) setInverted(true);
+          if (entry.isIntersecting) setOverLightSection(true);
           else if (entry.boundingClientRect.top > 0 || entry.boundingClientRect.bottom < 0) {
-            setInverted(false);
+            setOverLightSection(false);
           }
         });
       },
@@ -96,9 +113,11 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
     };
   }, [links]);
 
+  const inverted = overLightSection || mode === 'light';
+
   const surface = inverted
-    ? 'bg-white/85 border-black/10 text-[#120A0C] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
-    : 'bg-[#170D10]/70 border-white/10 text-[#F6EFEF] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
+    ? 'bg-white/85 border-black/10 text-[var(--a-deep)] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
+    : 'bg-[var(--a-panel)]/70 border-[var(--a-line)] text-[var(--a-ink)] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
   const idleItem = inverted ? 'text-[#3A1A1E] hover:text-[#120A0C]' : 'text-[#C9B8BB] hover:text-white';
 
   return (
@@ -109,7 +128,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
         <a
           href="#hero"
           aria-label={`${name} — ${role}`}
-          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-white/15 bg-[#201014] text-[11px] font-bold tracking-tight"
+          className="mr-1 flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[var(--a-line-strong)] bg-[var(--a-panel-2)] text-[11px] font-bold tracking-tight"
         >
           {logoUrl ? (
             <Image
@@ -128,7 +147,7 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
         <nav aria-label="Main Navigation" className="relative hidden items-center sm:flex">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-full rounded-full bg-[#B01227] transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 h-full rounded-full bg-[var(--a-accent-3)] transition-all duration-300 ease-out motion-reduce:transition-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -160,11 +179,27 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
             href={resumeUrl}
             target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="ml-1 hidden shrink-0 rounded-full bg-[#B01227] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[#D2173A] sm:inline-flex"
+            className="ml-1 hidden shrink-0 rounded-full bg-[var(--a-accent-3)] px-4 py-2 text-[13px] font-semibold text-white transition-colors hover:bg-[var(--a-accent-2)] sm:inline-flex"
           >
             CV
           </a>
         )}
+
+        <button
+          type="button"
+          onClick={toggleMode}
+          aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-pressed={mode === 'light'}
+          title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          className={`ml-1 hidden h-9 shrink-0 items-center gap-1.5 rounded-full border px-3 text-[10px] font-semibold uppercase tracking-[0.16em] transition-colors sm:inline-flex ${
+            inverted
+              ? 'border-black/15 text-[#120A0C] hover:bg-black/5'
+              : 'border-[var(--a-line)] text-[var(--a-ink)] hover:bg-[var(--a-veil)]'
+          }`}
+        >
+          <span aria-hidden="true" className="text-[13px] leading-none">{mode === 'light' ? '\u2600' : '\u263e'}</span>
+          {mode === 'light' ? 'Light' : 'Dark'}
+        </button>
 
         <button
           type="button"
@@ -194,19 +229,28 @@ export const AuroraNavbar: React.FC<ThemeNavigationProps> = ({
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm font-medium ${
-                  link.href === activeHref ? 'bg-[#B01227] text-white' : idleItem
+                  link.href === activeHref ? 'bg-[var(--a-accent-3)] text-white' : idleItem
                 }`}
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={toggleMode}
+              className={`mt-2 rounded-2xl border px-4 py-3 text-center text-sm font-medium ${
+                inverted ? 'border-black/15 text-[#120A0C]' : 'border-[var(--a-line)] text-[var(--a-ink)]'
+              }`}
+            >
+              {mode === 'light' ? '\u2600  Light mode' : '\u263e  Dark mode'}
+            </button>
             {resumeUrl && (
               <a
                 href={resumeUrl}
                 target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-2xl bg-[#B01227] px-4 py-3 text-center text-sm font-semibold text-white"
+                className="mt-2 rounded-2xl bg-[var(--a-accent-3)] px-4 py-3 text-center text-sm font-semibold text-white"
               >
                 View CV
               </a>

@@ -44,26 +44,26 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
   };
 
   const inputClass =
-    'w-full rounded-2xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-[#F6EFEF] placeholder:text-[#7A5C61] focus:border-[#FF2E4D] focus:outline-none';
+    'w-full rounded-2xl border border-[var(--a-line)] bg-[var(--a-veil)] px-4 py-3 text-sm text-[var(--a-ink)] placeholder:text-[var(--a-muted-3)] focus:border-[var(--a-accent-2)] focus:outline-none';
 
   return (
     <section id="contact" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
       <Contour opacity={0.4} />
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>
-          <h2 className="font-display text-[12vw] font-extrabold uppercase leading-none tracking-tighter text-[#F6EFEF] sm:text-[6vw] lg:text-[4.5rem]">
+          <h2 className="font-display text-[12vw] font-extrabold uppercase leading-none tracking-tighter text-[var(--a-ink)] sm:text-[6vw] lg:text-[4.5rem]">
             {content?.title || 'Contact'}
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[#C9B8BB] sm:text-base">
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--a-ink-3)] sm:text-base">
             {content?.subtitle || content?.description || 'Open to internships and collaborations.'}
           </p>
 
           <dl className="mt-8 space-y-3 text-sm">
             {settings?.email && (
               <div className="flex items-center gap-3">
-                <dt className="text-[#A08E92]">Email</dt>
+                <dt className="text-[var(--a-muted-2)]">Email</dt>
                 <dd>
-                  <a className="text-[#F6EFEF] hover:text-[#FF2E4D]" href={`mailto:${settings.email}`}>
+                  <a className="text-[var(--a-ink)] hover:text-[var(--a-accent-2)]" href={`mailto:${settings.email}`}>
                     {settings.email}
                   </a>
                 </dd>
@@ -71,8 +71,8 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
             )}
             {settings?.location && (
               <div className="flex items-center gap-3">
-                <dt className="text-[#A08E92]">Location</dt>
-                <dd className="text-[#F6EFEF]">{settings.location}</dd>
+                <dt className="text-[var(--a-muted-2)]">Location</dt>
+                <dd className="text-[var(--a-ink)]">{settings.location}</dd>
               </div>
             )}
           </dl>
@@ -85,7 +85,7 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
                     href={social.url}
                     target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-white/12 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#C9B8BB] transition-colors hover:border-[#FF2E4D] hover:text-white"
+                    className="inline-flex rounded-full border border-[var(--a-line)] bg-[var(--a-veil)] px-4 py-2 text-xs font-medium text-[var(--a-ink-3)] transition-colors hover:border-[var(--a-accent-2)] hover:text-[var(--a-ink)]"
                   >
                     {social.label || social.platform}
                   </a>
@@ -95,17 +95,17 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-3xl border border-white/10 bg-white/[0.03] p-6 sm:p-8">
+        <form onSubmit={onSubmit} className="rounded-3xl border border-[var(--a-line)] bg-white/[0.03] p-6 sm:p-8">
           <div className="space-y-4">
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A08E92]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--a-muted-2)]">
               Name
               <input name="name" required className={`mt-2 ${inputClass}`} placeholder="Your name" />
             </label>
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A08E92]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--a-muted-2)]">
               Email
               <input name="email" type="email" required className={`mt-2 ${inputClass}`} placeholder="you@example.com" />
             </label>
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A08E92]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--a-muted-2)]">
               Message
               <textarea name="message" required rows={4} className={`mt-2 ${inputClass}`} placeholder="Say hello" />
             </label>
@@ -113,11 +113,11 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="mt-6 w-full rounded-full bg-[#B01227] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D2173A] disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-[var(--a-accent-3)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--a-accent-2)] disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
-          <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-xs text-[#A08E92]">
+          <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-xs text-[var(--a-muted-2)]">
             {status === 'sent' && 'Message sent. Thank you.'}
             {status === 'error' && (error || 'Something went wrong.')}
           </p>

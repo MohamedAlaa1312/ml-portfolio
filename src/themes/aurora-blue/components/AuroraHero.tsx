@@ -91,7 +91,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       <div data-hero-root className="relative mx-auto w-full max-w-6xl">
         <h1
           data-hero="name"
-          className="relative text-center font-display font-extrabold uppercase tracking-tighter text-[#F6EFEF] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
+          className="relative text-center font-display font-extrabold uppercase tracking-tighter text-[var(--a-ink)] text-[17vw] leading-[0.92] sm:flex sm:min-h-[460px] sm:flex-col sm:justify-center sm:text-[10.5vw] sm:leading-[0.9] lg:text-[7.5rem]">
           <span className="block">
             {/* Phones read the name stacked, above the photo, in full. */}
             <span className="sm:hidden" style={{ transform: `translate3d(${drift.x * -6}px, ${drift.y * -4}px, 0)` }}>
@@ -125,7 +125,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
           </span>
           <span
             data-hero="role"
-            className="relative mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[#C9B8BB] sm:mt-3"
+            className="relative mt-2 block text-[0.3em] leading-[1.15] tracking-[0.02em] text-[var(--a-ink-3)] sm:mt-3"
           >
             {/* Same treatment as the name: one continuous line, with the
                 stretch his body covers repeated as a faint blurred copy above
@@ -173,14 +173,14 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
       <div className="relative z-20 mx-auto mt-8 w-full max-w-3xl text-center sm:mt-8">
         {summary && (
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#C9B8BB] sm:text-base">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[var(--a-ink-3)] sm:text-base">
             {summary}
           </p>
         )}
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <a
             href="#projects"
-            className="rounded-full bg-[#B01227] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#D2173A]"
+            className="rounded-full bg-[var(--a-accent-3)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--a-accent-2)]"
           >
             View Projects
           </a>
@@ -189,7 +189,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               href={settings.resume_url}
               target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
               rel="noopener noreferrer"
-              className="rounded-full border border-white/15 bg-white/5 px-6 py-3 text-sm font-semibold text-[#F6EFEF] transition-colors hover:border-white/30"
+              className="rounded-full border border-[var(--a-line-strong)] bg-[var(--a-veil)] px-6 py-3 text-sm font-semibold text-[var(--a-ink)] transition-colors hover:border-[var(--a-line-strong)]"
             >
               View CV
             </a>
@@ -199,7 +199,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
       <a
         href="#about"
-        className="relative z-20 mx-auto mt-9 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[#A08E92] transition-colors hover:text-white"
+        className="relative z-20 mx-auto mt-9 flex items-center gap-2 text-[11px] uppercase tracking-[0.25em] text-[var(--a-muted-2)] transition-colors hover:text-[var(--a-ink)]"
       >
         Scroll
         <span aria-hidden="true">↓</span>
