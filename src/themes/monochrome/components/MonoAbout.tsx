@@ -50,7 +50,7 @@ export const MonoAbout: React.FC<ThemeAboutProps> = ({ content, settings }) => {
             <div className="relative">
               <div
                 aria-hidden="true"
-                className="absolute -inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.40),transparent_68%)] blur-2xl"
+                className="absolute -inset-8 rounded-full blur-2xl" style={{ background: 'radial-gradient(circle at center, var(--m-portrait-glow), transparent 68%)' }}
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -59,7 +59,7 @@ export const MonoAbout: React.FC<ThemeAboutProps> = ({ content, settings }) => {
                 alt={`Portrait of ${name}`}
                 width={360}
                 height={440}
-                className="relative h-[360px] w-auto object-contain object-bottom drop-shadow-[0_30px_70px_rgba(0,0,0,0.75)] sm:h-[460px]"
+                className="relative h-[360px] w-auto object-contain object-bottom sm:h-[460px]" style={{ filter: 'drop-shadow(0 24px 56px var(--m-portrait-shadow))' }}
               />
             </div>
           </Reveal>

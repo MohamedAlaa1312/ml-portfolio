@@ -132,7 +132,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="rounded-[7px] border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
+                className="rounded-[7px] border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:text-[var(--m-ink)]"
               >
                 Close
               </button>

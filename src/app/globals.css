@@ -231,6 +231,9 @@ html[data-intro='reveal-3'] [data-hero='role'] {
   --m-acid: #D8FF4A;
   --m-petrol: #20948A;
   --m-surface-2: #0F1A1A;
+  --m-field: rgba(255, 255, 255, 0.05);
+  --m-portrait-glow: rgba(255, 255, 255, 0.4);
+  --m-portrait-shadow: rgba(0, 0, 0, 0.75);
   --m-line: rgba(255, 255, 255, 0.2);
   --m-line-soft: rgba(255, 255, 255, 0.1);
   --m-page: linear-gradient(180deg, #111114 0%, #0B0B0D 38%, #070708 72%, #0C0A08 100%);
@@ -252,6 +255,9 @@ html[data-mono-mode='light'] {
   --m-acid: #4F6B00;
   --m-petrol: #0F6F68;
   --m-surface-2: #E4D9C6;
+  --m-field: rgba(255, 255, 255, 0.55);
+  --m-portrait-glow: rgba(32, 148, 138, 0.22);
+  --m-portrait-shadow: rgba(52, 60, 56, 0.22);
   --m-line: rgba(20, 17, 13, 0.22);
   --m-line-soft: rgba(20, 17, 13, 0.1);
   --m-page: linear-gradient(180deg, #FBF6EC 0%, #F3ECE1 40%, #EFE7DA 72%, #EAE1D2 100%);

@@ -29,7 +29,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
           <Reveal as="li" key={item.id} delayMs={index * 60} className="relative">
             <span
               aria-hidden="true"
-              className="absolute -left-[2.15rem] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-[#20948A]/35 bg-[#0F1A1A] text-[11px] font-semibold text-[var(--m-muted)]"
+              className="absolute -left-[2.15rem] top-1 flex h-7 w-7 items-center justify-center rounded-full border border-[#20948A]/35 bg-[var(--m-surface-2)] text-[11px] font-semibold text-[var(--m-muted)]"
             >
               {index + 1}
             </span>
@@ -47,7 +47,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                 )}
                 <div>
                   <p className="text-sm font-semibold text-[var(--m-ink)]">{item.company}</p>
-                  <p className="mt-1 text-base font-semibold leading-snug text-white">{item.role}</p>
+                  <p className="mt-1 text-base font-semibold leading-snug text-[var(--m-ink)]">{item.role}</p>
                   <div className="mt-2 flex flex-wrap items-center gap-2">
                     {tags.map((tag) => (
                       <span
@@ -60,7 +60,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                   </div>
                 </div>
               </div>
-              <span className="shrink-0 rounded-[7px] border border-[#20948A]/30 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[var(--m-muted)]">
+              <span className="shrink-0 rounded-[7px] border border-[#20948A]/30 bg-[var(--m-surface-2)] px-3 py-1 text-[11px] font-medium text-[var(--m-muted)]">
                 {formatRange(item)}
               </span>
             </div>

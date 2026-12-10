@@ -306,7 +306,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         href="#about"
         className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[var(--m-faint)] transition-colors hover:text-[var(--m-ink)]"
       >
-        <span aria-hidden="true" className="block h-8 w-px bg-white/30" />
+        <span aria-hidden="true" className="block h-8 w-px bg-[var(--m-line)]" />
         Scroll
       </a>
     </section>

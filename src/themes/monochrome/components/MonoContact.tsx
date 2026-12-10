@@ -45,7 +45,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
   };
 
   const inputClass =
-    'w-full rounded-2xl border border-[#20948A]/30 bg-white/[0.04] px-4 py-3 text-sm text-[var(--m-ink)] placeholder:text-[#7A5C61] focus:border-[var(--m-ink)] focus:outline-none';
+    'w-full rounded-2xl border border-[#20948A]/30 bg-[var(--m-field)] px-4 py-3 text-sm text-[var(--m-ink)] placeholder:text-[var(--m-faint)] focus:border-[var(--m-ink)] focus:outline-none';
 
   return (
     <section id="contact" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
@@ -87,7 +87,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
                     href={social.url}
                     target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-[7px] border border-[#20948A]/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[var(--m-muted)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
+                    className="inline-flex rounded-[7px] border border-[#20948A]/25 bg-[var(--m-field)] px-4 py-2 text-xs font-medium text-[var(--m-muted)] transition-colors hover:border-[var(--m-ink)] hover:text-[var(--m-ink)]"
                   >
                     {social.label || social.platform}
                   </a>
