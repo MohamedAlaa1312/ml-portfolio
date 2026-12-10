@@ -5,20 +5,15 @@ import type { ThemeHeroProps } from '../../types';
 
 /**
  * Monochrome hero: the identity card on a lanyard. The card hangs from a clip
- * at the top of the frame and behaves like a physical pendulum: pointer
- * movement and scroll velocity feed it torque, and it swings back through
- * itself and settles instead of snapping to a fixed tilt. Touch devices get
- * scroll-driven motion plus a slow idle sway; reduced-motion users get the card
- * hanging still.
+ * at the top of the frame and swings on its own, like a real badge: one slow
+ * pendulum, running from the moment it is on screen, with the strap and card as
+ * a single rigid chain. Nothing follows the pointer and nothing is draggable.
+ * Reduced-motion users get the card hanging perfectly still.
  */
 const REST_LEN_DESKTOP = 226; // px of webbing at rest: a long drop, so it swings slow and wide
 const REST_LEN_MOBILE = 112; // shorter on phones so the card still lands inside the fold
-const MAX_STRETCH = 168; // px the lanyard can be pulled before it stops giving
-const STRETCH_K = 42; // how hard the webbing snaps back
-const STRETCH_C = 4.2; // rubber: overshoots once, then settles
-const K = 9.5; // soft spring: a long pendulum, so the swing is big and unhurried
-const C = 1.15; // light damping: it keeps swinging for a while before it settles
-const MAX_ANGLE = 0.5; // radians, hard stop so the card never flips
+const SWING_AMPLITUDE = 0.17; // radians each way: about 10 degrees, the arc of a real badge
+const SWING_PERIOD = 3.4; // seconds for one full swing, left to right and back
 
 export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const name = settings?.hero_title || settings?.name || 'Mohamed Alaa';
@@ -43,161 +38,51 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const strapBoxRef = useRef<HTMLDivElement | null>(null);
   const strapInnerRef = useRef<HTMLDivElement | null>(null);
-  const state = useRef({
-    angle: 0,
-    vel: 0,
-    pointer: 0,
-    scrollImpulse: 0,
-    len: REST_LEN_DESKTOP,
-    lenVel: 0,
-    dragging: false,
-    dragX: 0,
-    dragY: 0,
-    anchorX: 0,
-    anchorY: 0,
-  });
+  const state = useRef({ angle: 0, len: REST_LEN_DESKTOP });
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const restLen = window.innerWidth < 640 ? REST_LEN_MOBILE : REST_LEN_DESKTOP;
     if (reduce) {
-      // No motion, but the card still has to hang off the end of the strap.
-      const rest = window.innerWidth < 640 ? REST_LEN_MOBILE : REST_LEN_DESKTOP;
-      if (strapBoxRef.current) strapBoxRef.current.style.height = `${rest + 8}px`;
-      if (cardRef.current) cardRef.current.style.transform = `translate(-50%, ${rest}px)`;
+      // No motion at all: the card simply hangs off the end of the strap.
+      if (strapBoxRef.current) strapBoxRef.current.style.height = `${restLen + 8}px`;
+      if (cardRef.current) cardRef.current.style.transform = `translate(-50%, ${restLen}px)`;
       return;
     }
 
-    const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const restLen = window.innerWidth < 640 ? REST_LEN_MOBILE : REST_LEN_DESKTOP;
     state.current.len = restLen;
     let raf = 0;
-    let last = performance.now();
-    let idle = 0;
+    const started = performance.now();
 
-    const onMove = (e: MouseEvent) => {
-      const x = e.clientX / window.innerWidth - 0.5; // -0.5 .. 0.5
-      state.current.pointer = x * MAX_ANGLE * 1.85;
-    };
-    const onLeave = (e: MouseEvent) => {
-      // Only when the pointer truly leaves the window. A plain mouseout fires on
-      // every element boundary and would pin the card upright.
-      if (!e.relatedTarget) state.current.pointer = 0;
-    };
-    let lastScroll = window.scrollY;
-    const onScroll = () => {
-      const dy = window.scrollY - lastScroll;
-      lastScroll = window.scrollY;
-      // Scroll speed kicks the card; clamped so a flick cannot spin it.
-      state.current.scrollImpulse = Math.max(-1.4, Math.min(1.4, dy / 90));
-    };
-
-    // Listen for the pointer on every device: a touch screen simply never fires
-    // these, and gating the listener behind a media query meant the card ignored
-    // the mouse in browsers that report no hover capability.
-    window.addEventListener('mousemove', onMove, { passive: true });
-    window.addEventListener('mouseout', onLeave, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-
+    // A real badge on a lanyard swings on its own: it never stops, and it is
+    // never driven by the pointer. One slow pendulum, plus a much slower drift
+    // on top so the motion never reads as a repeating loop.
     const tick = (now: number) => {
-      const dt = Math.min(0.032, (now - last) / 1000);
-      last = now;
-      idle += dt;
+      const t = (now - started) / 1000;
+      const w = (2 * Math.PI) / SWING_PERIOD;
+      const angle = SWING_AMPLITUDE * Math.sin(w * t) + 0.03 * Math.sin(w * 0.37 * t + 1.2);
       const s = state.current;
-
-      if (s.dragging) {
-        // Pulled: the webbing gives until MAX_STRETCH, then the card tracks the
-        // pointer with a little lag so the strap reads as elastic.
-        const dist = Math.hypot(s.dragX, s.dragY);
-        const targetLen = Math.min(restLen + MAX_STRETCH, Math.max(restLen * 0.6, dist));
-        s.len += (targetLen - s.len) * Math.min(1, dt * 18);
-        const targetAngle = Math.max(-1.15, Math.min(1.15, Math.atan2(s.dragX, Math.max(1, s.dragY))));
-        const prev = s.angle;
-        s.angle += (targetAngle - s.angle) * Math.min(1, dt * 14);
-        s.vel = (s.angle - prev) / Math.max(dt, 0.001);
-        s.lenVel = 0;
-      } else {
-        // Released: the webbing snaps back like rubber, and the card keeps
-        // swinging on the spring.
-        const idleSway = Math.sin(idle * 0.72) * (fine ? 0.05 : 0.085);
-        const target = s.pointer + idleSway + s.scrollImpulse * 0.3;
-        s.scrollImpulse *= 0.9;
-        const accel = K * (target - s.angle) - C * s.vel;
-        s.vel += accel * dt;
-        s.angle += s.vel * dt;
-        const lenAccel = STRETCH_K * (restLen - s.len) - STRETCH_C * s.lenVel;
-        s.lenVel += lenAccel * dt;
-        s.len += s.lenVel * dt;
-      }
-      if (s.angle > MAX_ANGLE) {
-        s.angle = MAX_ANGLE;
-        s.vel *= -0.35;
-      }
-      if (s.angle < -MAX_ANGLE) {
-        s.angle = -MAX_ANGLE;
-        s.vel *= -0.35;
-      }
+      s.angle = angle;
 
       // One rigid chain: the strap runs from the pinned clip at the top to the
-      // card's clip point, and the card hangs along that same line. The strap
-      // and the card share one angle and one length, so they can never separate.
-      const side = s.len * Math.sin(s.angle);
-      const drop = s.len * Math.cos(s.angle);
+      // card's punch slot, and the card hangs along that same line. One angle,
+      // one length, so the strap and the card can never separate.
+      const side = restLen * Math.sin(angle);
+      const drop = restLen * Math.cos(angle);
       if (strapBoxRef.current) {
-        strapBoxRef.current.style.height = `${(s.len + 8).toFixed(1)}px`;
-        strapBoxRef.current.style.transform = `translateX(-50%) rotate(${s.angle.toFixed(4)}rad)`;
-        strapBoxRef.current.style.width = `${Math.max(10, 17 - (s.len - restLen) * 0.016).toFixed(1)}px`;
+        strapBoxRef.current.style.height = `${restLen + 8}px`;
+        strapBoxRef.current.style.transform = `translateX(-50%) rotate(${angle.toFixed(4)}rad)`;
       }
       if (cardRef.current) {
-        cardRef.current.style.transform = `translate(-50%, 0) translate(${side.toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${s.angle.toFixed(4)}rad)`;
-        cardRef.current.style.setProperty('--sheen', `${(50 + s.angle * 110).toFixed(1)}%`);
-        cardRef.current.style.setProperty('--tilt', `${(s.angle * 3.2).toFixed(2)}px`);
+        cardRef.current.style.transform = `translate(-50%, 0) translate(${side.toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${angle.toFixed(4)}rad)`;
+        cardRef.current.style.setProperty('--sheen', `${(50 + angle * 110).toFixed(1)}%`);
+        cardRef.current.style.setProperty('--tilt', `${(angle * 3.2).toFixed(2)}px`);
       }
-    raf = requestAnimationFrame(tick);
+      raf = requestAnimationFrame(tick);
     };
-    // Drag: grab the card, the lanyard stretches; let go and it snaps back.
-    const card = cardRef.current;
-    const onDragDown = (e: PointerEvent) => {
-      const el = strapBoxRef.current?.getBoundingClientRect();
-      if (!el) return;
-      state.current.dragging = true;
-      state.current.anchorX = el.left + el.width / 2;
-      state.current.anchorY = el.top;
-      updateDrag(e);
-      card?.setPointerCapture?.(e.pointerId);
-    };
-    const updateDrag = (e: PointerEvent) => {
-      const s = state.current;
-      s.dragX = e.clientX - s.anchorX;
-      s.dragY = Math.max(0, e.clientY - s.anchorY);
-    };
-    const onDragMove = (e: PointerEvent) => {
-      if (!state.current.dragging) return;
-      e.preventDefault();
-      updateDrag(e);
-    };
-    const onDragUp = () => {
-      if (!state.current.dragging) return;
-      state.current.dragging = false;
-      // Carry the release velocity into the swing so it does not stop dead.
-      state.current.vel += Math.max(-6, Math.min(6, state.current.vel));
-    };
-    card?.addEventListener('pointerdown', onDragDown);
-    window.addEventListener('pointermove', onDragMove, { passive: false });
-    window.addEventListener('pointerup', onDragUp);
-    window.addEventListener('pointercancel', onDragUp);
-
     raf = requestAnimationFrame(tick);
 
-    return () => {
-      card?.removeEventListener('pointerdown', onDragDown);
-      window.removeEventListener('pointermove', onDragMove);
-      window.removeEventListener('pointerup', onDragUp);
-      window.removeEventListener('pointercancel', onDragUp);
-      cancelAnimationFrame(raf);
-      window.removeEventListener('mousemove', onMove);
-      window.removeEventListener('mouseout', onLeave);
-      window.removeEventListener('scroll', onScroll);
-    };
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
@@ -319,7 +204,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
             <div
               ref={cardRef}
               data-mono-card
-              className="absolute left-1/2 top-0 w-[238px] origin-top cursor-grab touch-pan-y will-change-transform active:cursor-grabbing sm:w-[252px]"
+              className="pointer-events-none absolute left-1/2 top-0 w-[238px] origin-top will-change-transform sm:w-[252px]"
               style={{ transformOrigin: '50% 0%', transform: 'translate(-50%, 226px)' }}
             >
               {/* metal grip: barrel, jaw and rivet, biting the punch slot */}

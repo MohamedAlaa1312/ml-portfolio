@@ -52,7 +52,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                     {tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-full border border-[#20948A]/30 bg-[#20948A]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--m-muted)]"
+                        className="rounded-[7px] border border-[#20948A]/30 bg-[#20948A]/10 px-2.5 py-1 text-[10px] uppercase tracking-[0.12em] text-[var(--m-muted)]"
                       >
                         {tag}
                       </span>
@@ -60,7 +60,7 @@ const TimelineColumn: React.FC<{ title: string; items: Experience[]; showTitle: 
                   </div>
                 </div>
               </div>
-              <span className="shrink-0 rounded-full border border-[#20948A]/30 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[var(--m-muted)]">
+              <span className="shrink-0 rounded-[7px] border border-[#20948A]/30 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-[var(--m-muted)]">
                 {formatRange(item)}
               </span>
             </div>

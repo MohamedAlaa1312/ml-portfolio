@@ -75,14 +75,14 @@ export const MonoAbout: React.FC<ThemeAboutProps> = ({ content, settings }) => {
                   href={settings.resume_url}
                   target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="rounded-full bg-[var(--m-ink)] px-5 py-2.5 text-sm font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85"
+                  className="rounded-[7px] bg-[var(--m-ink)] px-5 py-2.5 text-sm font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85"
                 >
                   View CV
                 </a>
               )}
               <a
                 href="#projects"
-                className="rounded-full border border-[#20948A]/35 bg-[#20948A]/10 px-5 py-2.5 text-sm font-semibold text-[var(--m-ink)] transition-colors hover:border-[#D8FF4A]"
+                className="rounded-[7px] border border-[#20948A]/35 bg-[#20948A]/10 px-5 py-2.5 text-sm font-semibold text-[var(--m-ink)] transition-colors hover:border-[#D8FF4A]"
               >
                 View Projects
               </a>

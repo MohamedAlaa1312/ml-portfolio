@@ -96,7 +96,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                         href={cert.credential_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--m-paper)]/50 bg-[var(--m-paper)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:bg-[var(--m-paper)]/25 hover:text-[var(--m-bg)]"
+                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-[7px] border border-[var(--m-paper)]/50 bg-[var(--m-paper)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:bg-[var(--m-paper)]/25 hover:text-[var(--m-bg)]"
                       >
                         Verify
                         <span aria-hidden="true">↗</span>
@@ -132,7 +132,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="rounded-full border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
+                className="rounded-[7px] border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
               >
                 Close
               </button>
@@ -152,7 +152,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                 href={openCert.credential_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--m-ink)] px-4 py-2 text-xs font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-[7px] bg-[var(--m-ink)] px-4 py-2 text-xs font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85"
               >
                 Verify credential
                 <span aria-hidden="true">↗</span>

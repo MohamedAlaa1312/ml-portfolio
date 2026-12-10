@@ -87,7 +87,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
                     href={social.url}
                     target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-[#20948A]/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[var(--m-muted)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
+                    className="inline-flex rounded-[7px] border border-[#20948A]/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[var(--m-muted)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
                   >
                     {social.label || social.platform}
                   </a>
@@ -97,7 +97,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-3xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 sm:p-8">
+        <form onSubmit={onSubmit} className="rounded-3xl border border-[var(--m-petrol)]/40 bg-[var(--m-surface-2)] p-6 shadow-[0_24px_60px_-40px_rgba(0,0,0,0.6)] sm:p-8">
           <div className="space-y-4">
             <label className="block text-xs uppercase tracking-[0.14em] text-[var(--m-muted-2)]">
               Name
@@ -115,7 +115,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="mt-6 w-full rounded-full bg-[var(--m-ink)] px-6 py-3 text-sm font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 disabled:opacity-60"
+            className="mt-6 w-full rounded-[7px] bg-[var(--m-ink)] px-6 py-3 text-sm font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>

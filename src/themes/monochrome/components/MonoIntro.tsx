@@ -80,29 +80,107 @@ export const MonoIntro: React.FC = () => {
         }}
       />
       <div className="relative flex flex-col items-center">
+        {/* the real webbing: same gradient, stitched edges and printed name as the hero */}
         <div
-          className="h-[38vh] w-[2px] bg-[repeating-linear-gradient(to_bottom,rgba(242,242,243,0.8)_0_6px,rgba(242,242,243,0.3)_6px_12px)]"
+          className="relative w-[17px] origin-top"
           style={{
-            transformOrigin: 'top center',
+            height: '30vh',
             animation: 'mono-strap 900ms cubic-bezier(.22,1.4,.36,1) both',
+            filter: 'drop-shadow(0 8px 14px rgba(0,0,0,0.5))',
           }}
-        />
-        <div
-          className="origin-top"
-          style={{ animation: 'mono-swing 1400ms cubic-bezier(.36,.07,.19,.97) 120ms both' }}
         >
-          <div className="h-2 w-8 rounded-b-[2px] border border-white/40 bg-[#15151A]" />
-          <div className="mt-1 flex h-[190px] w-[150px] flex-col justify-between border border-[#B9A98D] bg-[#EFE4D2] px-3 py-3 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)]">
-            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-[#6B5B41]">Pass</span>
-            <span className="font-display text-[13px] uppercase leading-tight tracking-[-0.01em] text-[#1A1613]">
-              Mohamed
-              <br />
-              Alaa
-            </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-[#6B5B41]">ML / AI</span>
+          <div
+            className="relative h-full w-full overflow-hidden"
+            style={{
+              background:
+                'linear-gradient(90deg,#101416 0%,#1C2426 18%,#243032 44%,#151C1E 56%,#223032 78%,#101416 100%)',
+              boxShadow: 'inset 0 0 0 1px rgba(255,255,255,0.08)',
+            }}
+          >
+            <div
+              className="absolute inset-0 opacity-[0.16]"
+              style={{
+                backgroundImage:
+                  'repeating-linear-gradient(45deg, rgba(255,255,255,0.5) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.6) 0 1px, transparent 1px 3px)',
+              }}
+            />
+            <div className="pointer-events-none absolute inset-0 flex justify-center overflow-hidden">
+              <span
+                className="whitespace-nowrap font-mono uppercase text-[#F0E5D0]/90"
+                style={{ writingMode: 'vertical-rl', fontSize: '6.5px', letterSpacing: '0.2em', lineHeight: 1, paddingTop: '12px' }}
+              >
+                {'MOHAMED ALAA  \u00b7  '.repeat(6)}
+              </span>
+            </div>
+            <div className="absolute inset-y-[3px] left-[12%] w-px bg-[repeating-linear-gradient(to_bottom,rgba(255,255,255,0.42)_0_3px,transparent_3px_7px)]" />
+            <div className="absolute inset-y-[3px] right-[12%] w-px bg-[repeating-linear-gradient(to_bottom,rgba(255,255,255,0.42)_0_3px,transparent_3px_7px)]" />
+          </div>
+        </div>
+
+        <div className="origin-top" style={{ animation: 'mono-swing 1400ms cubic-bezier(.36,.07,.19,.97) 120ms both' }}>
+          {/* chrome clip */}
+          <div className="relative z-20 -mb-[6px] flex flex-col items-center" aria-hidden="true">
+            <div
+              className="h-[11px] w-[30px] rounded-t-[6px]"
+              style={{
+                background: 'linear-gradient(180deg,#CFC7B6 0%,#9A9488 42%,#4A463F 100%)',
+                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.45), 0 2px 6px rgba(0,0,0,0.6)',
+              }}
+            />
+            <div
+              className="-mt-px h-[13px] w-[23px] rounded-b-[3px]"
+              style={{
+                background: 'linear-gradient(180deg,#D8CFBD 0%,#9A9284 46%,#4E4A43 100%)',
+                boxShadow: 'inset 0 -1px 0 rgba(0,0,0,0.7), inset 1px 0 0 rgba(255,255,255,0.18)',
+              }}
+            />
+          </div>
+
+          {/* the real card face, at intro scale */}
+          <div className="relative border border-[#B9A98D] bg-[#EFE4D2] shadow-[0_26px_60px_-26px_rgba(0,0,0,0.8)]">
+            <div className="flex justify-center pt-[6px]">
+              <span
+                className="block h-[5px] w-[28px] rounded-full"
+                style={{
+                  background: 'linear-gradient(180deg,#8C7A5C 0%,#6B5B41 100%)',
+                  boxShadow: 'inset 0 1px 1px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.5)',
+                }}
+              />
+            </div>
+            <div className="flex items-start justify-between gap-2 px-3.5 pt-2.5">
+              <div>
+                <div className="font-display text-[13px] uppercase leading-none tracking-[0.02em] text-[#1A1613]">Mohamed Alaa</div>
+                <div className="mt-1 font-mono text-[7px] uppercase tracking-[0.24em] text-[#6B5B41]">Machine Learning Engineer</div>
+              </div>
+              <div className="mt-px flex items-center gap-[3px]" aria-hidden="true">
+                <span className="h-[7px] w-[7px] rounded-full border border-[#1F6F68]/70 bg-[#1F6F68]/25" />
+                <span className="h-[7px] w-[7px] rounded-full border border-[#1A1613]/35" />
+                <span className="h-[7px] w-[7px] rounded-full bg-[#1A1613]/75" />
+              </div>
+            </div>
+            <div className="px-3.5 pt-2.5">
+              <div className="overflow-hidden border border-[#1A1613]/30 bg-[#E2D4BB] p-[4px]">
+                <div className="relative overflow-hidden bg-[#D9C9AE]">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src="/images/hero-portrait.png"
+                    alt=""
+                    className="h-[176px] w-full object-cover object-top grayscale contrast-[1.06]"
+                  />
+                </div>
+              </div>
+            </div>
+            <div className="flex items-center justify-between px-3.5 pb-3 pt-2 font-mono text-[6.5px] uppercase tracking-[0.2em] text-[#6B5B41]">
+              <span>MA-2026-0712</span>
+              <span className="flex items-center gap-1 text-[#1F6F68]">
+                <span className="h-[4px] w-[4px] rounded-full bg-[#1F6F68]" />
+                Open to work
+              </span>
+            </div>
           </div>
         </div>
       </div>
+
       {/* assembly rail: four beats, filled as each one lands */}
       <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-3 px-6">
         <div className="flex w-full max-w-[320px] items-center justify-between font-mono text-[8px] uppercase tracking-[0.28em] text-[var(--m-faint)]">

@@ -157,7 +157,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                       <button
                         type="button"
                         onClick={() => setSelected(project)}
-                        className="mt-2 inline-flex w-fit items-center gap-2 rounded-full bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
+                        className="mt-2 inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
                       >
                         Details
                         <span aria-hidden="true">→</span>

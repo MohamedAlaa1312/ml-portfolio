@@ -135,7 +135,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
       <div
-        className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-full border px-2 py-2 backdrop-blur-xl transition-colors duration-300 ${surface}`}
+        className={`pointer-events-auto flex max-w-full items-center gap-1 rounded-[7px] border px-2 py-2 backdrop-blur-xl transition-colors duration-300 ${surface}`}
       >
         <a
           href="#hero"
@@ -159,7 +159,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <nav aria-label="Main Navigation" className="relative hidden items-center sm:flex">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-full rounded-full bg-[var(--m-ink)] transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 h-full rounded-[7px] bg-[var(--m-ink)] transition-all duration-300 ease-out motion-reduce:transition-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -176,7 +176,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
                   itemRefs.current[link.href] = node;
                 }}
                 aria-current={active ? 'true' : undefined}
-                className={`relative z-10 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
+                className={`relative z-10 rounded-[7px] px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
                   active ? 'text-[var(--m-bg)]' : idleItem
                 }`}
               >
@@ -191,7 +191,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
             href={resumeUrl}
             target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="ml-1 hidden shrink-0 rounded-full bg-[var(--m-ink)] px-4 py-2 text-[13px] font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 sm:inline-flex"
+            className="ml-1 hidden shrink-0 rounded-[7px] bg-[var(--m-ink)] px-4 py-2 text-[13px] font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 sm:inline-flex"
           >
             CV
           </a>
@@ -203,7 +203,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
           aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
           aria-pressed={mode === 'light'}
           title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
-          className="ml-1 hidden h-9 shrink-0 items-center gap-2 rounded-full border border-[var(--m-line)] px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--m-ink)] transition-colors hover:bg-[var(--m-ink)] hover:text-[var(--m-bg)] sm:inline-flex"
+          className="ml-1 hidden h-9 shrink-0 items-center gap-2 rounded-[7px] border border-[var(--m-line)] px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--m-ink)] transition-colors hover:bg-[var(--m-ink)] hover:text-[var(--m-bg)] sm:inline-flex"
         >
           <span aria-hidden="true" className="text-[13px] leading-none">{mode === 'light' ? '☀' : '☾'}</span>
           {mode === 'light' ? 'Light' : 'Dark'}
@@ -215,7 +215,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
           aria-expanded={open}
           aria-controls="aurora-mobile-nav"
           aria-label={open ? 'Close navigation menu' : 'Open navigation menu'}
-          className={`flex h-9 w-9 items-center justify-center rounded-full border text-sm sm:hidden ${
+          className={`flex h-9 w-9 items-center justify-center rounded-[7px] border text-sm sm:hidden ${
             inverted ? 'border-black/10' : 'border-[#20948A]/35'
           }`}
         >
