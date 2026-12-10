@@ -15,9 +15,9 @@ export const buttonVariantStyles: Record<ButtonVariant, string> = {
   primary:
     'bg-[var(--a-accent)] hover:bg-[#D97706] active:bg-[#B45309] text-[var(--a-bg)] shadow-md shadow-[var(--a-accent)]/20 border border-[var(--a-accent-2)]/30',
   secondary:
-    'bg-[var(--a-field)] hover:bg-[#232D45] active:bg-[var(--a-panel-2)] text-[var(--a-ink)] border border-white/10 hover:border-white/20',
+    'bg-[var(--a-field)] hover:bg-[#232D45] active:bg-[var(--a-panel-2)] text-[var(--a-ink)] border border-[var(--a-line)] hover:border-[var(--a-line-strong)]',
   ghost:
-    'bg-transparent hover:bg-white/5 active:bg-white/10 text-[var(--a-ink-3)] hover:text-[var(--a-ink)] border border-transparent',
+    'bg-transparent hover:bg-[var(--a-veil)] active:bg-[var(--a-veil-strong)] text-[var(--a-ink-3)] hover:text-[var(--a-ink)] border border-transparent',
   outline:
     'bg-transparent hover:bg-[var(--a-accent)]/10 active:bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] border border-[var(--a-accent)]/30 hover:border-[var(--a-accent)]/60',
   destructive:

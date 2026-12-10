@@ -8,15 +8,15 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const variantStyles: Record<CardVariant, string> = {
   standard:
-    'bg-[var(--a-panel)] border border-white/10 shadow-md',
+    'bg-[var(--a-panel)] border border-[var(--a-line)] shadow-md',
   elevated:
-    'bg-[var(--a-panel-2)] border border-white/15 shadow-xl',
+    'bg-[var(--a-panel-2)] border border-[var(--a-line)] shadow-xl',
   cinematic:
-    'bg-gradient-to-b from-[var(--a-panel-2)]/90 to-[var(--a-panel)]/95 border border-white/10 shadow-2xl backdrop-blur-sm',
+    'bg-gradient-to-b from-[var(--a-panel-2)]/90 to-[var(--a-panel)]/95 border border-[var(--a-line)] shadow-2xl backdrop-blur-sm',
   translucent:
-    'bg-[var(--a-panel)]/70 backdrop-blur-md border border-white/10 shadow-lg',
+    'bg-[var(--a-panel)]/70 backdrop-blur-md border border-[var(--a-line)] shadow-lg',
   interactive:
-    'bg-[var(--a-panel)] border border-white/10 hover:border-[var(--a-accent)]/50 hover:shadow-[var(--a-accent)]/10 shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer',
+    'bg-[var(--a-panel)] border border-[var(--a-line)] hover:border-[var(--a-accent)]/50 hover:shadow-[var(--a-accent)]/10 shadow-md hover:-translate-y-1 transition-all duration-200 cursor-pointer',
 };
 
 export const Card: React.FC<CardProps> = ({

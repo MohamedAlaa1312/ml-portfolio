@@ -49,7 +49,7 @@ export const SkeletonText: React.FC<SkeletonProps & { lines?: number }> = ({
 export const SkeletonCard: React.FC<SkeletonProps> = ({ className = '' }) => {
   return (
     <div
-      className={`p-6 rounded-2xl bg-[var(--a-panel)] border border-white/5 animate-pulse space-y-4 ${className}`}
+      className={`p-6 rounded-2xl bg-[var(--a-panel)] border border-[var(--a-line)] animate-pulse space-y-4 ${className}`}
     >
       <div className="w-1/3 h-4 bg-[var(--a-field)] rounded-md" />
       <div className="w-full h-3 bg-[var(--a-panel-2)] rounded-md" />

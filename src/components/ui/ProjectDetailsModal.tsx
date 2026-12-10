@@ -132,11 +132,11 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
       {/* Modal Dialog Card */}
       <div
         ref={dialogRef}
-        className={`relative w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col my-auto ${mono ? 'bg-[var(--m-bg)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[var(--a-panel)] border border-white/15 text-[var(--a-ink)]'}`}
+        className={`relative w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col my-auto ${mono ? 'bg-[var(--m-bg)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[var(--a-panel)] border border-[var(--a-line-strong)] text-[var(--a-ink)]'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header Bar */}
-        <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-b border-[var(--m-line)]' : 'bg-[var(--a-bg)]/90 border-b border-white/10'}`}>
+        <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-b border-[var(--m-line)]' : 'bg-[var(--a-bg)]/90 border-b border-[var(--a-line)]'}`}>
           <div className="flex items-center gap-2.5 min-w-0 pr-3">
             <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${mono ? 'bg-[var(--m-petrol)]' : 'bg-[var(--a-accent-2)] animate-pulse'}`} />
             <span className={`text-xs font-mono uppercase tracking-widest font-bold shrink-0 ${mono ? 'text-[var(--m-petrol)]' : 'text-[var(--a-accent-2)]'}`}>
@@ -153,7 +153,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close project modal"
-            className={`w-8 h-8 rounded-[7px] flex items-center justify-center transition-colors font-mono text-sm ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-muted)] hover:text-[var(--m-ink)]' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-[var(--a-muted)] hover:text-white'}`}
+            className={`w-8 h-8 rounded-[7px] flex items-center justify-center transition-colors font-mono text-sm ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-muted)] hover:text-[var(--m-ink)]' : 'bg-[var(--a-veil)] hover:bg-[var(--a-veil-strong)] border border-[var(--a-line)] text-[var(--a-muted)] hover:text-[var(--a-ink)]'}`}
           >
             ✕
           </button>
@@ -164,7 +164,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
           {/* Main Visual Showcase / Photo Carousel */}
           {photos.length > 0 ? (
             <div className="space-y-3">
-              <div className={`relative aspect-[16/9] w-full rounded-xl overflow-hidden group select-none ${mono ? 'bg-[var(--m-panel)] border border-[var(--m-line)]' : 'bg-[#06080D] border border-white/10'}`}>
+              <div className={`relative aspect-[16/9] w-full rounded-xl overflow-hidden group select-none ${mono ? 'bg-[var(--m-panel)] border border-[var(--m-line)]' : 'bg-[#06080D] border border-[var(--a-line)]'}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={currentPhoto!}
@@ -192,7 +192,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                       ›
                     </button>
 
-                    <div className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-[6px] backdrop-blur text-[11px] font-mono ${mono ? 'bg-[var(--m-bg)]/85 border border-[var(--m-line)] text-[var(--m-muted)]' : 'bg-black/75 border border-white/10 text-[var(--a-ink-3)]'}`}>
+                    <div className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-[6px] backdrop-blur text-[11px] font-mono ${mono ? 'bg-[var(--m-bg)]/85 border border-[var(--m-line)] text-[var(--m-muted)]' : 'bg-black/75 border border-[var(--a-line)] text-[var(--a-ink-3)]'}`}>
                       {activeImageIndex + 1} / {photos.length}
                     </div>
                   </>
@@ -216,7 +216,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                               : 'border-[var(--a-accent-2)] ring-2 ring-[var(--a-accent-2)]/30 scale-[1.02]'
                             : mono
                               ? 'border-[var(--m-line)] opacity-60 hover:opacity-100'
-                              : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/30'
+                              : 'border-[var(--a-line-strong)] opacity-60 hover:opacity-100 hover:border-[var(--a-line-strong)]'
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -232,14 +232,14 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
               )}
             </div>
           ) : (
-            <div className={`aspect-[16/9] w-full rounded-xl border border-dashed flex items-center justify-center font-mono text-xs uppercase tracking-wider ${mono ? 'bg-[var(--m-surface-2)] border-[var(--m-line)] text-[var(--m-faint)]' : 'bg-[var(--a-bg)] border-white/15 text-[var(--a-muted-2)]'}`}>
+            <div className={`aspect-[16/9] w-full rounded-xl border border-dashed flex items-center justify-center font-mono text-xs uppercase tracking-wider ${mono ? 'bg-[var(--m-surface-2)] border-[var(--m-line)] text-[var(--m-faint)]' : 'bg-[var(--a-bg)] border-[var(--a-line-strong)] text-[var(--a-muted-2)]'}`}>
               No Preview Graphic Available
             </div>
           )}
 
           {/* Title & Overview */}
           <div className="space-y-3 pt-1">
-            <h2 id="project-modal-title" className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${mono ? 'text-[var(--m-ink)]' : 'text-white'}`}>
+            <h2 id="project-modal-title" className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${mono ? 'text-[var(--m-ink)]' : 'text-[var(--a-ink)]'}`}>
               {project.title}
             </h2>
 
@@ -252,7 +252,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
           {/* Full Detailed Description */}
           {descriptionText && (
-            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-white/10'}`}>
+            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-[var(--a-line)]'}`}>
               <h3 className={`text-xs font-mono uppercase tracking-widest font-bold ${mono ? 'text-[var(--m-muted-2)]' : 'text-[var(--a-muted)]'}`}>
                 Detailed Implementation & Architecture
               </h3>
@@ -264,7 +264,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
           {/* Technologies Stack */}
           {project.technologies && project.technologies.length > 0 && (
-            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-white/10'}`}>
+            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-[var(--a-line)]'}`}>
               <h3 className={`text-xs font-mono uppercase tracking-widest font-bold ${mono ? 'text-[var(--m-muted-2)]' : 'text-[var(--a-muted)]'}`}>
                 Technologies, Libraries & Infrastructure
               </h3>
@@ -272,7 +272,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className={`px-2.5 py-1 rounded-[6px] border text-xs font-mono ${mono ? 'bg-[var(--m-field)] border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[var(--a-panel)] border-white/10 text-[var(--a-ink-2)]'}`}
+                    className={`px-2.5 py-1 rounded-[6px] border text-xs font-mono ${mono ? 'bg-[var(--m-field)] border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[var(--a-panel)] border-[var(--a-line)] text-[var(--a-ink-2)]'}`}
                   >
                     {tech}
                   </span>
@@ -283,7 +283,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
         </div>
 
         {/* Modal Action Bar Footer */}
-        <div className={`px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-t border-[var(--m-line)]' : 'bg-[var(--a-bg)]/90 border-t border-white/10'}`}>
+        <div className={`px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-t border-[var(--m-line)]' : 'bg-[var(--a-bg)]/90 border-t border-[var(--a-line)]'}`}>
           <div className={`text-[11px] font-mono hidden sm:block ${mono ? 'text-[var(--m-muted-2)]' : 'text-[var(--a-muted)]'}`}>
             <span>Slug: #{project.slug}</span>
           </div>
@@ -294,7 +294,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                 href={project.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-[7px] transition-all w-full sm:w-auto ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-white/5 hover:bg-white/10 border border-white/15 text-[var(--a-ink-2)] hover:text-white'}`}
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-[7px] transition-all w-full sm:w-auto ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[var(--a-veil)] hover:bg-[var(--a-veil-strong)] border border-[var(--a-line-strong)] text-[var(--a-ink-2)] hover:text-[var(--a-ink)]'}`}
               >
                 <span>Code Repository</span>
                 <span>↗</span>

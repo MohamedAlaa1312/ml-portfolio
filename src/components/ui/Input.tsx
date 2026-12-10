@@ -53,7 +53,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             className={`w-full bg-[var(--a-panel-2)] border text-[var(--a-ink)] text-sm rounded-xl px-4 py-3 placeholder:text-[var(--a-muted-2)] transition-all duration-150 focus-ring disabled:opacity-50 disabled:cursor-not-allowed ${
               error
                 ? 'border-red-500/50 focus:border-red-500'
-                : 'border-white/10 hover:border-white/20 focus:border-[var(--a-accent)]/50'
+                : 'border-[var(--a-line)] hover:border-[var(--a-line-strong)] focus:border-[var(--a-accent)]/50'
             } ${leftIcon ? 'pl-10' : ''} ${rightIcon ? 'pr-10' : ''} ${className}`}
             {...props}
           />

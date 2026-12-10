@@ -50,7 +50,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
             className={`w-full bg-[var(--a-panel-2)] border text-[var(--a-ink)] text-sm rounded-xl px-4 py-3 appearance-none transition-all duration-150 focus-ring disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer ${
               error
                 ? 'border-red-500/50 focus:border-red-500'
-                : 'border-white/10 hover:border-white/20 focus:border-[var(--a-accent)]/50'
+                : 'border-[var(--a-line)] hover:border-[var(--a-line-strong)] focus:border-[var(--a-accent)]/50'
             } ${className}`}
             {...props}
           >

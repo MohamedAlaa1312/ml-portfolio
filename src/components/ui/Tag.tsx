@@ -21,7 +21,7 @@ export const Tag: React.FC<TagProps> = ({
 
   const activeClasses = active
     ? 'bg-[var(--a-accent)]/15 border-[var(--a-accent)] text-[var(--a-accent-2)]'
-    : 'bg-[var(--a-panel-2)]/70 border-white/10 text-[var(--a-ink-3)]';
+    : 'bg-[var(--a-panel-2)]/70 border-[var(--a-line)] text-[var(--a-ink-3)]';
 
   return (
     <span

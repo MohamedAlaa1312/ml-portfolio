@@ -8,12 +8,12 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-white/5 text-[var(--a-ink-3)] border-white/10',
+  default: 'bg-[var(--a-veil)] text-[var(--a-ink-3)] border-[var(--a-line)]',
   accent: 'bg-[var(--a-accent)]/10 text-[var(--a-accent-2)] border-[var(--a-accent)]/30',
   gold: 'bg-[var(--a-accent-2)]/10 text-[var(--a-accent-2)] border-[var(--a-accent-2)]/30',
   crimson: 'bg-red-500/10 text-red-400 border-red-500/30',
   success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-  outline: 'bg-transparent text-[var(--a-muted)] border-white/15',
+  outline: 'bg-transparent text-[var(--a-muted)] border-[var(--a-line)]',
 };
 
 const dotStyles: Record<BadgeVariant, string> = {

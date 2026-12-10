@@ -27,7 +27,7 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
 }) => {
   return (
     <div
-      className={`relative w-full rounded-3xl bg-[var(--a-panel)] border border-white/10 p-6 md:p-10 shadow-2xl overflow-hidden ${className}`}
+      className={`relative w-full rounded-3xl bg-[var(--a-panel)] border border-[var(--a-line)] p-6 md:p-10 shadow-2xl overflow-hidden ${className}`}
     >
       {/* Subtle Ambient Technical Glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--a-accent)]/5 rounded-full blur-3xl pointer-events-none" />
@@ -36,7 +36,7 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
         {/* Large Prominent Profile Photo Frame */}
         <div className="relative shrink-0 group">
           <div className="absolute -inset-1.5 bg-gradient-to-br from-[var(--a-accent)]/40 via-[var(--a-line)]/20 to-transparent rounded-3xl blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden bg-[var(--a-panel-2)] border-2 border-white/15 shadow-2xl">
+          <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden bg-[var(--a-panel-2)] border-2 border-[var(--a-line)] shadow-2xl">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img

@@ -18,7 +18,7 @@ export const Divider: React.FC<DividerProps> = ({
   if (variant === 'technical') {
     return (
       <div className={`relative flex items-center justify-center my-8 ${className}`}>
-        <div className="w-full h-[1px] bg-white/10" />
+        <div className="w-full h-[1px] bg-[var(--a-veil-strong)]" />
         <div className="absolute px-3 bg-[var(--a-bg)] text-[10px] font-mono text-[var(--a-muted-2)] tracking-widest uppercase">
           {"// SYS //"}
         </div>
@@ -26,5 +26,5 @@ export const Divider: React.FC<DividerProps> = ({
     );
   }
 
-  return <div className={`w-full h-[1px] bg-white/10 my-8 ${className}`} />;
+  return <div className={`w-full h-[1px] bg-[var(--a-veil-strong)] my-8 ${className}`} />;
 };

@@ -35,7 +35,7 @@ export const MediaFrame: React.FC<MediaFrameProps> = ({
 
   return (
     <div
-      className={`relative w-full overflow-hidden rounded-2xl bg-[var(--a-panel-2)] border border-white/10 ${aspectRatioStyles[aspectRatio]} ${className}`}
+      className={`relative w-full overflow-hidden rounded-2xl bg-[var(--a-panel-2)] border border-[var(--a-line)] ${aspectRatioStyles[aspectRatio]} ${className}`}
       {...props}
     >
       {/* Loading Skeleton (shimmer only, no placeholder wording on live pages) */}
