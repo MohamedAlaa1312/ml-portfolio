@@ -113,7 +113,7 @@ export const SocialDeleteModal: React.FC<SocialDeleteModalProps> = ({
                 size="sm"
                 onClick={handleDelete}
                 isLoading={isDeleting}
-                className="bg-red-600 hover:bg-red-500 text-white border-transparent text-xs font-mono font-semibold min-h-[40px]"
+                className="bg-[var(--a-accent)] hover:opacity-90 text-white border-transparent text-xs font-mono font-semibold min-h-[40px]"
               >
                 Yes, Delete Link
               </Button>

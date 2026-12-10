@@ -122,7 +122,7 @@ export const MediaDeleteModal: React.FC<MediaDeleteModalProps> = ({
             size="sm"
             onClick={handleDelete}
             disabled={isDeleting}
-            className="text-xs font-mono font-bold bg-rose-600 hover:bg-rose-500 text-white border-none"
+            className="text-xs font-mono font-bold bg-[var(--a-accent)] hover:opacity-90 text-white border-none"
           >
             {isDeleting ? 'Deleting...' : 'Delete Permanently'}
           </Button>

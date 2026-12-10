@@ -761,7 +761,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
               variant="primary"
               onClick={handleDeleteSkill}
               isLoading={isDeleting}
-              className="bg-red-600 hover:bg-red-500 text-white"
+              className="bg-[var(--a-accent)] hover:opacity-90 text-white"
             >
               Confirm Delete
             </Button>
@@ -799,7 +799,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                   size="sm"
                   onClick={() => handleDeleteCategory(true)}
                   isLoading={isDeleting}
-                  className="bg-red-600 hover:bg-red-500 text-white"
+                  className="bg-[var(--a-accent)] hover:opacity-90 text-white"
                 >
                   Force Delete
                 </Button>
@@ -832,7 +832,7 @@ export const SkillsManager: React.FC<SkillsManagerProps> = ({
                   variant="primary"
                   onClick={() => handleDeleteCategory(false)}
                   isLoading={isDeleting}
-                  className="bg-red-600 hover:bg-red-500 text-white"
+                  className="bg-[var(--a-accent)] hover:opacity-90 text-white"
                 >
                   Confirm Delete
                 </Button>

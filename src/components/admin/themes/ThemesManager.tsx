@@ -773,7 +773,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={handleConfirmDiscard}
               disabled={loading}
-              className="text-xs bg-rose-600 hover:bg-rose-500 text-white font-bold"
+              className="text-xs bg-[var(--a-accent)] hover:opacity-90 text-white font-bold"
             >
               {loading ? 'Discarding...' : 'Discard Draft'}
             </Button>

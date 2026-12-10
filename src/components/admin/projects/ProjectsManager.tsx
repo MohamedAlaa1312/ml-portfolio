@@ -372,7 +372,7 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
               variant="primary"
               onClick={handleDelete}
               isLoading={isDeleting}
-              className="bg-red-600 hover:bg-red-500 text-white"
+              className="bg-[var(--a-accent)] hover:opacity-90 text-white"
             >
               Confirm Delete
             </Button>
