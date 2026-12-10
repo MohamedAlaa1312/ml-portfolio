@@ -13,6 +13,9 @@ const KEY = 'mono-intro-seen';
 
 export const MonoIntro: React.FC = () => {
   const [phase, setPhase] = useState<'idle' | 'run' | 'lift' | 'gone'>('idle');
+  // Assembly stages, shown as a rail that fills: the badge is physically being
+  // put together, so the wait reads as progress rather than a spinner.
+  const [stage, setStage] = useState(0);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,6 +43,9 @@ export const MonoIntro: React.FC = () => {
       /* storage blocked: show it anyway */
     }
     const a = window.setTimeout(() => setPhase('run'), 40);
+    const s1 = window.setTimeout(() => setStage(1), 240);
+    const s2 = window.setTimeout(() => setStage(2), 820);
+    const s3 = window.setTimeout(() => setStage(3), 1420);
     const b = window.setTimeout(() => {
       revealHero();
       setPhase('lift');
@@ -49,6 +55,9 @@ export const MonoIntro: React.FC = () => {
       window.clearTimeout(a);
       window.clearTimeout(b);
       window.clearTimeout(c);
+      window.clearTimeout(s1);
+      window.clearTimeout(s2);
+      window.clearTimeout(s3);
     };
   }, []);
 
@@ -57,7 +66,7 @@ export const MonoIntro: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[#070709]"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-[var(--m-bg)]"
       style={{
         clipPath: phase === 'lift' ? 'inset(0 0 100% 0)' : 'inset(0 0 0 0)',
         transition: 'clip-path 720ms cubic-bezier(.76,0,.24,1)',
@@ -83,15 +92,31 @@ export const MonoIntro: React.FC = () => {
           style={{ animation: 'mono-swing 1400ms cubic-bezier(.36,.07,.19,.97) 120ms both' }}
         >
           <div className="h-2 w-8 rounded-b-[2px] border border-white/40 bg-[#15151A]" />
-          <div className="mt-1 flex h-[190px] w-[150px] flex-col justify-between border border-white/25 bg-[#0C0C10] px-3 py-3">
-            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-[#8C8071]">Pass</span>
-            <span className="font-display text-[13px] uppercase leading-tight tracking-[-0.01em] text-[#F3EADA]">
+          <div className="mt-1 flex h-[190px] w-[150px] flex-col justify-between border border-[#B9A98D] bg-[#EFE4D2] px-3 py-3 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.7)]">
+            <span className="font-mono text-[8px] uppercase tracking-[0.3em] text-[#6B5B41]">Pass</span>
+            <span className="font-display text-[13px] uppercase leading-tight tracking-[-0.01em] text-[#1A1613]">
               Mohamed
               <br />
               Alaa
             </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-[#8C8071]">ML / AI</span>
+            <span className="font-mono text-[8px] uppercase tracking-[0.26em] text-[#6B5B41]">ML / AI</span>
           </div>
+        </div>
+      </div>
+      {/* assembly rail: four beats, filled as each one lands */}
+      <div className="absolute inset-x-0 bottom-10 flex flex-col items-center gap-3 px-6">
+        <div className="flex w-full max-w-[320px] items-center justify-between font-mono text-[8px] uppercase tracking-[0.28em] text-[var(--m-faint)]">
+          {['Strap', 'Clip', 'Card', 'Ready'].map((label, i) => (
+            <span key={label} className={i < stage ? 'text-[var(--m-ink)]' : undefined}>
+              {label}
+            </span>
+          ))}
+        </div>
+        <div className="h-px w-full max-w-[320px] bg-[var(--m-line-soft)]">
+          <div
+            className="h-px bg-[var(--m-petrol)] transition-all duration-500 ease-out"
+            style={{ width: `${(stage / 3) * 100}%` }}
+          />
         </div>
       </div>
       <style jsx>{`

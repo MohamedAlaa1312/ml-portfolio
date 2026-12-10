@@ -220,9 +220,9 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
         style={{ background: glowLayers }}
       />
 
-      <div className="mx-auto flex w-full max-w-[1180px] items-baseline justify-between border-b border-[#20948A]/35 pb-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8C8071]">
+      <div className="mx-auto flex w-full max-w-[1180px] items-baseline justify-between border-b border-[#20948A]/35 pb-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[var(--m-faint)]">
         <span>
-          <span className="text-[#D8FF4A]">01</span> — Identity
+          <span className="text-[var(--m-acid)]">01</span> — Identity
         </span>
         <span className="hidden sm:inline">Pass / 2026</span>
       </div>
@@ -230,19 +230,19 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       <div className="mx-auto grid w-full max-w-[1180px] flex-1 items-start gap-10 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)] lg:gap-12 lg:pt-10">
         <div className="order-2 lg:order-1">
           <h1
-            className="font-display uppercase text-[#F3EADA]"
+            className="font-display uppercase text-[var(--m-ink)]"
             style={{ fontSize: 'clamp(2.6rem, 6.6vw, 5.4rem)', lineHeight: 0.86, letterSpacing: '-0.04em', fontWeight: 800 }}
           >
             {name}
           </h1>
-          <div className="mt-5 border-t border-white/20 pt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#B0A18C]">
+          <div className="mt-5 border-t border-[var(--m-line)] pt-3 font-mono text-[10px] uppercase tracking-[0.3em] text-[#B0A18C]">
             {role}
           </div>
           {summary && (
-            <p className="mt-6 max-w-[44ch] text-[13.5px] leading-[1.75] text-[#A2937F]">{summary}</p>
+            <p className="mt-6 max-w-[44ch] text-[13.5px] leading-[1.75] text-[var(--m-muted-2)]">{summary}</p>
           )}
           <div className="mt-8 flex flex-wrap items-stretch gap-2 font-mono text-[10px] uppercase tracking-[0.24em]">
-            <a href="#projects" className="group inline-flex items-center gap-3 border border-[#F3EADA] bg-[#F3EADA] px-5 py-3 text-[#08080A] transition-colors hover:bg-transparent hover:text-[#F3EADA]">
+            <a href="#projects" className="group inline-flex items-center gap-3 border border-[var(--m-ink)] bg-[var(--m-ink)] px-5 py-3 text-[var(--m-bg)] transition-colors hover:bg-transparent hover:text-[var(--m-ink)]">
               View Projects
               <span aria-hidden="true" className="transition-transform group-hover:translate-x-1">→</span>
             </a>
@@ -251,7 +251,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                 href={settings.resume_url}
                 target={/^https?:/i.test(settings.resume_url) || settings.resume_url.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-3 border border-white/25 px-5 py-3 text-[#E4D9C6] transition-colors hover:border-[#F3EADA] hover:text-[#F3EADA]"
+                className="inline-flex items-center gap-3 border border-[var(--m-line)] px-5 py-3 text-[var(--m-ink-2)] transition-colors hover:border-[var(--m-ink)] hover:text-[var(--m-ink)]"
               >
                 View CV
               </a>
@@ -348,7 +348,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               </div>
 
               {/* printed photo ID on warm cream stock */}
-              <div className="relative border border-[#B9A98D] bg-[#EFE4D2] shadow-[0_26px_60px_-28px_rgba(0,0,0,0.85)]">
+              <div className="relative border border-[#B9A98D] bg-[var(--m-paper)] shadow-[0_26px_60px_-28px_rgba(0,0,0,0.85)]">
                 {/* punch slot: the exact point the strap ends at */}
                 <div aria-hidden="true" className="flex justify-center pt-[6px]">
                   <span
@@ -370,14 +370,14 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
                   </div>
                   <div className="mt-[1px] flex items-center gap-[3px]" aria-hidden="true">
                     <span className="h-[7px] w-[7px] rounded-full border border-[#1F6F68]/70 bg-[#1F6F68]/25" />
-                    <span className="h-[7px] w-[7px] rounded-full border border-[#1A1613]/35" />
-                    <span className="h-[7px] w-[7px] rounded-full bg-[#1A1613]/75" />
+                    <span className="h-[7px] w-[7px] rounded-full border border-[var(--m-bg)]/35" />
+                    <span className="h-[7px] w-[7px] rounded-full bg-[var(--m-bg)]/75" />
                   </div>
                 </div>
 
                 {/* framed photo */}
                 <div className="px-3.5 pt-2.5">
-                  <div className="overflow-hidden border border-[#1A1613]/30 bg-[#E2D4BB] p-[4px]">
+                  <div className="overflow-hidden border border-[var(--m-bg)]/30 bg-[#E2D4BB] p-[4px]">
                     <div className="relative overflow-hidden bg-[#D9C9AE]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
@@ -419,7 +419,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
 
       <a
         href="#about"
-        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[#8C8071] transition-colors hover:text-[#F3EADA]"
+        className="mx-auto mt-8 inline-flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-[var(--m-faint)] transition-colors hover:text-[var(--m-ink)]"
       >
         <span aria-hidden="true" className="block h-8 w-px bg-white/30" />
         Scroll

@@ -45,19 +45,19 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
   const folderWidth = 100 / (1 + (count - 1) / 2);
 
   return (
-    <section id="projects" className="relative overflow-hidden px-4 py-20 text-[#F3EADA] sm:px-6 sm:py-24">
+    <section id="projects" className="relative overflow-hidden px-4 py-20 text-[var(--m-ink)] sm:px-6 sm:py-24">
       <div className="mx-auto max-w-[1180px]">
         <MonoSectionRail index="05" label="Projects" metric="Selected work" />
-        <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[#F3EADA] sm:text-[8vw] lg:text-[6.5rem]">
+        <h2 className="font-display text-[13vw] font-extrabold uppercase leading-none tracking-tighter text-[var(--m-ink)] sm:text-[8vw] lg:text-[6.5rem]">
           {content?.title || 'Projects'}
         </h2>
         {content?.subtitle && (
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[#B8AA95] sm:text-base">{content.subtitle}</p>
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-[var(--m-muted)] sm:text-base">{content.subtitle}</p>
         )}
       </div>
 
       {projects.length === 0 ? (
-        <p className="mx-auto mt-12 max-w-[1180px] text-sm text-[#A2937F]">No published projects yet.</p>
+        <p className="mx-auto mt-12 max-w-[1180px] text-sm text-[var(--m-muted-2)]">No published projects yet.</p>
       ) : (
         <div
           className="mx-auto mt-14 flex max-w-[1180px] snap-x snap-mandatory gap-0 overflow-x-auto pb-8 lg:mt-20 lg:snap-none lg:overflow-visible lg:pb-10"
@@ -151,7 +151,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                     </div>
                     <div className="flex h-[158px] flex-col gap-2 overflow-hidden px-4 pb-4 pt-3 sm:h-[132px]">
                       <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
-                      <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#B8AA95]">
+                      <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#CDBFA9]">
                         {project.short_description}
                       </p>
                       <button

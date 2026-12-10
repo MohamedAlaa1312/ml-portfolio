@@ -21,6 +21,32 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
   const links = buildSectionNavLinks(sections);
   const [activeHref, setActiveHref] = useState(links[0]?.href ?? '#hero');
   const [inverted, setInverted] = useState(false);
+  // Light or dark: the whole theme reads its colours from these tokens, so the
+  // switch only has to set one attribute on the document.
+  const [mode, setMode] = useState<'dark' | 'light'>('dark');
+  useEffect(() => {
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem('mono-mode');
+    } catch {
+      stored = null;
+    }
+    const next = stored === 'light' ? 'light' : 'dark';
+    setMode(next);
+    document.documentElement.dataset.monoMode = next;
+  }, []);
+  const toggleMode = useCallback(() => {
+    setMode((prev) => {
+      const next = prev === 'light' ? 'dark' : 'light';
+      document.documentElement.dataset.monoMode = next;
+      try {
+        window.localStorage.setItem('mono-mode', next);
+      } catch {
+        /* storage blocked: the switch still works for this page */
+      }
+      return next;
+    });
+  }, []);
   const [open, setOpen] = useState(false);
   const [pill, setPill] = useState<{ left: number; width: number; visible: boolean }>({
     left: 0,
@@ -96,10 +122,15 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
     };
   }, [links]);
 
-  const surface = inverted
-    ? 'bg-white/85 border-black/10 text-[#1A1613] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.35)]'
-    : 'bg-[#0F1A1A]/70 border-[#20948A]/30 text-[#F3EADA] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
-  const idleItem = inverted ? 'text-[#3A1A1E] hover:text-[#1A1613]' : 'text-[#B8AA95] hover:text-white';
+  // The bar follows the theme mode, not the section behind it.
+  const surface =
+    mode === 'light'
+      ? 'bg-[var(--m-paper)]/88 border-[var(--m-line)] text-[var(--m-ink)] shadow-[0_10px_40px_-18px_rgba(20,17,13,0.35)]'
+      : 'bg-[#0F1A1A]/70 border-[#20948A]/30 text-[var(--m-ink)] shadow-[0_10px_40px_-15px_rgba(0,0,0,0.8)]';
+  const idleItem =
+    mode === 'light'
+      ? 'text-[var(--m-muted)] hover:text-[var(--m-ink)]'
+      : 'text-[var(--m-muted)] hover:text-white';
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-4 z-50 flex justify-center px-4 sm:top-6">
@@ -128,7 +159,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <nav aria-label="Main Navigation" className="relative hidden items-center sm:flex">
           <span
             aria-hidden="true"
-            className="absolute top-0 h-full rounded-full bg-[#EFE4D2] transition-all duration-300 ease-out motion-reduce:transition-none"
+            className="absolute top-0 h-full rounded-full bg-[var(--m-ink)] transition-all duration-300 ease-out motion-reduce:transition-none"
             style={{
               left: pill.left,
               width: pill.width,
@@ -146,7 +177,7 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
                 }}
                 aria-current={active ? 'true' : undefined}
                 className={`relative z-10 rounded-full px-4 py-2 text-[13px] font-medium transition-colors duration-200 ${
-                  active ? 'text-white' : idleItem
+                  active ? 'text-[var(--m-bg)]' : idleItem
                 }`}
               >
                 {link.label}
@@ -160,11 +191,23 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
             href={resumeUrl}
             target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
             rel="noopener noreferrer"
-            className="ml-1 hidden shrink-0 rounded-full bg-[#EFE4D2] px-4 py-2 text-[13px] font-semibold text-[#12100D] transition-colors hover:bg-[#FFF7E8] sm:inline-flex"
+            className="ml-1 hidden shrink-0 rounded-full bg-[var(--m-ink)] px-4 py-2 text-[13px] font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 sm:inline-flex"
           >
             CV
           </a>
         )}
+
+        <button
+          type="button"
+          onClick={toggleMode}
+          aria-label={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          aria-pressed={mode === 'light'}
+          title={mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+          className="ml-1 hidden h-9 shrink-0 items-center gap-2 rounded-full border border-[var(--m-line)] px-3 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--m-ink)] transition-colors hover:bg-[var(--m-ink)] hover:text-[var(--m-bg)] sm:inline-flex"
+        >
+          <span aria-hidden="true" className="text-[13px] leading-none">{mode === 'light' ? '☀' : '☾'}</span>
+          {mode === 'light' ? 'Light' : 'Dark'}
+        </button>
 
         <button
           type="button"
@@ -184,7 +227,9 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
         <div
           id="aurora-mobile-nav"
           className={`pointer-events-auto absolute top-16 left-4 right-4 rounded-3xl border p-4 backdrop-blur-xl sm:hidden ${
-            inverted ? 'border-black/10 bg-white/95 text-[#1A1613]' : 'border-[#20948A]/30 bg-[#0F1A1A]/95 text-[#F3EADA]'
+            mode === 'light'
+              ? 'border-[var(--m-line)] bg-[var(--m-paper)] text-[var(--m-ink)]'
+              : 'border-[#20948A]/30 bg-[#0F1A1A]/95 text-[var(--m-ink)]'
           }`}
         >
           <nav aria-label="Mobile Navigation" className="flex flex-col">
@@ -194,19 +239,26 @@ export const MonoNavbar: React.FC<ThemeNavigationProps> = ({
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className={`rounded-2xl px-4 py-3 text-sm font-medium ${
-                  link.href === activeHref ? 'bg-[#EFE4D2] text-[#12100D]' : idleItem
+                  link.href === activeHref ? 'bg-[var(--m-ink)] text-[var(--m-bg)]' : idleItem
                 }`}
               >
                 {link.label}
               </a>
             ))}
+            <button
+              type="button"
+              onClick={toggleMode}
+              className="mt-2 rounded-2xl border border-[var(--m-line)] px-4 py-3 text-center text-sm font-medium"
+            >
+              {mode === 'light' ? '☀  Light mode' : '☾  Dark mode'}
+            </button>
             {resumeUrl && (
               <a
                 href={resumeUrl}
                 target={/^https?:/i.test(resumeUrl) || resumeUrl.endsWith('.pdf') ? '_blank' : undefined}
                 rel="noopener noreferrer"
                 onClick={() => setOpen(false)}
-                className="mt-2 rounded-2xl bg-[#EFE4D2] px-4 py-3 text-center text-sm font-semibold text-[#12100D]"
+                className="mt-2 rounded-2xl bg-[var(--m-ink)] px-4 py-3 text-center text-sm font-semibold text-[var(--m-bg)]"
               >
                 View CV
               </a>

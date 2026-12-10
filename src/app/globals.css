@@ -213,3 +213,43 @@ html[data-intro='reveal-3'] [data-hero='role'] {
   -webkit-mask-image: radial-gradient(ellipse 195px 74px at 50% 56%, #000 26%, transparent 93%);
   mask-image: radial-gradient(ellipse 195px 74px at 50% 56%, #000 26%, transparent 93%);
 }
+
+/* ---------------------------------------------------------------------------
+   Monochrome theme palette.
+   One set of tokens, flipped by data-mono-mode on <html>. The dark-red theme
+   never reads these, so switching this cannot touch the live design.
+--------------------------------------------------------------------------- */
+:root {
+  --m-bg: #08080A;
+  --m-panel: #0C1515;
+  --m-ink: #F3EADA;
+  --m-ink-2: #E4D9C6;
+  --m-muted: #B8AA95;
+  --m-muted-2: #A2937F;
+  --m-faint: #8C8071;
+  --m-paper: #EFE4D2;
+  --m-acid: #D8FF4A;
+  --m-petrol: #20948A;
+  --m-line: rgba(255, 255, 255, 0.2);
+  --m-line-soft: rgba(255, 255, 255, 0.1);
+  --m-page: linear-gradient(180deg, #111114 0%, #0B0B0D 38%, #070708 72%, #0C0A08 100%);
+}
+html[data-mono-mode='light'] {
+  --m-bg: #F2ECE1;
+  --m-panel: #FFFDF8;
+  --m-ink: #16130F;
+  --m-ink-2: #2C2620;
+  --m-muted: #5C5346;
+  --m-muted-2: #6B6153;
+  --m-faint: #857A68;
+  --m-paper: #FFFDF8;
+  --m-acid: #4F6B00;
+  --m-petrol: #0F6F68;
+  --m-line: rgba(20, 17, 13, 0.22);
+  --m-line-soft: rgba(20, 17, 13, 0.1);
+  --m-page: linear-gradient(180deg, #FBF6EC 0%, #F3ECE1 40%, #EFE7DA 72%, #EAE1D2 100%);
+}
+.mono-root {
+  background-image: var(--m-page);
+  color: var(--m-ink);
+}

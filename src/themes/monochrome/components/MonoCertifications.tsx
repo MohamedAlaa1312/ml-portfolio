@@ -49,15 +49,15 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
       <Contour opacity={0.3} />
       <div className="relative mx-auto max-w-6xl">
         <MonoSectionRail index="06" label="Certifications" metric="Verified" />
-        <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[#F3EADA] sm:text-4xl">
+        <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[var(--m-ink)] sm:text-4xl">
           {content?.title || 'Certifications'}
         </h2>
         {content?.subtitle && (
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#A2937F]">{content.subtitle}</p>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[var(--m-muted-2)]">{content.subtitle}</p>
         )}
 
         {items.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 text-sm text-[#A2937F]">
+          <p className="mt-10 rounded-2xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 text-sm text-[var(--m-muted-2)]">
             No certifications are published yet.
           </p>
         ) : (
@@ -71,7 +71,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                       <button
                         type="button"
                         onClick={() => setOpenCert(cert)}
-                        className="group relative block w-full overflow-hidden rounded-xl border border-[#20948A]/30 bg-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F3EADA]"
+                        className="group relative block w-full overflow-hidden rounded-xl border border-[#20948A]/30 bg-black/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--m-ink)]"
                         aria-label={`Open certificate: ${cert.title}`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -81,22 +81,22 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                           className="aspect-[4/3] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
                           loading="lazy"
                         />
-                        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-8 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#F3EADA]">
+                        <span className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between bg-gradient-to-t from-black/80 to-transparent px-3 pb-2 pt-8 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--m-ink)]">
                           <span>View</span>
                           <span aria-hidden="true">↗</span>
                         </span>
                       </button>
                     ) : null}
 
-                    <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[#F3EADA]">{cert.issuer}</p>
-                    <h3 className="mt-2 text-base font-semibold leading-snug text-[#F3EADA]">{cert.title}</h3>
-                    <p className="mt-2 text-xs text-[#A2937F]">{cert.issue_date}</p>
+                    <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[var(--m-ink)]">{cert.issuer}</p>
+                    <h3 className="mt-2 text-base font-semibold leading-snug text-[var(--m-ink)]">{cert.title}</h3>
+                    <p className="mt-2 text-xs text-[var(--m-muted-2)]">{cert.issue_date}</p>
                     {cert.credential_url && (
                       <a
                         href={cert.credential_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[#EFE4D2]/50 bg-[#EFE4D2]/15 px-3 py-1.5 text-xs font-semibold text-[#F3EADA] transition-colors hover:border-[#F3EADA] hover:bg-[#EFE4D2]/25 hover:text-[#12100D]"
+                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-full border border-[var(--m-paper)]/50 bg-[var(--m-paper)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:bg-[var(--m-paper)]/25 hover:text-[var(--m-bg)]"
                       >
                         Verify
                         <span aria-hidden="true">↗</span>
@@ -119,20 +119,20 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
           onClick={close}
         >
           <div
-            className="relative w-full max-w-4xl rounded-2xl border border-[#20948A]/30 bg-[#0D1717] p-4 shadow-[0_40px_120px_-40px_rgba(255,255,255,0.4)] sm:p-6"
+            className="relative w-full max-w-4xl rounded-2xl border border-[#20948A]/30 bg-[var(--m-panel)] p-4 shadow-[0_40px_120px_-40px_rgba(255,255,255,0.4)] sm:p-6"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.16em] text-[#F3EADA]">{openCert.issuer}</p>
-                <h3 className="mt-1 text-lg font-semibold text-[#F3EADA]">{openCert.title}</h3>
-                <p className="mt-1 text-xs text-[#A2937F]">{openCert.issue_date}</p>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--m-ink)]">{openCert.issuer}</p>
+                <h3 className="mt-1 text-lg font-semibold text-[var(--m-ink)]">{openCert.title}</h3>
+                <p className="mt-1 text-xs text-[var(--m-muted-2)]">{openCert.issue_date}</p>
               </div>
               <button
                 ref={closeRef}
                 type="button"
                 onClick={close}
-                className="rounded-full border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[#F3EADA] transition-colors hover:border-[#F3EADA] hover:text-white"
+                className="rounded-full border border-[#20948A]/35 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
               >
                 Close
               </button>
@@ -152,7 +152,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                 href={openCert.credential_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#EFE4D2] px-4 py-2 text-xs font-semibold text-[#12100D] transition-colors hover:bg-[#FFF7E8]"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[var(--m-ink)] px-4 py-2 text-xs font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85"
               >
                 Verify credential
                 <span aria-hidden="true">↗</span>

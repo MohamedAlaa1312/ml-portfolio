@@ -45,7 +45,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
   };
 
   const inputClass =
-    'w-full rounded-2xl border border-[#20948A]/30 bg-white/[0.04] px-4 py-3 text-sm text-[#F3EADA] placeholder:text-[#7A5C61] focus:border-[#F3EADA] focus:outline-none';
+    'w-full rounded-2xl border border-[#20948A]/30 bg-white/[0.04] px-4 py-3 text-sm text-[var(--m-ink)] placeholder:text-[#7A5C61] focus:border-[var(--m-ink)] focus:outline-none';
 
   return (
     <section id="contact" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
@@ -53,19 +53,19 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
       <Reveal className="relative mx-auto grid max-w-6xl gap-12 md:grid-cols-2">
         <div>
           <MonoSectionRail index="07" label="Contact" metric="Get in touch" />
-          <h2 className="font-display text-[12vw] font-extrabold uppercase leading-none tracking-tighter text-[#F3EADA] sm:text-[6vw] lg:text-[4.5rem]">
+          <h2 className="font-display text-[12vw] font-extrabold uppercase leading-none tracking-tighter text-[var(--m-ink)] sm:text-[6vw] lg:text-[4.5rem]">
             {content?.title || 'Contact'}
           </h2>
-          <p className="mt-4 max-w-md text-sm leading-relaxed text-[#B8AA95] sm:text-base">
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-[var(--m-muted)] sm:text-base">
             {content?.subtitle || content?.description || 'Open to internships and collaborations.'}
           </p>
 
           <dl className="mt-8 space-y-3 text-sm">
             {settings?.email && (
               <div className="flex items-center gap-3">
-                <dt className="text-[#A2937F]">Email</dt>
+                <dt className="text-[var(--m-muted-2)]">Email</dt>
                 <dd>
-                  <a className="text-[#F3EADA] hover:text-[#F3EADA]" href={`mailto:${settings.email}`}>
+                  <a className="text-[var(--m-ink)] hover:text-[var(--m-ink)]" href={`mailto:${settings.email}`}>
                     {settings.email}
                   </a>
                 </dd>
@@ -73,8 +73,8 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
             )}
             {settings?.location && (
               <div className="flex items-center gap-3">
-                <dt className="text-[#A2937F]">Location</dt>
-                <dd className="text-[#F3EADA]">{settings.location}</dd>
+                <dt className="text-[var(--m-muted-2)]">Location</dt>
+                <dd className="text-[var(--m-ink)]">{settings.location}</dd>
               </div>
             )}
           </dl>
@@ -87,7 +87,7 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
                     href={social.url}
                     target={social.url.startsWith('mailto:') ? undefined : '_blank'}
                     rel="noopener noreferrer"
-                    className="inline-flex rounded-full border border-[#20948A]/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[#B8AA95] transition-colors hover:border-[#F3EADA] hover:text-white"
+                    className="inline-flex rounded-full border border-[#20948A]/25 bg-white/[0.04] px-4 py-2 text-xs font-medium text-[var(--m-muted)] transition-colors hover:border-[var(--m-ink)] hover:text-white"
                   >
                     {social.label || social.platform}
                   </a>
@@ -99,15 +99,15 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
 
         <form onSubmit={onSubmit} className="rounded-3xl border border-[#20948A]/30 bg-[#20948A]/[0.07] p-6 sm:p-8">
           <div className="space-y-4">
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A2937F]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--m-muted-2)]">
               Name
               <input name="name" required className={`mt-2 ${inputClass}`} placeholder="Your name" />
             </label>
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A2937F]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--m-muted-2)]">
               Email
               <input name="email" type="email" required className={`mt-2 ${inputClass}`} placeholder="you@example.com" />
             </label>
-            <label className="block text-xs uppercase tracking-[0.14em] text-[#A2937F]">
+            <label className="block text-xs uppercase tracking-[0.14em] text-[var(--m-muted-2)]">
               Message
               <textarea name="message" required rows={4} className={`mt-2 ${inputClass}`} placeholder="Say hello" />
             </label>
@@ -115,11 +115,11 @@ export const MonoContact: React.FC<ThemeContactProps> = ({ content, settings }) 
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="mt-6 w-full rounded-full bg-[#EFE4D2] px-6 py-3 text-sm font-semibold text-[#12100D] transition-colors hover:bg-[#FFF7E8] disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-[var(--m-ink)] px-6 py-3 text-sm font-semibold text-[var(--m-bg)] transition-opacity hover:opacity-85 disabled:opacity-60"
           >
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </button>
-          <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-xs text-[#A2937F]">
+          <p role="status" aria-live="polite" className="mt-3 min-h-[1.25rem] text-xs text-[var(--m-muted-2)]">
             {status === 'sent' && 'Message sent. Thank you.'}
             {status === 'error' && (error || 'Something went wrong.')}
           </p>

@@ -15,15 +15,15 @@ export const MonoSectionRail: React.FC<{
   className?: string;
 }> = ({ index, label, metric, className = '' }) => (
   <div
-    className={`mx-auto flex w-full max-w-[1180px] items-center gap-4 pb-6 font-mono text-[10px] uppercase tracking-[0.32em] text-[#A2937F] ${className}`}
+    className={`mx-auto flex w-full max-w-[1180px] items-center gap-4 pb-6 font-mono text-[10px] uppercase tracking-[0.32em] text-[var(--m-muted-2)] ${className}`}
   >
-    <span className="text-[#D8FF4A]">{index}</span>
+    <span className="text-[var(--m-acid)]">{index}</span>
     <span>{label}</span>
     <span
       aria-hidden="true"
       className="h-px flex-1 bg-[linear-gradient(90deg,rgba(32,148,138,0.65),rgba(32,148,138,0.12))]"
     />
-    {metric && <span className="hidden text-[#8C8071] sm:inline">{metric}</span>}
+    {metric && <span className="hidden text-[var(--m-faint)] sm:inline">{metric}</span>}
   </div>
 );
 
