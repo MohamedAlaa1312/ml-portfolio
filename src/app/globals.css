@@ -213,3 +213,62 @@ html[data-intro='reveal-3'] [data-hero='role'] {
   -webkit-mask-image: radial-gradient(ellipse 195px 74px at 50% 56%, #000 26%, transparent 93%);
   mask-image: radial-gradient(ellipse 195px 74px at 50% 56%, #000 26%, transparent 93%);
 }
+
+/* ---------------------------------------------------------------------------
+   Monochrome theme palette.
+   One set of tokens, flipped by data-mono-mode on <html>. The dark-red theme
+   never reads these, so switching this cannot touch the live design.
+--------------------------------------------------------------------------- */
+:root {
+  --m-bg: #08080A;
+  --m-panel: #0C1515;
+  --m-ink: #F3EADA;
+  --m-ink-2: #E4D9C6;
+  --m-muted: #B8AA95;
+  --m-muted-2: #A2937F;
+  --m-faint: #8C8071;
+  --m-paper: #EFE4D2;
+  --m-acid: #D8FF4A;
+  --m-petrol: #20948A;
+  --m-surface-2: #0F1A1A;
+  --m-field: rgba(255, 255, 255, 0.05);
+  --m-portrait-glow: rgba(255, 255, 255, 0.4);
+  --m-portrait-shadow: rgba(0, 0, 0, 0.75);
+  --m-line: rgba(255, 255, 255, 0.2);
+  --m-line-soft: rgba(255, 255, 255, 0.1);
+  --m-page: linear-gradient(180deg, #111114 0%, #0B0B0D 38%, #070708 72%, #0C0A08 100%);
+  /* petrol spray: a soft bloom that fades through a gradient into the page,
+     repeated down the whole document so every section carries it */
+  --m-spray:
+    radial-gradient(46% 26% at 76% 14%, rgba(32, 148, 138, 0.24), transparent 70%),
+    radial-gradient(34% 20% at 8% 62%, rgba(32, 148, 138, 0.13), transparent 72%);
+}
+html[data-mono-mode='light'] {
+  --m-bg: #F2ECE1;
+  --m-panel: #FFFDF8;
+  --m-ink: #16130F;
+  --m-ink-2: #2C2620;
+  --m-muted: #5C5346;
+  --m-muted-2: #6B6153;
+  --m-faint: #857A68;
+  --m-paper: #FFFDF8;
+  --m-acid: #4F6B00;
+  --m-petrol: #0F6F68;
+  --m-surface-2: #E4D9C6;
+  --m-field: rgba(255, 255, 255, 0.55);
+  --m-portrait-glow: rgba(32, 148, 138, 0.22);
+  --m-portrait-shadow: rgba(52, 60, 56, 0.22);
+  --m-line: rgba(20, 17, 13, 0.22);
+  --m-line-soft: rgba(20, 17, 13, 0.1);
+  --m-page: linear-gradient(180deg, #FBF6EC 0%, #F3ECE1 40%, #EFE7DA 72%, #EAE1D2 100%);
+  --m-spray:
+    radial-gradient(46% 26% at 76% 14%, rgba(32, 148, 138, 0.14), transparent 70%),
+    radial-gradient(34% 20% at 8% 62%, rgba(32, 148, 138, 0.09), transparent 72%);
+}
+.mono-root {
+  background-color: var(--m-bg);
+  background-image: var(--m-spray), var(--m-page);
+  background-size: 100% 1040px, 100% 100%;
+  background-repeat: repeat-y, no-repeat;
+  color: var(--m-ink);
+}
