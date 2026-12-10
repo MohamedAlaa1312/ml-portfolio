@@ -149,7 +149,7 @@ export const AdminMotion: React.FC = () => {
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
       <div
-        className="absolute left-1/2 top-1/3 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,rgba(255,46,77,0.16),rgba(255,46,77,0.05)_45%,transparent_70%)] blur-3xl transition-transform duration-500 ease-out"
+        className="absolute left-1/2 top-1/3 h-[520px] w-[520px] rounded-full bg-[radial-gradient(circle_at_center,var(--a-glow-strong),var(--a-glow-soft)_45%,transparent_70%)] blur-3xl transition-transform duration-500 ease-out"
         style={{ transform: `translate3d(calc(-50% + ${drift.x * 28}px), ${drift.y * 20}px, 0)` }}
       />
     </div>

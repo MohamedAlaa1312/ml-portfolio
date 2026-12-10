@@ -298,6 +298,8 @@ html[data-mono-mode='light'] {
   --a-muted: #B09EA1;
   --a-muted-2: #A08E92;
   --a-muted-3: #7A5C61;
+  --a-glow-strong: rgba(255, 46, 77, 0.16);
+  --a-glow-soft: rgba(255, 46, 77, 0.05);
 }
 [data-admin-theme='mono'] {
   --a-bg: var(--m-bg);
@@ -318,4 +320,6 @@ html[data-mono-mode='light'] {
   --a-muted: var(--m-muted);
   --a-muted-2: var(--m-muted-2);
   --a-muted-3: var(--m-faint);
+  --a-glow-strong: rgba(32, 148, 138, 0.18);
+  --a-glow-soft: rgba(32, 148, 138, 0.06);
 }
