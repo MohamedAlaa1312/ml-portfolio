@@ -304,9 +304,9 @@ html[data-mono-mode='light'] {
 [data-admin-theme='mono'] {
   --a-bg: var(--m-bg);
   --a-surface: var(--m-surface-2);
-  --a-panel: #0F1A1A;
-  --a-panel-2: #122121;
-  --a-panel-3: #16292A;
+  --a-panel: var(--m-panel);
+  --a-panel-2: color-mix(in srgb, var(--m-panel) 90%, var(--m-petrol) 10%);
+  --a-panel-3: color-mix(in srgb, var(--m-panel) 80%, var(--m-petrol) 20%);
   --a-deep: var(--m-bg);
   --a-field: var(--m-field);
   --a-line: var(--m-line-soft);

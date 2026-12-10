@@ -23,7 +23,7 @@ export const monochromeTheme: ThemeDefinition = {
   id: 'monochrome',
   name: 'Monochrome',
   description:
-    'Black, white and grey only. The same oversized display hero, floating navigation pill, numbered timelines, certificate cards and projects carousel as Neon Ember, with the colour stripped out and white used as the single highlight.',
+    'Warm paper, petrol teal and a single acid highlight. The same oversized display hero, floating navigation pill, numbered timelines, certificate cards and projects carousel as Neon Ember, rebuilt in a lighter, quieter palette with its own light mode.',
   version: '1.0.0',
   previewMetadata: {
     aestheticCategory: 'minimal',
