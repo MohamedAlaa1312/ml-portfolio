@@ -33,15 +33,15 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
   const enabledSocials = socialLinks.filter((s) => s.enabled);
 
   return (
-    <Card variant="standard" className="bg-[#170D10] border-white/10 overflow-hidden">
+    <Card variant="standard" className="bg-[var(--a-panel)] border-white/10 overflow-hidden">
       <CardHeader className="p-4 sm:p-5 border-b border-white/10 flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <span className="text-[#FF2E4D] text-sm">👁️</span>
-          <CardTitle className="text-xs font-mono font-bold text-[#D9CACC] uppercase tracking-wider">
+          <span className="text-[var(--a-accent-2)] text-sm">👁️</span>
+          <CardTitle className="text-xs font-mono font-bold text-[var(--a-ink-3)] uppercase tracking-wider">
             Live Public Preview
           </CardTitle>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[#B09EA1] border border-white/10">
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/5 text-[var(--a-muted)] border border-white/10">
           Client Output
         </span>
       </CardHeader>
@@ -52,10 +52,10 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
           <Badge variant="accent" className="text-[11px] font-mono">
             {badge}
           </Badge>
-          <h3 className="text-xl font-extrabold text-[#F6EFEF] tracking-tight">
+          <h3 className="text-xl font-extrabold text-[var(--a-ink)] tracking-tight">
             {title}
           </h3>
-          <p className="text-xs text-[#B09EA1] max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-[var(--a-muted)] max-w-md mx-auto leading-relaxed">
             {subtitle}
           </p>
         </div>
@@ -71,39 +71,39 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
         )}
 
         {/* Direct Contact Grid */}
-        <div className="space-y-3 bg-[#201014] p-4 rounded-xl border border-white/5">
+        <div className="space-y-3 bg-[var(--a-panel-2)] p-4 rounded-xl border border-white/5">
           {/* Email */}
           {email ? (
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D] shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)] shrink-0">
                 ✉️
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-mono text-[#A08E92] block">Email</span>
-                <span className="text-xs font-semibold text-[#EDE3E4] truncate block">
+                <span className="text-[10px] font-mono text-[var(--a-muted-2)] block">Email</span>
+                <span className="text-xs font-semibold text-[var(--a-ink-2)] truncate block">
                   {email}
                 </span>
               </div>
             </div>
           ) : (
-            <p className="text-[11px] font-mono text-[#FF2E4D]/80">⚠️ Primary email not set</p>
+            <p className="text-[11px] font-mono text-[var(--a-accent-2)]/80">⚠️ Primary email not set</p>
           )}
 
           {/* Phone (Only when set) */}
           {phone ? (
             <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-              <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D] shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)] shrink-0">
                 📞
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-mono text-[#A08E92] block">Phone</span>
-                <span className="text-xs font-semibold text-[#EDE3E4] truncate block">
+                <span className="text-[10px] font-mono text-[var(--a-muted-2)] block">Phone</span>
+                <span className="text-xs font-semibold text-[var(--a-ink-2)] truncate block">
                   {phone}
                 </span>
               </div>
             </div>
           ) : (
-            <p className="text-[10px] font-mono text-[#A08E92] pt-1">
+            <p className="text-[10px] font-mono text-[var(--a-muted-2)] pt-1">
               (Phone row hidden publicly)
             </p>
           )}
@@ -111,18 +111,18 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
           {/* Location (Only when set) */}
           {location ? (
             <div className="flex items-center gap-3 pt-2 border-t border-white/5">
-              <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D] shrink-0">
+              <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)] shrink-0">
                 📍
               </div>
               <div className="min-w-0 flex-1">
-                <span className="text-[10px] font-mono text-[#A08E92] block">Location</span>
-                <span className="text-xs font-semibold text-[#EDE3E4] truncate block">
+                <span className="text-[10px] font-mono text-[var(--a-muted-2)] block">Location</span>
+                <span className="text-xs font-semibold text-[var(--a-ink-2)] truncate block">
                   {location}
                 </span>
               </div>
             </div>
           ) : (
-            <p className="text-[10px] font-mono text-[#A08E92] pt-1">
+            <p className="text-[10px] font-mono text-[var(--a-muted-2)] pt-1">
               (Location row hidden publicly)
             </p>
           )}
@@ -130,7 +130,7 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
 
         {/* Supporting Description (if present) */}
         {description && (
-          <p className="text-xs text-[#D9CACC] leading-relaxed italic border-l-2 border-[#E01B3C]/50 pl-3">
+          <p className="text-xs text-[var(--a-ink-3)] leading-relaxed italic border-l-2 border-[var(--a-accent)]/50 pl-3">
             &ldquo;{description}&rdquo;
           </p>
         )}
@@ -142,7 +142,7 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
               href={ctaUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold text-xs font-mono transition-colors shadow-lg shadow-[#E01B3C]/20"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold text-xs font-mono transition-colors shadow-lg shadow-[var(--a-accent)]/20"
             >
               <span>{ctaText}</span>
               <span>↗</span>
@@ -152,12 +152,12 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
 
         {/* Connected Social Links Preview */}
         <div className="pt-3 border-t border-white/5 space-y-2">
-          <span className="text-[11px] font-mono text-[#A08E92] uppercase tracking-wider block">
+          <span className="text-[11px] font-mono text-[var(--a-muted-2)] uppercase tracking-wider block">
             Public Social Connect ({enabledSocials.length} links)
           </span>
 
           {enabledSocials.length === 0 ? (
-            <p className="text-xs text-[#A08E92] font-mono italic">
+            <p className="text-xs text-[var(--a-muted-2)] font-mono italic">
               No active social links to display.
             </p>
           ) : (
@@ -165,7 +165,7 @@ export const ContactPreview: React.FC<ContactPreviewProps> = ({
               {enabledSocials.map((link) => (
                 <div
                   key={link.id}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#201014] border border-white/10 text-xs font-mono text-[#FF2E4D]"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--a-panel-2)] border border-white/10 text-xs font-mono text-[var(--a-accent-2)]"
                 >
                   <span>{link.icon || getPlatformIcon(link.platform)}</span>
                   <span>{link.label || link.platform}</span>

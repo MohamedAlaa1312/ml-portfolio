@@ -204,8 +204,8 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
           aria-live="polite"
           className={`fixed bottom-6 right-6 z-50 p-4 rounded-xl shadow-2xl text-xs font-mono flex items-center gap-3 animate-fade-in ${
             toast.type === 'success'
-              ? 'bg-[#170D10] border border-emerald-500/40 text-emerald-400'
-              : 'bg-[#170D10] border border-red-500/40 text-red-400'
+              ? 'bg-[var(--a-panel)] border border-emerald-500/40 text-emerald-400'
+              : 'bg-[var(--a-panel)] border border-red-500/40 text-red-400'
           }`}
         >
           <span>{toast.type === 'success' ? '✔' : '⚠️'}</span>
@@ -216,10 +216,10 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
       {/* Page Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-white/5">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold text-[#F6EFEF] tracking-tight">
+          <h2 className="text-xl sm:text-2xl font-bold text-[var(--a-ink)] tracking-tight">
             Contact & Social Management
           </h2>
-          <p className="text-xs text-[#B09EA1] mt-1">
+          <p className="text-xs text-[var(--a-muted)] mt-1">
             Configure public direct communication channels, section copy, and social media connectivity without code.
           </p>
         </div>
@@ -228,7 +228,7 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
           href="/#contact"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[#D9CACC] hover:text-[#FF2E4D] transition-colors self-start sm:self-auto min-h-[40px]"
+          className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-[var(--a-ink-3)] hover:text-[var(--a-accent-2)] transition-colors self-start sm:self-auto min-h-[40px]"
         >
           <span>Preview Public Section</span>
           <span>↗</span>
@@ -236,14 +236,14 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
       </div>
 
       {/* Module Navigation Tabs */}
-      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[#170D10] border border-white/10 w-fit">
+      <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-[var(--a-panel)] border border-white/10 w-fit">
         <button
           type="button"
           onClick={() => handleTabChange('contact')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono transition-all min-h-[40px] ${
             activeTab === 'contact'
-              ? 'bg-[#E01B3C]/15 text-[#FF2E4D] font-bold border border-[#E01B3C]/30 shadow-md'
-              : 'text-[#B09EA1] hover:text-[#EDE3E4] hover:bg-white/5'
+              ? 'bg-[var(--a-accent)]/15 text-[var(--a-accent-2)] font-bold border border-[var(--a-accent)]/30 shadow-md'
+              : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:bg-white/5'
           }`}
         >
           <span>✉️</span>
@@ -255,13 +255,13 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
           onClick={() => handleTabChange('social')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono transition-all min-h-[40px] ${
             activeTab === 'social'
-              ? 'bg-[#E01B3C]/15 text-[#FF2E4D] font-bold border border-[#E01B3C]/30 shadow-md'
-              : 'text-[#B09EA1] hover:text-[#EDE3E4] hover:bg-white/5'
+              ? 'bg-[var(--a-accent)]/15 text-[var(--a-accent-2)] font-bold border border-[var(--a-accent)]/30 shadow-md'
+              : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:bg-white/5'
           }`}
         >
           <span>🌐</span>
           <span>Social Links</span>
-          <span className="px-1.5 py-0.2 rounded-md bg-white/10 text-[10px] text-[#D9CACC] font-mono">
+          <span className="px-1.5 py-0.2 rounded-md bg-white/10 text-[10px] text-[var(--a-ink-3)] font-mono">
             {activeSocials}/{totalSocials}
           </span>
         </button>
@@ -271,18 +271,18 @@ export const ContactSocialManager: React.FC<ContactSocialManagerProps> = ({
           onClick={() => handleTabChange('messages')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-mono transition-all min-h-[40px] ${
             activeTab === 'messages'
-              ? 'bg-[#E01B3C]/15 text-[#FF2E4D] font-bold border border-[#E01B3C]/30 shadow-md'
-              : 'text-[#B09EA1] hover:text-[#EDE3E4] hover:bg-white/5'
+              ? 'bg-[var(--a-accent)]/15 text-[var(--a-accent-2)] font-bold border border-[var(--a-accent)]/30 shadow-md'
+              : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:bg-white/5'
           }`}
         >
           <span>📥</span>
           <span>Inquiries & Messages</span>
           {initialMessages.filter((m) => !m.read).length > 0 ? (
-            <span className="px-1.5 py-0.5 rounded-md bg-[#E01B3C]/20 text-[10px] text-[#FF2E4D] font-mono font-bold border border-[#E01B3C]/40">
+            <span className="px-1.5 py-0.5 rounded-md bg-[var(--a-accent)]/20 text-[10px] text-[var(--a-accent-2)] font-mono font-bold border border-[var(--a-accent)]/40">
               {initialMessages.filter((m) => !m.read).length} new
             </span>
           ) : (
-            <span className="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] text-[#B09EA1] font-mono">
+            <span className="px-1.5 py-0.5 rounded-md bg-white/10 text-[10px] text-[var(--a-muted)] font-mono">
               {initialMessages.length}
             </span>
           )}

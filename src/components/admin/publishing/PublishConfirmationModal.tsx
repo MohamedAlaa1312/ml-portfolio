@@ -47,25 +47,25 @@ export const PublishConfirmationModal: React.FC<PublishConfirmationModalProps> =
       aria-labelledby="publish-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-md bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5 text-[#F6EFEF]">
+      <div className="relative w-full max-w-md bg-[var(--a-panel)] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5 text-[var(--a-ink)]">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex items-center justify-center text-[#FF2E4D] text-lg shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/30 flex items-center justify-center text-[var(--a-accent-2)] text-lg shrink-0">
             🌐
           </div>
           <div>
-            <h3 id="publish-modal-title" className="text-base font-bold text-[#F6EFEF]">
+            <h3 id="publish-modal-title" className="text-base font-bold text-[var(--a-ink)]">
               {title ? `Publish "${title}"?` : `Publish ${count ? `${count} ` : ''}Draft Changes?`}
             </h3>
-            <span className="text-xs font-mono text-[#B09EA1]">Content Publication Workflow</span>
+            <span className="text-xs font-mono text-[var(--a-muted)]">Content Publication Workflow</span>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-[#D9CACC] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[var(--a-ink-3)] leading-relaxed">
           These changes will immediately become visible to all public visitors on your live portfolio.
           The production cache will be automatically refreshed.
         </p>
 
-        <div className="bg-[#080506] border border-white/5 rounded-xl p-3.5 text-xs font-mono text-[#FF2E4D]/90 flex items-center gap-2">
+        <div className="bg-[var(--a-bg)] border border-white/5 rounded-xl p-3.5 text-xs font-mono text-[var(--a-accent-2)]/90 flex items-center gap-2">
           <span>⚡</span>
           <span>Instant live revalidation of public routes.</span>
         </div>
@@ -88,7 +88,7 @@ export const PublishConfirmationModal: React.FC<PublishConfirmationModalProps> =
             size="sm"
             onClick={onConfirm}
             disabled={loading}
-            className="text-xs font-mono bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold"
+            className="text-xs font-mono bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold"
           >
             {loading ? 'Publishing...' : 'Confirm & Publish'}
           </Button>

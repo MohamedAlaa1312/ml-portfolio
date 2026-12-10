@@ -272,3 +272,50 @@ html[data-mono-mode='light'] {
   background-repeat: repeat-y, no-repeat;
   color: var(--m-ink);
 }
+
+/* ---------------------------------------------------------------------------
+   Admin palette. The console reads these instead of literal hex values, so the
+   whole console follows the active theme: Neon Ember's red by default, the
+   Monochrome palette when that theme is live. Mono light mode flips the --m-*
+   tokens, and these follow because they point at them.
+--------------------------------------------------------------------------- */
+:root {
+  --a-bg: #080506;
+  --a-surface: #0C0507;
+  --a-panel: #170D10;
+  --a-panel-2: #201014;
+  --a-panel-3: #2A0A0D;
+  --a-deep: #140A0C;
+  --a-field: #241216;
+  --a-line: #3A1A1E;
+  --a-accent: #E01B3C;
+  --a-accent-2: #FF2E4D;
+  --a-accent-3: #B01227;
+  --a-ink: #F6EFEF;
+  --a-ink-2: #EDE3E4;
+  --a-ink-3: #D9CACC;
+  --a-ink-warm: #FFD9DE;
+  --a-muted: #B09EA1;
+  --a-muted-2: #A08E92;
+  --a-muted-3: #7A5C61;
+}
+[data-admin-theme='mono'] {
+  --a-bg: var(--m-bg);
+  --a-surface: var(--m-surface-2);
+  --a-panel: #0F1A1A;
+  --a-panel-2: #122121;
+  --a-panel-3: #16292A;
+  --a-deep: var(--m-bg);
+  --a-field: var(--m-field);
+  --a-line: var(--m-line-soft);
+  --a-accent: var(--m-petrol);
+  --a-accent-2: var(--m-acid);
+  --a-accent-3: var(--m-petrol);
+  --a-ink: var(--m-ink);
+  --a-ink-2: var(--m-ink-2);
+  --a-ink-3: var(--m-muted);
+  --a-ink-warm: var(--m-ink-2);
+  --a-muted: var(--m-muted);
+  --a-muted-2: var(--m-muted-2);
+  --a-muted-3: var(--m-faint);
+}

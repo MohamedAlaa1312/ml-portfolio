@@ -382,8 +382,8 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       {/* 1. Title & Slug */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
-            Project Title <span className="text-[#FF2E4D]">*</span>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
+            Project Title <span className="text-[var(--a-accent-2)]">*</span>
           </label>
           <Input
             value={title}
@@ -396,8 +396,8 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
-            URL Slug <span className="text-[#FF2E4D]">*</span>
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
+            URL Slug <span className="text-[var(--a-accent-2)]">*</span>
           </label>
           <Input
             value={slug}
@@ -411,8 +411,8 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
       {/* 2. Short Description */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
-          Short Summary (Shown on Project Card) <span className="text-[#FF2E4D]">*</span>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
+          Short Summary (Shown on Project Card) <span className="text-[var(--a-accent-2)]">*</span>
         </label>
         <Textarea
           value={shortDescription}
@@ -431,7 +431,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
       {/* 3. Full Description / Problem & Approach */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
           Detailed Description (Objective, Approach, Results)
         </label>
         <Textarea
@@ -447,7 +447,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
       {/* 4. Technologies & Tools */}
       <div className="space-y-3">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC]">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)]">
           Technologies & Tools
         </label>
 
@@ -457,7 +457,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
             technologies.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-lg bg-[#E01B3C]/10 text-[#FF2E4D] border border-[#E01B3C]/30"
+                className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-mono rounded-lg bg-[var(--a-accent)]/10 text-[var(--a-accent-2)] border border-[var(--a-accent)]/30"
               >
                 <span>{tech}</span>
                 <button
@@ -471,7 +471,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
               </span>
             ))
           ) : (
-            <span className="text-xs text-[#B09EA1] italic">No technologies added yet.</span>
+            <span className="text-xs text-[var(--a-muted)] italic">No technologies added yet.</span>
           )}
         </div>
 
@@ -496,7 +496,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         {/* Suggested from existing Skills */}
         {availableSkills.length > 0 && (
           <div className="space-y-1.5 pt-1">
-            <span className="text-[11px] text-[#B09EA1]">Quick-select from your Skills:</span>
+            <span className="text-[11px] text-[var(--a-muted)]">Quick-select from your Skills:</span>
             <div className="flex flex-wrap gap-1.5 max-h-24 overflow-y-auto p-1 bg-white/5 rounded-lg border border-white/5">
               {availableSkills
                 .filter((s) => !technologies.includes(s.name))
@@ -506,7 +506,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                     key={skill.id}
                     type="button"
                     onClick={() => addTechnology(skill.name)}
-                    className="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 hover:bg-[#E01B3C]/20 text-[#D9CACC] hover:text-[#FF2E4D] border border-white/10 transition-colors cursor-pointer"
+                    className="px-2 py-0.5 text-[11px] font-mono rounded bg-white/5 hover:bg-[var(--a-accent)]/20 text-[var(--a-ink-3)] hover:text-[var(--a-accent-2)] border border-white/10 transition-colors cursor-pointer"
                   >
                     + {skill.name}
                   </button>
@@ -518,7 +518,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
       {/* 5. Project Media / Thumbnail */}
       <div className="space-y-3">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC]">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)]">
           Cover Image / Thumbnail
         </label>
 
@@ -558,7 +558,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                 variant="outline"
                 size="sm"
                 onClick={() => setIsMediaSelectorOpen(true)}
-                className="border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10 font-mono text-xs"
+                className="border-[var(--a-accent)]/30 text-[var(--a-accent-2)] hover:bg-[var(--a-accent)]/10 font-mono text-xs"
               >
                 📁 Select
               </Button>
@@ -608,14 +608,14 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <div className="flex items-center gap-2">
-              <label className="text-xs font-semibold uppercase tracking-wider text-[#D9CACC]">
+              <label className="text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)]">
                 Project Photo Gallery & Screenshots
               </label>
-              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[#E01B3C]/15 text-[#FF2E4D] border border-[#E01B3C]/30">
+              <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-[var(--a-accent)]/15 text-[var(--a-accent-2)] border border-[var(--a-accent)]/30">
                 {galleryUrls.length} {galleryUrls.length === 1 ? 'photo' : 'photos'}
               </span>
             </div>
-            <p className="text-[11px] text-[#B09EA1] mt-0.5">
+            <p className="text-[11px] text-[var(--a-muted)] mt-0.5">
               Upload multiple screenshots or diagrams. Users will see all of them in the interactive project modal.
             </p>
           </div>
@@ -636,7 +636,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
               variant="outline"
               size="sm"
               onClick={() => setIsGalleryMediaSelectorOpen(true)}
-              className="border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10 font-mono text-xs"
+              className="border-[var(--a-accent)]/30 text-[var(--a-accent-2)] hover:bg-[var(--a-accent)]/10 font-mono text-xs"
             >
               📁 From Media
             </Button>
@@ -703,9 +703,9 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
               return (
                 <div
                   key={url + idx}
-                  className={`group relative rounded-lg overflow-hidden border bg-[#0A0D14] transition-all ${
+                  className={`group relative rounded-lg overflow-hidden border bg-[var(--a-panel)] transition-all ${
                     isCover
-                      ? 'border-[#FF2E4D] ring-2 ring-[#FF2E4D]/20'
+                      ? 'border-[var(--a-accent-2)] ring-2 ring-[var(--a-accent-2)]/20'
                       : 'border-white/10 hover:border-white/20'
                   }`}
                 >
@@ -724,21 +724,21 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                       #{idx + 1}
                     </span>
                     {isCover && (
-                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[#E01B3C] text-[#0C0507] font-bold shadow">
+                      <span className="px-1.5 py-0.5 rounded text-[9px] font-mono bg-[var(--a-accent)] text-[var(--a-surface)] font-bold shadow">
                         COVER
                       </span>
                     )}
                   </div>
 
                   {/* Actions overlay */}
-                  <div className="p-1.5 bg-[#0D1017] border-t border-white/5 flex items-center justify-between text-[10px]">
+                  <div className="p-1.5 bg-[var(--a-panel)] border-t border-white/5 flex items-center justify-between text-[10px]">
                     <div className="flex items-center gap-1">
                       {idx > 0 && (
                         <button
                           type="button"
                           onClick={() => moveGalleryPhoto(idx, 'left')}
                           title="Move left"
-                          className="px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/15 text-[#D9CACC]"
+                          className="px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/15 text-[var(--a-ink-3)]"
                         >
                           ◀
                         </button>
@@ -748,7 +748,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                           type="button"
                           onClick={() => moveGalleryPhoto(idx, 'right')}
                           title="Move right"
-                          className="px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/15 text-[#D9CACC]"
+                          className="px-1.5 py-0.5 rounded bg-white/5 hover:bg-white/15 text-[var(--a-ink-3)]"
                         >
                           ▶
                         </button>
@@ -758,7 +758,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                           type="button"
                           onClick={() => makeCover(url)}
                           title="Set as Cover Thumbnail"
-                          className="px-1.5 py-0.5 rounded bg-[#E01B3C]/10 hover:bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/20"
+                          className="px-1.5 py-0.5 rounded bg-[var(--a-accent)]/10 hover:bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] border border-[var(--a-accent)]/20"
                         >
                           Make Cover
                         </button>
@@ -779,7 +779,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
             })}
           </div>
         ) : (
-          <div className="p-4 border border-dashed border-white/10 rounded-lg text-center font-mono text-xs text-[#A08E92]">
+          <div className="p-4 border border-dashed border-white/10 rounded-lg text-center font-mono text-xs text-[var(--a-muted-2)]">
             No gallery screenshots added yet. Click &quot;Upload Photos&quot; to select one or more images.
           </div>
         )}
@@ -788,7 +788,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       {/* 6. External Links */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             GitHub Repository URL
           </label>
           <Input
@@ -803,7 +803,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             Live Demo / Model Demo URL
           </label>
           <Input
@@ -821,7 +821,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       {/* 7. Status, Featured, Enabled & Display Order */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-white/10">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             Publication Status
           </label>
           <Select
@@ -838,7 +838,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             Display Order
           </label>
           <Input
@@ -862,9 +862,9 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                 setFeatured(e.target.checked);
                 setIsDirty(true);
               }}
-              className="w-4 h-4 rounded border-white/20 bg-black/40 text-[#E01B3C] focus:ring-[#E01B3C]"
+              className="w-4 h-4 rounded border-white/20 bg-black/40 text-[var(--a-accent)] focus:ring-[var(--a-accent)]"
             />
-            <span className="text-xs font-medium text-[#EDE3E4]">Featured Highlight</span>
+            <span className="text-xs font-medium text-[var(--a-ink-2)]">Featured Highlight</span>
           </label>
 
           <label className="flex items-center gap-2 cursor-pointer">
@@ -878,9 +878,9 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
                 if (!val && status === 'published') setStatus('draft');
                 setIsDirty(true);
               }}
-              className="w-4 h-4 rounded border-white/20 bg-black/40 text-[#E01B3C] focus:ring-[#E01B3C]"
+              className="w-4 h-4 rounded border-white/20 bg-black/40 text-[var(--a-accent)] focus:ring-[var(--a-accent)]"
             />
-            <span className="text-xs font-medium text-[#EDE3E4]">Enabled (Visible Publicly)</span>
+            <span className="text-xs font-medium text-[var(--a-ink-2)]">Enabled (Visible Publicly)</span>
           </label>
         </div>
       </div>
@@ -889,7 +889,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       <div className="flex items-center justify-between pt-4 border-t border-white/10">
         <div>
           {isDirty && (
-            <span className="text-xs text-[#FF2E4D]/90 font-mono">
+            <span className="text-xs text-[var(--a-accent-2)]/90 font-mono">
               ● Unsaved changes
             </span>
           )}

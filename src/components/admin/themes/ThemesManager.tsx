@@ -266,7 +266,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               ? 'bg-emerald-500/10 border border-emerald-500/30 text-emerald-300'
               : feedback.type === 'error'
               ? 'bg-rose-500/10 border border-rose-500/30 text-rose-300'
-              : 'bg-[#E01B3C]/10 border border-[#E01B3C]/30 text-[#FF2E4D]'
+              : 'bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/30 text-[var(--a-accent-2)]'
           }`}
         >
           <div className="flex items-center gap-2">
@@ -291,9 +291,9 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
       {/* --------------------------------------------------------------------- */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
         {/* Active Public Theme Summary Card */}
-        <div className="p-5 rounded-2xl bg-[#170D10] border border-white/10 space-y-3">
+        <div className="p-5 rounded-2xl bg-[var(--a-panel)] border border-white/10 space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[#B09EA1] uppercase tracking-wider text-[11px]">
+            <span className="text-[var(--a-muted)] uppercase tracking-wider text-[11px]">
               Current Public Theme
             </span>
             <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-bold tracking-widest uppercase">
@@ -301,23 +301,23 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
             </span>
           </div>
           <div className="space-y-1">
-            <h3 className="text-lg font-bold text-[#F6EFEF] flex items-center gap-2 font-sans">
+            <h3 className="text-lg font-bold text-[var(--a-ink)] flex items-center gap-2 font-sans">
               <span>{activeTheme.name}</span>
-              <span className="text-xs font-mono text-[#B09EA1] font-normal">
+              <span className="text-xs font-mono text-[var(--a-muted)] font-normal">
                 v{activeTheme.version}
               </span>
             </h3>
-            <p className="text-[#B09EA1] text-xs leading-relaxed font-sans line-clamp-2">
+            <p className="text-[var(--a-muted)] text-xs leading-relaxed font-sans line-clamp-2">
               {activeTheme.description}
             </p>
           </div>
-          <div className="pt-2 flex items-center gap-3 text-[11px] text-[#B09EA1]">
-            <span>ID: <code className="text-[#FF2E4D]">{activeTheme.id}</code></span>
+          <div className="pt-2 flex items-center gap-3 text-[11px] text-[var(--a-muted)]">
+            <span>ID: <code className="text-[var(--a-accent-2)]">{activeTheme.id}</code></span>
             <span>•</span>
             <button
               type="button"
               onClick={() => handlePreview(activeTheme.id)}
-              className="text-[#FF2E4D] hover:text-[#FF2E4D] underline underline-offset-2 cursor-pointer flex items-center gap-1"
+              className="text-[var(--a-accent-2)] hover:text-[var(--a-accent-2)] underline underline-offset-2 cursor-pointer flex items-center gap-1"
             >
               <span>Preview Live State</span>
               <span>↗</span>
@@ -329,20 +329,20 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
         <div
           className={`p-5 rounded-2xl border space-y-3 transition-colors ${
             draftTheme
-              ? 'bg-[#E01B3C]/10 border-[#E01B3C]/40'
-              : 'bg-[#170D10] border-white/10'
+              ? 'bg-[var(--a-accent)]/10 border-[var(--a-accent)]/40'
+              : 'bg-[var(--a-panel)] border-white/10'
           }`}
         >
           <div className="flex items-center justify-between">
-            <span className="text-[#B09EA1] uppercase tracking-wider text-[11px]">
+            <span className="text-[var(--a-muted)] uppercase tracking-wider text-[11px]">
               Staged Draft Theme
             </span>
             {draftTheme ? (
-              <span className="px-2 py-0.5 rounded-full bg-[#E01B3C]/30 text-[#FFD9DE] border border-[#E01B3C]/60 text-[10px] font-bold tracking-widest uppercase animate-pulse">
+              <span className="px-2 py-0.5 rounded-full bg-[var(--a-accent)]/30 text-[var(--a-ink-warm)] border border-[var(--a-accent)]/60 text-[10px] font-bold tracking-widest uppercase animate-pulse">
                 UNPUBLISHED DRAFT
               </span>
             ) : (
-              <span className="px-2 py-0.5 rounded-full bg-white/5 text-[#B09EA1] text-[10px]">
+              <span className="px-2 py-0.5 rounded-full bg-white/5 text-[var(--a-muted)] text-[10px]">
                 NO DRAFT STAGED
               </span>
             )}
@@ -351,15 +351,15 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
           {draftTheme ? (
             <>
               <div className="space-y-1">
-                <h3 className="text-lg font-bold text-[#FF2E4D] flex items-center gap-2 font-sans">
+                <h3 className="text-lg font-bold text-[var(--a-accent-2)] flex items-center gap-2 font-sans">
                   <span>{draftThemeMeta?.name || draftTheme.title}</span>
                   {draftThemeMeta && (
-                    <span className="text-xs font-mono text-[#FF2E4D]/80 font-normal">
+                    <span className="text-xs font-mono text-[var(--a-accent-2)]/80 font-normal">
                       v{draftThemeMeta.version}
                     </span>
                   )}
                 </h3>
-                <p className="text-[#D9CACC] text-xs leading-relaxed font-sans line-clamp-2">
+                <p className="text-[var(--a-ink-3)] text-xs leading-relaxed font-sans line-clamp-2">
                   Staged for review in Admin Preview. Public visitors continue seeing{' '}
                   <strong className="text-white">{activeTheme.name}</strong> until published.
                 </p>
@@ -372,7 +372,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                   size="sm"
                   onClick={() => handleOpenPublishModal(draftTheme.themeId)}
                   disabled={loading}
-                  className="bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold text-xs"
+                  className="bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold text-xs"
                 >
                   Publish Theme
                 </Button>
@@ -381,7 +381,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                   variant="outline"
                   size="sm"
                   onClick={() => handlePreview(draftTheme.themeId)}
-                  className="text-xs border-[#E01B3C]/30 text-[#FF2E4D] hover:text-white"
+                  className="text-xs border-[var(--a-accent)]/30 text-[var(--a-accent-2)] hover:text-white"
                 >
                   Preview Draft ↗
                 </Button>
@@ -398,12 +398,12 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               </div>
             </>
           ) : (
-            <div className="space-y-2 pt-1 text-[#B09EA1] text-xs font-sans">
+            <div className="space-y-2 pt-1 text-[var(--a-muted)] text-xs font-sans">
               <p>
                 No theme draft is currently staged. Select any registered theme below to test in
                 Preview before making it active for public visitors.
               </p>
-              <p className="text-[11px] font-mono text-[#A08E92]">
+              <p className="text-[11px] font-mono text-[var(--a-muted-2)]">
                 Workflow: Select Theme → Save Draft → Preview → Publish
               </p>
             </div>
@@ -415,14 +415,14 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
       {/* UNSAVED SELECTION PROMPT BANNER */}
       {/* --------------------------------------------------------------------- */}
       {hasUnsavedSelection && selectedThemeId && (
-        <div className="p-4 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono animate-in fade-in duration-150">
+        <div className="p-4 rounded-xl bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs font-mono animate-in fade-in duration-150">
           <div className="flex items-center gap-3">
             <span className="text-xl">💡</span>
             <div>
-              <span className="font-bold text-[#FF2E4D] block">
+              <span className="font-bold text-[var(--a-accent-2)] block">
                 Unsaved Theme Selection: {getThemeById(selectedThemeId)?.name || selectedThemeId}
               </span>
-              <span className="text-[#B09EA1] text-[11px]">
+              <span className="text-[var(--a-muted)] text-[11px]">
                 Click &ldquo;Save as Draft&rdquo; to stage this theme for preview without affecting public visitors.
               </span>
             </div>
@@ -434,7 +434,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={() => handleSaveDraft(selectedThemeId)}
               disabled={loading}
-              className="bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold text-xs"
+              className="bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold text-xs"
             >
               {loading ? 'Saving...' : 'Save as Draft'}
             </Button>
@@ -443,7 +443,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               variant="outline"
               size="sm"
               onClick={() => setSelectedThemeId(null)}
-              className="text-xs border-white/20 text-[#D9CACC]"
+              className="text-xs border-white/20 text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>
@@ -456,13 +456,13 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
       {/* --------------------------------------------------------------------- */}
       <div className="space-y-4">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-[#F6EFEF] font-mono flex items-center gap-2">
+          <h2 className="text-base font-bold text-[var(--a-ink)] font-mono flex items-center gap-2">
             <span>Available Themes in Registry</span>
-            <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-[#B09EA1] font-normal">
+            <span className="text-xs px-2 py-0.5 rounded bg-white/5 text-[var(--a-muted)] font-normal">
               {availableThemes.length} Registered
             </span>
           </h2>
-          <span className="text-xs font-mono text-[#B09EA1] hidden sm:inline">
+          <span className="text-xs font-mono text-[var(--a-muted)] hidden sm:inline">
             Source of Truth: ThemeRegistry
           </span>
         </div>
@@ -472,11 +472,11 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
             const isActive = theme.id === activeTheme.id;
             const isDraft = draftTheme?.themeId === theme.id;
             const isSelected = selectedThemeId === theme.id;
-            const accentColor = theme.previewMetadata?.accentColorPreview || '#E01B3C';
+            const accentColor = theme.previewMetadata?.accentColorPreview || 'var(--a-accent)';
 
             let cardBorder = 'border-white/10 hover:border-white/25';
             let badgeComponent = (
-              <span className="px-2 py-0.5 rounded bg-white/5 text-[#B09EA1] text-[10px] font-mono uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded bg-white/5 text-[var(--a-muted)] text-[10px] font-mono uppercase tracking-wider">
                 AVAILABLE
               </span>
             );
@@ -496,16 +496,16 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                 </span>
               );
             } else if (isDraft) {
-              cardBorder = 'border-[#E01B3C]/60 bg-[#2A0A0D]/10 shadow-lg shadow-[#2A0A0D]/20';
+              cardBorder = 'border-[var(--a-accent)]/60 bg-[var(--a-panel-3)]/10 shadow-lg shadow-[var(--a-panel-3)]/20';
               badgeComponent = (
-                <span className="px-2 py-0.5 rounded bg-[#E01B3C]/30 text-[#FFD9DE] border border-[#E01B3C]/60 text-[10px] font-mono uppercase tracking-wider font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--a-accent)]/30 text-[var(--a-ink-warm)] border border-[var(--a-accent)]/60 text-[10px] font-mono uppercase tracking-wider font-bold">
                   STAGED DRAFT
                 </span>
               );
             } else if (isSelected) {
-              cardBorder = 'border-[#E01B3C]/60 bg-[#2A0A0D]/10';
+              cardBorder = 'border-[var(--a-accent)]/60 bg-[var(--a-panel-3)]/10';
               badgeComponent = (
-                <span className="px-2 py-0.5 rounded bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/40 text-[10px] font-mono uppercase tracking-wider font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] border border-[var(--a-accent)]/40 text-[10px] font-mono uppercase tracking-wider font-bold">
                   SELECTED
                 </span>
               );
@@ -514,7 +514,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
             return (
               <div
                 key={theme.id}
-                className={`rounded-2xl bg-[#170D10] border p-6 flex flex-col justify-between transition-all duration-200 group ${cardBorder}`}
+                className={`rounded-2xl bg-[var(--a-panel)] border p-6 flex flex-col justify-between transition-all duration-200 group ${cardBorder}`}
               >
                 {/* Header Strip & Theme Identification */}
                 <div className="space-y-4">
@@ -530,10 +530,10 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                         </span>
                       </div>
                       <div>
-                        <span className="text-[10px] font-mono uppercase tracking-wider text-[#B09EA1] block">
+                        <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--a-muted)] block">
                           {theme.previewMetadata?.aestheticCategory || 'Technical'}
                         </span>
-                        <span className="text-xs font-mono text-[#D9CACC]">
+                        <span className="text-xs font-mono text-[var(--a-ink-3)]">
                           v{theme.version}
                         </span>
                       </div>
@@ -544,19 +544,19 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
 
                   {/* Title & Description */}
                   <div className="space-y-1.5">
-                    <h3 className="text-lg font-bold text-[#F6EFEF] group-hover:text-white transition-colors">
+                    <h3 className="text-lg font-bold text-[var(--a-ink)] group-hover:text-white transition-colors">
                       {theme.name}
                     </h3>
-                    <p className="text-xs text-[#B09EA1] leading-relaxed min-h-[3rem] line-clamp-3">
+                    <p className="text-xs text-[var(--a-muted)] leading-relaxed min-h-[3rem] line-clamp-3">
                       {theme.description}
                     </p>
                   </div>
 
                   {/* Metadata Chips / Technical Tokens */}
                   <div className="pt-2 border-t border-white/5 space-y-2 text-[11px] font-mono">
-                    <div className="flex items-center justify-between text-[#B09EA1]">
+                    <div className="flex items-center justify-between text-[var(--a-muted)]">
                       <span>ID</span>
-                      <code className="text-[#EDE3E4]">{theme.id}</code>
+                      <code className="text-[var(--a-ink-2)]">{theme.id}</code>
                     </div>
 
                     {theme.previewMetadata?.tags && theme.previewMetadata.tags.length > 0 && (
@@ -564,7 +564,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                         {theme.previewMetadata.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="px-1.5 py-0.5 rounded bg-white/5 text-[#B09EA1] text-[10px]"
+                            className="px-1.5 py-0.5 rounded bg-white/5 text-[var(--a-muted)] text-[10px]"
                           >
                             {tag}
                           </span>
@@ -574,7 +574,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
 
                     {/* Validation Contract Badge */}
                     <div className="pt-2 flex items-center justify-between text-[10px]">
-                      <span className="text-[#A08E92]">Contract:</span>
+                      <span className="text-[var(--a-muted-2)]">Contract:</span>
                       {theme.isValid ? (
                         <span className="text-emerald-400 font-semibold flex items-center gap-1">
                           <span>✓</span>
@@ -608,7 +608,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                     variant="outline"
                     size="sm"
                     onClick={() => handlePreview(theme.id)}
-                    className="text-xs text-[#D9CACC] hover:text-white border-white/15"
+                    className="text-xs text-[var(--a-ink-3)] hover:text-white border-white/15"
                     aria-label={`Preview ${theme.name}`}
                   >
                     Preview ↗
@@ -633,7 +633,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                         size="sm"
                         onClick={() => handleOpenPublishModal(theme.id)}
                         disabled={loading}
-                        className="text-xs bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold"
+                        className="text-xs bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold"
                         aria-label={`Publish ${theme.name}`}
                       >
                         Publish
@@ -689,8 +689,8 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
         title="Publish Theme?"
         description="Activate new visual theme for the public portfolio."
       >
-        <div className="space-y-4 text-xs font-mono text-[#D9CACC]">
-          <p className="leading-relaxed font-sans text-sm text-[#EDE3E4]">
+        <div className="space-y-4 text-xs font-mono text-[var(--a-ink-3)]">
+          <p className="leading-relaxed font-sans text-sm text-[var(--a-ink-2)]">
             Are you sure you want to activate{' '}
             <strong className="text-white">
               {targetPublishThemeMeta?.name || targetPublishThemeId}
@@ -698,7 +698,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
             as the live public theme?
           </p>
 
-          <div className="p-3.5 rounded-xl bg-[#E01B3C]/10 border border-[#E01B3C]/20 text-[#FFD9DE] space-y-1">
+          <div className="p-3.5 rounded-xl bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 text-[var(--a-ink-warm)] space-y-1">
             <span className="font-bold block text-[11px] uppercase tracking-wider">
               Presentation Only
             </span>
@@ -716,7 +716,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={() => setPublishModalOpen(false)}
               disabled={loading}
-              className="text-xs border-white/20 text-[#D9CACC]"
+              className="text-xs border-white/20 text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>
@@ -726,7 +726,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={handleConfirmPublish}
               disabled={loading}
-              className="text-xs bg-[#E01B3C] hover:bg-[#FF2E4D] text-black font-bold"
+              className="text-xs bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-black font-bold"
             >
               {loading ? 'Activating...' : 'Confirm & Publish'}
             </Button>
@@ -743,17 +743,17 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
         title="Discard Draft Theme?"
         description="Remove unpublished theme selection."
       >
-        <div className="space-y-4 text-xs font-mono text-[#D9CACC]">
-          <p className="leading-relaxed font-sans text-sm text-[#EDE3E4]">
+        <div className="space-y-4 text-xs font-mono text-[var(--a-ink-3)]">
+          <p className="leading-relaxed font-sans text-sm text-[var(--a-ink-2)]">
             Are you sure you want to discard the unpublished theme selection for{' '}
             <strong className="text-white">
               {draftThemeMeta?.name || draftTheme?.title}
             </strong>?
           </p>
 
-          <p className="text-[11px] text-[#B09EA1] leading-relaxed">
+          <p className="text-[11px] text-[var(--a-muted)] leading-relaxed">
             The public portfolio will remain on the currently published theme (
-            <strong className="text-[#EDE3E4]">{activeTheme.name}</strong>).
+            <strong className="text-[var(--a-ink-2)]">{activeTheme.name}</strong>).
           </p>
 
           <div className="pt-4 flex items-center justify-end gap-3">
@@ -763,7 +763,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={() => setDiscardModalOpen(false)}
               disabled={loading}
-              className="text-xs border-white/20 text-[#D9CACC]"
+              className="text-xs border-white/20 text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>

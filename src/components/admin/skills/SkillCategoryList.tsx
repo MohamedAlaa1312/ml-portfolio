@@ -41,7 +41,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
 
   if (categories.length === 0) {
     return (
-      <div className="text-center py-8 text-[#B09EA1] border border-dashed border-white/10 rounded-xl">
+      <div className="text-center py-8 text-[var(--a-muted)] border border-dashed border-white/10 rounded-xl">
         No categories found. Create your first category above.
       </div>
     );
@@ -56,7 +56,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
           <Card
             key={category.id}
             variant="standard"
-            className="bg-[#170D10] border-white/10 hover:border-white/20 transition-colors"
+            className="bg-[var(--a-panel)] border-white/10 hover:border-white/20 transition-colors"
           >
             <CardContent className="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               {/* Category Info */}
@@ -66,7 +66,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <h4 className="font-semibold text-[#F6EFEF] text-sm md:text-base truncate">
+                    <h4 className="font-semibold text-[var(--a-ink)] text-sm md:text-base truncate">
                       {category.name}
                     </h4>
                     {category.enabled ? (
@@ -83,7 +83,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
                     </Badge>
                   </div>
                   {category.description && (
-                    <p className="text-xs text-[#B09EA1] mt-0.5 truncate max-w-md">
+                    <p className="text-xs text-[var(--a-muted)] mt-0.5 truncate max-w-md">
                       {category.description}
                     </p>
                   )}
@@ -99,7 +99,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
                     onClick={() => handleMove(index, 'up')}
                     disabled={index === 0 || isReordering}
                     aria-label={`Move ${category.name} up`}
-                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-xs"
+                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--a-ink-3)] transition-colors cursor-pointer text-xs"
                     title="Move Up"
                   >
                     ▲
@@ -110,7 +110,7 @@ export const SkillCategoryList: React.FC<SkillCategoryListProps> = ({
                     onClick={() => handleMove(index, 'down')}
                     disabled={index === sorted.length - 1 || isReordering}
                     aria-label={`Move ${category.name} down`}
-                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[#D9CACC] transition-colors cursor-pointer text-xs"
+                    className="p-1.5 px-2 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-transparent text-[var(--a-ink-3)] transition-colors cursor-pointer text-xs"
                     title="Move Down"
                   >
                     ▼

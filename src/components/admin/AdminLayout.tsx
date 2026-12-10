@@ -32,7 +32,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   }, [mobileMenuOpen]);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-[#080506] text-[#F6EFEF] flex flex-col font-sans selection:bg-[#E01B3C]/30 selection:text-[#FFD9DE]">
+    <div className="min-h-screen w-full overflow-x-hidden bg-[var(--a-bg)] text-[var(--a-ink)] flex flex-col font-sans selection:bg-[var(--a-accent)]/30 selection:text-[var(--a-ink-warm)]">
       <AdminMotion />
       {/* Desktop Sidebar (Fixed Left) */}
       <div className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-50 lg:flex lg:w-64 lg:flex-col">
@@ -50,7 +50,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
           />
 
           {/* Drawer Panel */}
-          <div className="fixed inset-y-0 left-0 w-64 max-w-full bg-[#0C0507] shadow-2xl flex flex-col z-50 animate-in slide-in-from-left duration-200">
+          <div className="fixed inset-y-0 left-0 w-64 max-w-full bg-[var(--a-surface)] shadow-2xl flex flex-col z-50 animate-in slide-in-from-left duration-200">
             <AdminSidebar onItemClick={() => setMobileMenuOpen(false)} />
           </div>
         </div>

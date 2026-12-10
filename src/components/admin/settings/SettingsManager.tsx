@@ -157,9 +157,9 @@ export const SettingsManager: React.FC<SettingsManagerProps> = ({ initialSetting
       <SettingsSummary settings={settings} />
 
       {/* 2. Main Content Card with Navigation Tabs */}
-      <div className="bg-[#170D10] border border-white/10 rounded-2xl overflow-hidden">
+      <div className="bg-[var(--a-panel)] border border-white/10 rounded-2xl overflow-hidden">
         {/* Navigation Tabs Header */}
-        <div className="flex items-center justify-between border-b border-white/10 px-6 pt-4 bg-[#080506]/50 overflow-x-auto">
+        <div className="flex items-center justify-between border-b border-white/10 px-6 pt-4 bg-[var(--a-bg)]/50 overflow-x-auto">
           <div className="flex items-center gap-1 sm:gap-2">
             {[
               { id: 'general', label: 'General', icon: '🌐' },
@@ -175,8 +175,8 @@ export const SettingsManager: React.FC<SettingsManagerProps> = ({ initialSetting
                   onClick={() => setActiveTab(tab.id as SettingsTab)}
                   className={`flex items-center gap-2 px-4 py-3 text-xs font-mono font-bold border-b-2 transition-all duration-200 whitespace-nowrap ${
                     isActive
-                      ? 'border-[#FF2E4D] text-[#FF2E4D] bg-[#E01B3C]/5'
-                      : 'border-transparent text-[#B09EA1] hover:text-[#EDE3E4] hover:border-white/10'
+                      ? 'border-[var(--a-accent-2)] text-[var(--a-accent-2)] bg-[var(--a-accent)]/5'
+                      : 'border-transparent text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:border-white/10'
                   }`}
                 >
                   <span>{tab.icon}</span>
@@ -188,7 +188,7 @@ export const SettingsManager: React.FC<SettingsManagerProps> = ({ initialSetting
 
           {/* Unsaved changes badge */}
           {hasUnsavedChanges && (
-            <span className="text-[11px] font-mono text-[#FF2E4D] font-semibold hidden md:inline-block animate-pulse">
+            <span className="text-[11px] font-mono text-[var(--a-accent-2)] font-semibold hidden md:inline-block animate-pulse">
               ● Unsaved Changes
             </span>
           )}
@@ -222,12 +222,12 @@ export const SettingsManager: React.FC<SettingsManagerProps> = ({ initialSetting
         </div>
 
         {/* Action Toolbar Footer */}
-        <div className="p-5 sm:p-6 border-t border-white/10 bg-[#080506]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#B09EA1]">
+        <div className="p-5 sm:p-6 border-t border-white/10 bg-[var(--a-bg)]/40 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2 text-xs font-mono text-[var(--a-muted)]">
             <Link
               href="/admin/preview"
               target="_blank"
-              className="text-[#FF2E4D] hover:underline flex items-center gap-1"
+              className="text-[var(--a-accent-2)] hover:underline flex items-center gap-1"
             >
               <span>👁️</span> Open Preview Mode ↗
             </Link>

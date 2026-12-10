@@ -132,17 +132,17 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[85vh] bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F6EFEF]"
+        className="relative w-full max-w-4xl max-h-[85vh] bg-[var(--a-panel)] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[var(--a-ink)]"
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080506]/60">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[var(--a-bg)]/60">
           <div className="flex items-center gap-3">
             <span className="text-xl">📁</span>
             <div>
-              <h3 id="media-selector-title" className="text-base font-bold text-[#F6EFEF]">
+              <h3 id="media-selector-title" className="text-base font-bold text-[var(--a-ink)]">
                 {title}
               </h3>
-              <p className="text-xs font-mono text-[#B09EA1]">
+              <p className="text-xs font-mono text-[var(--a-muted)]">
                 Select an existing asset from the library or upload a new file
               </p>
             </div>
@@ -151,22 +151,22 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-[#B09EA1] hover:text-[#F6EFEF] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
+            className="text-[var(--a-muted)] hover:text-[var(--a-ink)] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
           >
             ✕
           </button>
         </div>
 
         {/* Tab Controls */}
-        <div className="flex items-center justify-between px-6 py-3 border-b border-white/5 bg-[#080506]/30">
+        <div className="flex items-center justify-between px-6 py-3 border-b border-white/5 bg-[var(--a-bg)]/30">
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setActiveTab('library')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                 activeTab === 'library'
-                  ? 'bg-[#E01B3C]/20 text-[#FF2E4D] font-bold border border-[#E01B3C]/30'
-                  : 'text-[#B09EA1] hover:text-[#EDE3E4] hover:bg-white/5'
+                  ? 'bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] font-bold border border-[var(--a-accent)]/30'
+                  : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:bg-white/5'
               }`}
             >
               Browse Library ({filteredMedia.length})
@@ -176,8 +176,8 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
               onClick={() => setActiveTab('upload')}
               className={`px-3 py-1.5 rounded-lg text-xs font-mono transition-colors ${
                 activeTab === 'upload'
-                  ? 'bg-[#E01B3C]/20 text-[#FF2E4D] font-bold border border-[#E01B3C]/30'
-                  : 'text-[#B09EA1] hover:text-[#EDE3E4] hover:bg-white/5'
+                  ? 'bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] font-bold border border-[var(--a-accent)]/30'
+                  : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] hover:bg-white/5'
               }`}
             >
               + Upload New
@@ -191,13 +191,13 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search assets..."
-                className="bg-[#080506] border border-white/10 rounded-lg px-3 py-1 text-xs text-[#EDE3E4] placeholder:text-[#7A5C61] focus-ring w-48 font-mono"
+                className="bg-[var(--a-bg)] border border-white/10 rounded-lg px-3 py-1 text-xs text-[var(--a-ink-2)] placeholder:text-[var(--a-muted-3)] focus-ring w-48 font-mono"
               />
               <select
                 value={typeFilter}
                 onChange={(e) => setTypeFilter(e.target.value as any)}
                 aria-label="Filter media by type"
-                className="bg-[#080506] border border-white/10 rounded-lg px-2 py-1 text-xs text-[#EDE3E4] focus-ring font-mono"
+                className="bg-[var(--a-bg)] border border-white/10 rounded-lg px-2 py-1 text-xs text-[var(--a-ink-2)] focus-ring font-mono"
               >
                 <option value="all">All Types</option>
                 <option value="image">Images</option>
@@ -211,12 +211,12 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 min-h-[320px]">
           {activeTab === 'library' ? (
             isLoading ? (
-              <div className="flex flex-col items-center justify-center h-64 text-[#B09EA1] space-y-2">
+              <div className="flex flex-col items-center justify-center h-64 text-[var(--a-muted)] space-y-2">
                 <span className="text-2xl animate-spin">⏳</span>
                 <span className="text-xs font-mono">Loading media library...</span>
               </div>
             ) : filteredMedia.length === 0 ? (
-              <div className="flex flex-col items-center justify-center h-64 text-[#B09EA1] space-y-3">
+              <div className="flex flex-col items-center justify-center h-64 text-[var(--a-muted)] space-y-3">
                 <span className="text-4xl">🔍</span>
                 <p className="text-sm font-semibold">No media matching your filters</p>
                 <Button
@@ -237,10 +237,10 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
                     <div
                       key={m.id}
                       onClick={() => setSelectedItem(m)}
-                      className={`group relative rounded-xl border overflow-hidden cursor-pointer transition-all duration-200 bg-[#080506] ${
+                      className={`group relative rounded-xl border overflow-hidden cursor-pointer transition-all duration-200 bg-[var(--a-bg)] ${
                         isSelected
-                          ? 'border-[#E01B3C] ring-2 ring-[#E01B3C]/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]'
-                          : 'border-white/10 hover:border-[#E01B3C]/40'
+                          ? 'border-[var(--a-accent)] ring-2 ring-[var(--a-accent)]/50 shadow-[0_0_15px_rgba(245,158,11,0.2)]'
+                          : 'border-white/10 hover:border-[var(--a-accent)]/40'
                       }`}
                     >
                       <div className="aspect-video w-full bg-black/40 flex items-center justify-center overflow-hidden">
@@ -255,16 +255,16 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
                           <span className="text-3xl">📄</span>
                         )}
                         {isSelected && (
-                          <div className="absolute top-2 right-2 bg-[#E01B3C] text-black font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shadow">
+                          <div className="absolute top-2 right-2 bg-[var(--a-accent)] text-black font-bold w-6 h-6 rounded-full flex items-center justify-center text-xs shadow">
                             ✓
                           </div>
                         )}
                       </div>
                       <div className="p-2.5">
-                        <p className="text-xs font-semibold text-[#EDE3E4] truncate group-hover:text-[#FF2E4D]">
+                        <p className="text-xs font-semibold text-[var(--a-ink-2)] truncate group-hover:text-[var(--a-accent-2)]">
                           {m.title || m.file_name}
                         </p>
-                        <p className="text-[10px] font-mono text-[#B09EA1] truncate mt-0.5">
+                        <p className="text-[10px] font-mono text-[var(--a-muted)] truncate mt-0.5">
                           {(m.file_size / 1024).toFixed(0)} KB • {m.mime_type.split('/')[1]?.toUpperCase()}
                         </p>
                       </div>
@@ -277,7 +277,7 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
             /* Upload Tab */
             <div className="flex flex-col items-center justify-center p-8 space-y-4 max-w-md mx-auto">
               <div
-                className="w-full border-2 border-dashed border-white/20 rounded-2xl p-8 text-center hover:border-[#E01B3C]/50 hover:bg-[#E01B3C]/5 transition-all cursor-pointer flex flex-col items-center justify-center gap-3"
+                className="w-full border-2 border-dashed border-white/20 rounded-2xl p-8 text-center hover:border-[var(--a-accent)]/50 hover:bg-[var(--a-accent)]/5 transition-all cursor-pointer flex flex-col items-center justify-center gap-3"
                 onClick={() => document.getElementById('selector-file-upload')?.click()}
               >
                 <input
@@ -291,16 +291,16 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
                   }}
                 />
                 <span className="text-5xl">📤</span>
-                <p className="text-sm font-semibold text-[#EDE3E4]">
+                <p className="text-sm font-semibold text-[var(--a-ink-2)]">
                   Click to select file or drag here
                 </p>
-                <p className="text-xs font-mono text-[#B09EA1]">
+                <p className="text-xs font-mono text-[var(--a-muted)]">
                   Images (up to 5MB) • Documents (up to 10MB)
                 </p>
               </div>
 
               {isUploading && (
-                <div className="flex items-center gap-2 text-xs font-mono text-[#FF2E4D]">
+                <div className="flex items-center gap-2 text-xs font-mono text-[var(--a-accent-2)]">
                   <span className="animate-spin">⏳</span> Uploading and registering asset...
                 </div>
               )}
@@ -315,10 +315,10 @@ export const MediaSelectorModal: React.FC<MediaSelectorModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[#080506]/60">
-          <div className="text-xs font-mono text-[#B09EA1] truncate max-w-sm">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[var(--a-bg)]/60">
+          <div className="text-xs font-mono text-[var(--a-muted)] truncate max-w-sm">
             {selectedItem ? (
-              <span className="text-[#FF2E4D] font-semibold">
+              <span className="text-[var(--a-accent-2)] font-semibold">
                 Selected: {selectedItem.title || selectedItem.file_name}
               </span>
             ) : (

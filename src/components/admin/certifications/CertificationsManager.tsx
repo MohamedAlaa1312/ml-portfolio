@@ -232,7 +232,7 @@ export const CertificationsManager: React.FC<CertificationsManagerProps> = ({
           <button
             type="button"
             onClick={() => setFeedback(null)}
-            className="text-[#B09EA1] hover:text-white ml-4 text-sm leading-none"
+            className="text-[var(--a-muted)] hover:text-white ml-4 text-sm leading-none"
           >
             ✕
           </button>
@@ -242,10 +242,10 @@ export const CertificationsManager: React.FC<CertificationsManagerProps> = ({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-[#F6EFEF] font-sans tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-bold text-[var(--a-ink)] font-sans tracking-tight">
             Certifications
           </h1>
-          <p className="text-xs sm:text-sm text-[#B09EA1] mt-1 max-w-2xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--a-muted)] mt-1 max-w-2xl leading-relaxed">
             Manage the industry credentials, verified specializations, and professional certificates displayed in your public portfolio.
           </p>
 
@@ -270,7 +270,7 @@ export const CertificationsManager: React.FC<CertificationsManagerProps> = ({
             setEditingCert(null);
             setIsFormOpen(true);
           }}
-          className="bg-[#E01B3C] hover:bg-[#FF2E4D] text-[#0C0507] font-bold self-start sm:self-center shrink-0 cursor-pointer shadow-lg shadow-[#E01B3C]/10"
+          className="bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-[var(--a-surface)] font-bold self-start sm:self-center shrink-0 cursor-pointer shadow-lg shadow-[var(--a-accent)]/10"
         >
           + Add Certification
         </Button>
@@ -341,8 +341,8 @@ export const CertificationsManager: React.FC<CertificationsManagerProps> = ({
         className="max-w-md"
       >
         <div className="space-y-4">
-          <h3 className="text-lg font-bold text-[#F6EFEF]">Delete Certification</h3>
-          <p className="text-sm text-[#D9CACC]">
+          <h3 className="text-lg font-bold text-[var(--a-ink)]">Delete Certification</h3>
+          <p className="text-sm text-[var(--a-ink-3)]">
             Are you sure you want to delete <span className="font-semibold text-white">&quot;{deletingCert?.title}&quot;</span>?
           </p>
           <p className="text-xs text-red-400 bg-red-500/10 border border-red-500/20 p-3 rounded-lg leading-relaxed">

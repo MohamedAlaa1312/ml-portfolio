@@ -88,17 +88,17 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-4xl max-h-[90vh] bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[#F6EFEF]"
+        className="relative w-full max-w-4xl max-h-[90vh] bg-[var(--a-panel)] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-[var(--a-ink)]"
       >
         {/* 1. Modal Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[#080506]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-white/10 bg-[var(--a-bg)]/50">
           <div className="flex items-center gap-3">
             <span className="text-xl">{isImage ? '🖼️' : '📄'}</span>
             <div>
-              <h3 id="media-details-title" className="text-base font-bold text-[#F6EFEF]">
+              <h3 id="media-details-title" className="text-base font-bold text-[var(--a-ink)]">
                 Media Asset Details
               </h3>
-              <p className="text-xs font-mono text-[#B09EA1] truncate max-w-md">
+              <p className="text-xs font-mono text-[var(--a-muted)] truncate max-w-md">
                 {media.file_name}
               </p>
             </div>
@@ -107,7 +107,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close dialog"
-            className="text-[#B09EA1] hover:text-[#F6EFEF] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
+            className="text-[var(--a-muted)] hover:text-[var(--a-ink)] p-2 rounded-lg hover:bg-white/5 transition-colors focus-ring"
           >
             ✕
           </button>
@@ -117,7 +117,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
         <div className="flex-1 overflow-y-auto p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
           {/* Left Column (col-5): Visual Preview & Technical Specs */}
           <div className="md:col-span-5 space-y-4">
-            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[#080506] border border-white/10 flex items-center justify-center group">
+            <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-[var(--a-bg)] border border-white/10 flex items-center justify-center group">
               {isImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -128,14 +128,14 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
               ) : (
                 <div className="flex flex-col items-center justify-center gap-3 p-6 text-center">
                   <span className="text-5xl">📄</span>
-                  <span className="text-xs font-mono font-bold text-[#FF2E4D] uppercase tracking-widest">
+                  <span className="text-xs font-mono font-bold text-[var(--a-accent-2)] uppercase tracking-widest">
                     PDF Document
                   </span>
                   <a
                     href={media.public_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs font-mono text-[#FF2E4D] underline hover:text-[#FFD9DE] mt-2"
+                    className="text-xs font-mono text-[var(--a-accent-2)] underline hover:text-[var(--a-ink-warm)] mt-2"
                   >
                     Open Document ↗
                   </a>
@@ -144,24 +144,24 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
             </div>
 
             {/* Technical Metadata Card */}
-            <div className="p-4 rounded-xl bg-[#080506]/70 border border-white/5 space-y-2.5 text-xs font-mono text-[#B09EA1]">
+            <div className="p-4 rounded-xl bg-[var(--a-bg)]/70 border border-white/5 space-y-2.5 text-xs font-mono text-[var(--a-muted)]">
               <div className="flex justify-between">
                 <span>File Size:</span>
-                <span className="text-[#EDE3E4] font-semibold">{formatBytes(media.file_size)}</span>
+                <span className="text-[var(--a-ink-2)] font-semibold">{formatBytes(media.file_size)}</span>
               </div>
               <div className="flex justify-between">
                 <span>MIME Type:</span>
-                <span className="text-[#EDE3E4] font-semibold">{media.mime_type}</span>
+                <span className="text-[var(--a-ink-2)] font-semibold">{media.mime_type}</span>
               </div>
               {media.width && media.height && (
                 <div className="flex justify-between">
                   <span>Dimensions:</span>
-                  <span className="text-[#EDE3E4] font-semibold">{media.width} × {media.height} px</span>
+                  <span className="text-[var(--a-ink-2)] font-semibold">{media.width} × {media.height} px</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span>Uploaded:</span>
-                <span className="text-[#EDE3E4]">{new Date(media.created_at).toLocaleDateString()}</span>
+                <span className="text-[var(--a-ink-2)]">{new Date(media.created_at).toLocaleDateString()}</span>
               </div>
               <div className="flex flex-col gap-1 pt-2 border-t border-white/5">
                 <span>Public Storage URL:</span>
@@ -170,7 +170,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
                     type="text"
                     readOnly
                     value={media.public_url}
-                    className="w-full bg-[#170D10] border border-white/10 rounded px-2 py-1 text-[11px] text-[#D9CACC] font-mono select-all truncate"
+                    className="w-full bg-[var(--a-panel)] border border-white/10 rounded px-2 py-1 text-[11px] text-[var(--a-ink-3)] font-mono select-all truncate"
                   />
                   <Button
                     type="button"
@@ -197,11 +197,11 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
                   </p>
                 </div>
               ) : (
-                <div className="space-y-2 border-[#3A1A1E] bg-[#201014]/40 text-[#B09EA1] p-3 rounded-lg">
-                  <div className="flex items-center gap-2 font-bold text-xs text-[#D9CACC]">
+                <div className="space-y-2 border-[var(--a-line)] bg-[var(--a-panel-2)]/40 text-[var(--a-muted)] p-3 rounded-lg">
+                  <div className="flex items-center gap-2 font-bold text-xs text-[var(--a-ink-3)]">
                     <span>🗑️</span> Unused Asset
                   </div>
-                  <p className="text-[11px] leading-relaxed text-[#B09EA1]">
+                  <p className="text-[11px] leading-relaxed text-[var(--a-muted)]">
                     No active content references found. This asset can be safely deleted if no longer needed.
                   </p>
                 </div>
@@ -213,7 +213,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
           <div className="md:col-span-7 space-y-6">
             {/* Metadata Edit Form */}
             <form onSubmit={handleSave} className="space-y-4">
-              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF2E4D]">
+              <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--a-accent-2)]">
                 Asset Metadata
               </h4>
 
@@ -268,7 +268,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
             {/* Usage References List */}
             <div className="space-y-3 pt-4 border-t border-white/10">
               <div className="flex items-center justify-between">
-                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[#FF2E4D]">
+                <h4 className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--a-accent-2)]">
                   Content References ({media.references.length})
                 </h4>
                 {media.inUse && (
@@ -283,13 +283,13 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
                   {media.references.map((ref, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-[#080506] border border-white/5 flex items-center justify-between text-xs"
+                      className="p-3 rounded-xl bg-[var(--a-bg)] border border-white/5 flex items-center justify-between text-xs"
                     >
                       <div className="space-y-0.5">
-                        <span className="font-semibold text-[#EDE3E4] block truncate max-w-xs">
+                        <span className="font-semibold text-[var(--a-ink-2)] block truncate max-w-xs">
                           {ref.entityTitle}
                         </span>
-                        <span className="text-[11px] font-mono text-[#FF2E4D]/90">
+                        <span className="text-[11px] font-mono text-[var(--a-accent-2)]/90">
                           Field: {ref.field}
                         </span>
                       </div>
@@ -300,7 +300,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
                   ))}
                 </div>
               ) : (
-                <p className="text-xs text-[#A08E92] font-mono italic">
+                <p className="text-xs text-[var(--a-muted-2)] font-mono italic">
                   No entities currently reference this file.
                 </p>
               )}
@@ -309,7 +309,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
         </div>
 
         {/* 3. Modal Footer */}
-        <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[#080506]/50">
+        <div className="flex items-center justify-between px-6 py-4 border-t border-white/10 bg-[var(--a-bg)]/50">
           <div>
             {!media.inUse ? (
               <Button
@@ -322,7 +322,7 @@ export const MediaDetailsModal: React.FC<MediaDetailsModalProps> = ({
                 🗑️ Delete Unused Asset
               </Button>
             ) : (
-              <span className="text-xs font-mono text-[#A08E92] italic">
+              <span className="text-xs font-mono text-[var(--a-muted-2)] italic">
                 Deletion locked while referenced by content
               </span>
             )}

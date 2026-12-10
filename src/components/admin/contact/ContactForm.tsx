@@ -192,17 +192,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       )}
 
       {/* 1. Direct Contact Details (Stored in Site Settings) */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--a-panel)] border-white/10">
         <CardHeader className="p-5 sm:p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D]">
+            <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)]">
               📞
             </div>
             <div>
-              <CardTitle className="text-base font-bold text-[#F6EFEF]">
+              <CardTitle className="text-base font-bold text-[var(--a-ink)]">
                 Contact Information
               </CardTitle>
-              <p className="text-xs text-[#B09EA1] mt-0.5">
+              <p className="text-xs text-[var(--a-muted)] mt-0.5">
                 Primary contact endpoints rendered on the public contact section and across the portfolio.
               </p>
             </div>
@@ -215,9 +215,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-email"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                Primary Email <span className="text-[#FF2E4D]">*</span>
+                Primary Email <span className="text-[var(--a-accent-2)]">*</span>
               </label>
               <Input
                 id="contact-email"
@@ -230,7 +230,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 }}
                 required
               />
-              <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+              <p className="text-[11px] text-[var(--a-muted-2)] mt-1 font-mono">
                 Used for email links and message inquiries.
               </p>
             </div>
@@ -239,9 +239,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-phone"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                Phone Number <span className="text-[#A08E92] font-normal">(Optional)</span>
+                Phone Number <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
               </label>
               <Input
                 id="contact-phone"
@@ -253,7 +253,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   markDirty();
                 }}
               />
-              <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+              <p className="text-[11px] text-[var(--a-muted-2)] mt-1 font-mono">
                 Leave empty to hide the phone row publicly.
               </p>
             </div>
@@ -262,9 +262,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-location"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                Location / Base <span className="text-[#A08E92] font-normal">(Optional)</span>
+                Location / Base <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
               </label>
               <Input
                 id="contact-location"
@@ -276,7 +276,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   markDirty();
                 }}
               />
-              <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+              <p className="text-[11px] text-[var(--a-muted-2)] mt-1 font-mono">
                 Free-text location representation.
               </p>
             </div>
@@ -285,17 +285,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </Card>
 
       {/* 2. Contact Section Presentation & Copy (Dynamic Section) */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--a-panel)] border-white/10">
         <CardHeader className="p-5 sm:p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D]">
+            <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)]">
               📝
             </div>
             <div>
-              <CardTitle className="text-base font-bold text-[#F6EFEF]">
+              <CardTitle className="text-base font-bold text-[var(--a-ink)]">
                 Contact Section Content
               </CardTitle>
-              <p className="text-xs text-[#B09EA1] mt-0.5">
+              <p className="text-xs text-[var(--a-muted)] mt-0.5">
                 Headings, intro description, CTA button, and real-time availability indicator.
               </p>
             </div>
@@ -308,7 +308,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-badge"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
                 Section Badge
               </label>
@@ -327,9 +327,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-title"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                Section Title <span className="text-[#FF2E4D]">*</span>
+                Section Title <span className="text-[var(--a-accent-2)]">*</span>
               </label>
               <Input
                 id="contact-title"
@@ -348,7 +348,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <div>
             <label
               htmlFor="contact-subtitle"
-              className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+              className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
             >
               Section Subtitle / Tagline
             </label>
@@ -367,9 +367,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <div>
             <label
               htmlFor="contact-description"
-              className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+              className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
             >
-              Supporting Intro Description <span className="text-[#A08E92] font-normal">(Optional)</span>
+              Supporting Intro Description <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
             </label>
             <Textarea
               id="contact-description"
@@ -387,9 +387,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
           <div>
             <label
               htmlFor="contact-availability"
-              className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+              className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
             >
-              Availability Status Text <span className="text-[#A08E92] font-normal">(Optional)</span>
+              Availability Status Text <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
             </label>
             <Input
               id="contact-availability"
@@ -400,7 +400,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                 markDirty();
               }}
             />
-            <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+            <p className="text-[11px] text-[var(--a-muted-2)] mt-1 font-mono">
               Displayed as a prominent availability badge on the contact card.
             </p>
           </div>
@@ -410,9 +410,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-cta-text"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                CTA Button Text <span className="text-[#A08E92] font-normal">(Optional)</span>
+                CTA Button Text <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
               </label>
               <Input
                 id="contact-cta-text"
@@ -428,9 +428,9 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-cta-url"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
-                CTA Destination URL <span className="text-[#A08E92] font-normal">(Optional)</span>
+                CTA Destination URL <span className="text-[var(--a-muted-2)] font-normal">(Optional)</span>
               </label>
               <Input
                 id="contact-cta-url"
@@ -441,7 +441,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                   markDirty();
                 }}
               />
-              <p className="text-[11px] text-[#A08E92] mt-1 font-mono">
+              <p className="text-[11px] text-[var(--a-muted-2)] mt-1 font-mono">
                 Only rendered if both CTA label and URL are set.
               </p>
             </div>
@@ -450,17 +450,17 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </Card>
 
       {/* 3. Section Visibility & Publishing Controls */}
-      <Card variant="standard" className="bg-[#170D10] border-white/10">
+      <Card variant="standard" className="bg-[var(--a-panel)] border-white/10">
         <CardHeader className="p-5 sm:p-6 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-[#E01B3C]/10 border border-[#E01B3C]/20 flex items-center justify-center text-sm text-[#FF2E4D]">
+            <div className="w-8 h-8 rounded-lg bg-[var(--a-accent)]/10 border border-[var(--a-accent)]/20 flex items-center justify-center text-sm text-[var(--a-accent-2)]">
               ⚙️
             </div>
             <div>
-              <CardTitle className="text-base font-bold text-[#F6EFEF]">
+              <CardTitle className="text-base font-bold text-[var(--a-ink)]">
                 Publishing & Visibility
               </CardTitle>
-              <p className="text-xs text-[#B09EA1] mt-0.5">
+              <p className="text-xs text-[var(--a-muted)] mt-0.5">
                 Controls whether the Contact section is visible to public visitors.
               </p>
             </div>
@@ -472,7 +472,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             <div>
               <label
                 htmlFor="contact-status"
-                className="block text-xs font-mono font-medium text-[#D9CACC] mb-1.5"
+                className="block text-xs font-mono font-medium text-[var(--a-ink-3)] mb-1.5"
               >
                 Publish Status
               </label>
@@ -492,7 +492,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({
             </div>
 
             <div className="flex flex-col justify-end">
-              <label className="flex items-center gap-3 p-3 rounded-xl bg-[#201014] border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
+              <label className="flex items-center gap-3 p-3 rounded-xl bg-[var(--a-panel-2)] border border-white/5 cursor-pointer hover:border-white/10 transition-colors">
                 <input
                   type="checkbox"
                   checked={enabled}
@@ -500,13 +500,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({
                     setEnabled(e.target.checked);
                     markDirty();
                   }}
-                  className="w-4 h-4 rounded border-[#3A1A1E] bg-[#120A0C] text-[#E01B3C] focus:ring-[#E01B3C]/20"
+                  className="w-4 h-4 rounded border-[var(--a-line)] bg-[var(--a-deep)] text-[var(--a-accent)] focus:ring-[var(--a-accent)]/20"
                 />
                 <div>
-                  <span className="text-xs font-medium text-[#EDE3E4] block">
+                  <span className="text-xs font-medium text-[var(--a-ink-2)] block">
                     Section Enabled
                   </span>
-                  <span className="text-[10px] text-[#A08E92] font-mono">
+                  <span className="text-[10px] text-[var(--a-muted-2)] font-mono">
                     {enabled ? 'Active in public pipeline' : 'Completely disabled'}
                   </span>
                 </div>
@@ -517,15 +517,15 @@ export const ContactForm: React.FC<ContactFormProps> = ({
       </Card>
 
       {/* Sticky Bottom Actions Bar */}
-      <div className="sticky bottom-4 z-20 p-4 rounded-2xl bg-[#170D10]/95 border border-white/15 backdrop-blur-md shadow-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="sticky bottom-4 z-20 p-4 rounded-2xl bg-[var(--a-panel)]/95 border border-white/15 backdrop-blur-md shadow-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div className="flex items-center gap-2 text-xs font-mono">
           {isDirty ? (
-            <span className="flex items-center gap-2 text-[#FF2E4D]">
-              <span className="w-2 h-2 rounded-full bg-[#FF2E4D] animate-pulse" />
+            <span className="flex items-center gap-2 text-[var(--a-accent-2)]">
+              <span className="w-2 h-2 rounded-full bg-[var(--a-accent-2)] animate-pulse" />
               Unsaved changes pending
             </span>
           ) : (
-            <span className="text-[#A08E92] flex items-center gap-2">
+            <span className="text-[var(--a-muted-2)] flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               All changes saved
             </span>

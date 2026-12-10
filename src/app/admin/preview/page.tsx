@@ -52,7 +52,7 @@ export default async function AdminPreviewPage(props: AdminPreviewPageProps) {
 
   const themeContainerClass =
     activeTheme.containerClass ??
-    "min-h-screen bg-[linear-gradient(180deg,#2A0A0D_0%,#1A0709_38%,#0C0507_72%,#080506_100%)] text-[#F6EFEF] flex flex-col font-sans selection:bg-[#FF2E4D]/30 selection:text-[#FFD9DE] overflow-x-hidden w-full";
+    "min-h-screen bg-[linear-gradient(180deg,var(--a-panel-3)_0%,var(--a-panel-3)_38%,var(--a-surface)_72%,var(--a-bg)_100%)] text-[var(--a-ink)] flex flex-col font-sans selection:bg-[var(--a-accent-2)]/30 selection:text-[var(--a-ink-warm)] overflow-x-hidden w-full";
 
   return (
     <div

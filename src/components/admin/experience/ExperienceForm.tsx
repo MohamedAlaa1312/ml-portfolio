@@ -236,7 +236,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
     <form onSubmit={handleSubmit} className="space-y-6">
       {/* Basic Information */}
       <div className="space-y-4">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           1. Basic Information
         </h4>
 
@@ -279,7 +279,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
 
       {/* Dates & Timeline */}
       <div className="space-y-4 pt-2 border-t border-white/5">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           2. Timeline & Dates
         </h4>
 
@@ -311,9 +311,9 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                   setIsCurrent(e.target.checked);
                   if (e.target.checked) setEndDate('');
                 }}
-                className="w-4 h-4 rounded bg-[#201014] border border-white/20 text-[#E01B3C] focus:ring-[#E01B3C]/20 cursor-pointer"
+                className="w-4 h-4 rounded bg-[var(--a-panel-2)] border border-white/20 text-[var(--a-accent)] focus:ring-[var(--a-accent)]/20 cursor-pointer"
               />
-              <span className="text-xs font-mono text-[#D9CACC]">
+              <span className="text-xs font-mono text-[var(--a-ink-3)]">
                 I currently work in this position (Ongoing)
               </span>
             </label>
@@ -323,7 +323,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
 
       {/* Main Description */}
       <div className="space-y-2 pt-2 border-t border-white/5">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           3. Summary & Role Description
         </h4>
         <Textarea
@@ -339,10 +339,10 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
       <div className="space-y-3 pt-2 border-t border-white/5">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+            <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
               4. Key Achievements
             </h4>
-            <p className="text-[11px] text-[#B09EA1] font-mono">
+            <p className="text-[11px] text-[var(--a-muted)] font-mono">
               Highlighted metrics and outcomes (with checkmark icons)
             </p>
           </div>
@@ -358,7 +358,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
         </div>
 
         {achievements.length === 0 ? (
-          <p className="text-xs text-[#A08E92] font-mono italic">
+          <p className="text-xs text-[var(--a-muted-2)] font-mono italic">
             No specific achievements added yet.
           </p>
         ) : (
@@ -371,13 +371,13 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                   value={item}
                   onChange={(e) => updateAchievement(idx, e.target.value)}
                   placeholder="e.g. Reduced model inference latency by 40%"
-                  className="flex-1 px-3 py-2 text-xs rounded-lg bg-[#201014] border border-white/10 text-[#F6EFEF] focus-ring"
+                  className="flex-1 px-3 py-2 text-xs rounded-lg bg-[var(--a-panel-2)] border border-white/10 text-[var(--a-ink)] focus-ring"
                 />
                 <button
                   type="button"
                   onClick={() => moveAchievement(idx, 'up')}
                   disabled={idx === 0}
-                  className="text-[#B09EA1] hover:text-[#EDE3E4] disabled:opacity-30 p-1 text-xs"
+                  className="text-[var(--a-muted)] hover:text-[var(--a-ink-2)] disabled:opacity-30 p-1 text-xs"
                   aria-label="Move achievement up"
                 >
                   ▲
@@ -386,7 +386,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                   type="button"
                   onClick={() => moveAchievement(idx, 'down')}
                   disabled={idx === achievements.length - 1}
-                  className="text-[#B09EA1] hover:text-[#EDE3E4] disabled:opacity-30 p-1 text-xs"
+                  className="text-[var(--a-muted)] hover:text-[var(--a-ink-2)] disabled:opacity-30 p-1 text-xs"
                   aria-label="Move achievement down"
                 >
                   ▼
@@ -394,7 +394,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                 <button
                   type="button"
                   onClick={() => removeAchievement(idx)}
-                  className="text-[#B09EA1] hover:text-red-400 p-1 text-xs"
+                  className="text-[var(--a-muted)] hover:text-red-400 p-1 text-xs"
                   aria-label="Remove achievement"
                 >
                   ✕
@@ -409,10 +409,10 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
       <div className="space-y-3 pt-2 border-t border-white/5">
         <div className="flex items-center justify-between">
           <div>
-            <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+            <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
               5. Responsibilities
             </h4>
-            <p className="text-[11px] text-[#B09EA1] font-mono">
+            <p className="text-[11px] text-[var(--a-muted)] font-mono">
               Bullet points detailing daily technical responsibilities
             </p>
           </div>
@@ -428,25 +428,25 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
         </div>
 
         {responsibilities.length === 0 ? (
-          <p className="text-xs text-[#A08E92] font-mono italic">
+          <p className="text-xs text-[var(--a-muted-2)] font-mono italic">
             No responsibilities added yet.
           </p>
         ) : (
           <div className="space-y-2">
             {responsibilities.map((resp, idx) => (
               <div key={idx} className="flex items-center gap-2">
-                <span className="text-xs font-mono text-[#E01B3C]">•</span>
+                <span className="text-xs font-mono text-[var(--a-accent)]">•</span>
                 <input
                   type="text"
                   value={resp}
                   onChange={(e) => updateResponsibility(idx, e.target.value)}
                   placeholder="e.g. Collaborated with cross-functional teams to deliver AI features"
-                  className="flex-1 px-3 py-2 text-xs rounded-lg bg-[#201014] border border-white/10 text-[#F6EFEF] focus-ring"
+                  className="flex-1 px-3 py-2 text-xs rounded-lg bg-[var(--a-panel-2)] border border-white/10 text-[var(--a-ink)] focus-ring"
                 />
                 <button
                   type="button"
                   onClick={() => removeResponsibility(idx)}
-                  className="text-[#B09EA1] hover:text-red-400 p-1 text-xs"
+                  className="text-[var(--a-muted)] hover:text-red-400 p-1 text-xs"
                   aria-label="Remove responsibility"
                 >
                   ✕
@@ -459,7 +459,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
 
       {/* Technologies */}
       <div className="space-y-3 pt-2 border-t border-white/5">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           6. Technologies & Tools
         </h4>
 
@@ -470,7 +470,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
             onChange={(e) => setTechInput(e.target.value)}
             onKeyDown={handleAddTech}
             placeholder="Type technology (e.g. PyTorch, Docker) and press Enter"
-            className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-[#201014] border border-white/10 text-[#F6EFEF] focus-ring"
+            className="flex-1 px-3.5 py-2.5 text-xs rounded-xl bg-[var(--a-panel-2)] border border-white/10 text-[var(--a-ink)] focus-ring"
           />
           <Button
             type="button"
@@ -488,13 +488,13 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
             {technologies.map((tech) => (
               <Tag
                 key={tech}
-                className="flex items-center gap-1.5 text-xs pr-2 bg-[#241216]"
+                className="flex items-center gap-1.5 text-xs pr-2 bg-[var(--a-field)]"
               >
                 <span>{tech}</span>
                 <button
                   type="button"
                   onClick={() => handleRemoveTech(tech)}
-                  className="text-[#B09EA1] hover:text-red-400 ml-1 font-bold text-xs"
+                  className="text-[var(--a-muted)] hover:text-red-400 ml-1 font-bold text-xs"
                   aria-label={`Remove ${tech}`}
                 >
                   ✕
@@ -507,12 +507,12 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
 
       {/* Company Logo / Media */}
       <div className="space-y-3 pt-2 border-t border-white/5">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           7. Company Logo
         </h4>
 
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-[#201014] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-[var(--a-panel-2)] border border-white/10 flex items-center justify-center overflow-hidden shrink-0">
             {companyLogo ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -521,7 +521,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                 className="w-full h-full object-contain p-1"
               />
             ) : (
-              <span className="text-xs font-mono font-bold text-[#A08E92]">
+              <span className="text-xs font-mono font-bold text-[var(--a-muted-2)]">
                 {company ? company.slice(0, 2).toUpperCase() : '🏢'}
               </span>
             )}
@@ -553,7 +553,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
                 size="sm"
                 onClick={() => setIsMediaSelectorOpen(true)}
                 disabled={isUploadingLogo}
-                className="text-xs min-h-[34px] border-[#E01B3C]/30 text-[#FF2E4D] hover:bg-[#E01B3C]/10 font-mono"
+                className="text-xs min-h-[34px] border-[var(--a-accent)]/30 text-[var(--a-accent-2)] hover:bg-[var(--a-accent)]/10 font-mono"
               >
                 📁 Select
               </Button>
@@ -593,7 +593,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
 
       {/* Visibility & Publication Status */}
       <div className="space-y-4 pt-2 border-t border-white/5">
-        <h4 className="text-xs font-mono font-bold text-[#E01B3C] uppercase tracking-wider">
+        <h4 className="text-xs font-mono font-bold text-[var(--a-accent)] uppercase tracking-wider">
           8. Publication & Visibility
         </h4>
 
@@ -609,12 +609,12 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
             ]}
           />
 
-          <div className="flex items-center justify-between p-3 rounded-xl bg-[#201014] border border-white/5 mt-auto">
+          <div className="flex items-center justify-between p-3 rounded-xl bg-[var(--a-panel-2)] border border-white/5 mt-auto">
             <div>
-              <span className="text-xs font-bold text-[#EDE3E4] block">
+              <span className="text-xs font-bold text-[var(--a-ink-2)] block">
                 Enable Entry
               </span>
-              <span className="text-[11px] text-[#B09EA1] font-mono block">
+              <span className="text-[11px] text-[var(--a-muted)] font-mono block">
                 {enabled ? 'Active on portfolio' : 'Temporarily disabled'}
               </span>
             </div>
@@ -622,7 +622,7 @@ export const ExperienceForm: React.FC<ExperienceFormProps> = ({
               type="checkbox"
               checked={enabled}
               onChange={(e) => setEnabled(e.target.checked)}
-              className="w-5 h-5 rounded bg-[#170D10] border border-white/20 text-[#E01B3C] focus:ring-[#E01B3C]/20 cursor-pointer"
+              className="w-5 h-5 rounded bg-[var(--a-panel)] border border-white/20 text-[var(--a-accent)] focus:ring-[var(--a-accent)]/20 cursor-pointer"
             />
           </div>
         </div>

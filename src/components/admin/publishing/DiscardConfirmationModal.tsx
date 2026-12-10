@@ -47,27 +47,27 @@ export const DiscardConfirmationModal: React.FC<DiscardConfirmationModalProps> =
       aria-labelledby="discard-modal-title"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in duration-200"
     >
-      <div className="relative w-full max-w-md bg-[#170D10] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5 text-[#F6EFEF]">
+      <div className="relative w-full max-w-md bg-[var(--a-panel)] border border-white/10 rounded-2xl shadow-2xl p-6 sm:p-7 space-y-5 text-[var(--a-ink)]">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 text-lg shrink-0">
             ⚠️
           </div>
           <div>
-            <h3 id="discard-modal-title" className="text-base font-bold text-[#F6EFEF]">
+            <h3 id="discard-modal-title" className="text-base font-bold text-[var(--a-ink)]">
               {isAll ? 'Discard All Draft Changes?' : `Discard "${title || 'Draft'}"?`}
             </h3>
-            <span className="text-xs font-mono text-[#B09EA1]">Revert Staged Changes</span>
+            <span className="text-xs font-mono text-[var(--a-muted)]">Revert Staged Changes</span>
           </div>
         </div>
 
-        <p className="text-xs sm:text-sm text-[#D9CACC] leading-relaxed">
+        <p className="text-xs sm:text-sm text-[var(--a-ink-3)] leading-relaxed">
           {isAll
             ? 'All unpublished draft modifications across all modules will be discarded. Your existing live published portfolio and uploaded media will remain 100% preserved.'
             : `The unpublished draft changes for "${title || 'this item'}" will be discarded. The currently published version remains safely intact.`}
         </p>
 
-        <div className="bg-[#080506] border border-white/5 rounded-xl p-3.5 text-xs font-mono text-[#B09EA1]">
-          🔒 <span className="text-[#D9CACC]">Live published content will NOT be deleted or modified.</span>
+        <div className="bg-[var(--a-bg)] border border-white/5 rounded-xl p-3.5 text-xs font-mono text-[var(--a-muted)]">
+          🔒 <span className="text-[var(--a-ink-3)]">Live published content will NOT be deleted or modified.</span>
         </div>
 
         <div className="flex items-center justify-end gap-3 pt-3 border-t border-white/10">

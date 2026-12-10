@@ -120,8 +120,8 @@ export const SkillForm: React.FC<SkillFormProps> = ({
 
       {/* Skill Name */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
-          Skill Name <span className="text-[#FF2E4D]">*</span>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
+          Skill Name <span className="text-[var(--a-accent-2)]">*</span>
         </label>
         <Input
           value={name}
@@ -134,8 +134,8 @@ export const SkillForm: React.FC<SkillFormProps> = ({
 
       {/* Category Selection */}
       <div className="space-y-2">
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
-          Category <span className="text-[#FF2E4D]">*</span>
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
+          Category <span className="text-[var(--a-accent-2)]">*</span>
         </label>
         {!isCustomCategory ? (
           <Select
@@ -154,7 +154,7 @@ export const SkillForm: React.FC<SkillFormProps> = ({
             <button
               type="button"
               onClick={() => setIsCustomCategory(false)}
-              className="text-xs text-[#FF2E4D] hover:text-[#FF2E4D] underline"
+              className="text-xs text-[var(--a-accent-2)] hover:text-[var(--a-accent-2)] underline"
             >
               ← Choose from existing categories
             </button>
@@ -165,7 +165,7 @@ export const SkillForm: React.FC<SkillFormProps> = ({
       {/* Proficiency & Display Order (Side by side) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             Proficiency % (0-100)
           </label>
           <Input
@@ -179,7 +179,7 @@ export const SkillForm: React.FC<SkillFormProps> = ({
           {proficiency && !isNaN(Number(proficiency)) && (
             <div className="mt-1.5 w-full bg-white/10 rounded-full h-1.5 overflow-hidden">
               <div
-                className="bg-[#FF2E4D] h-full transition-all duration-300"
+                className="bg-[var(--a-accent-2)] h-full transition-all duration-300"
                 style={{ width: `${Math.min(100, Math.max(0, Number(proficiency)))}%` }}
               />
             </div>
@@ -187,7 +187,7 @@ export const SkillForm: React.FC<SkillFormProps> = ({
         </div>
 
         <div>
-          <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+          <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
             Display Order
           </label>
           <Input
@@ -202,7 +202,7 @@ export const SkillForm: React.FC<SkillFormProps> = ({
 
       {/* Optional Icon/Emoji */}
       <div>
-        <label className="block text-xs font-semibold uppercase tracking-wider text-[#D9CACC] mb-1.5">
+        <label className="block text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)] mb-1.5">
           Icon / Symbol (Optional)
         </label>
         <Input
@@ -219,9 +219,9 @@ export const SkillForm: React.FC<SkillFormProps> = ({
           id="skill-enabled"
           checked={enabled}
           onChange={(e) => setEnabled(e.target.checked)}
-          className="w-4 h-4 rounded border-white/20 bg-black/40 text-[#E01B3C] focus:ring-[#E01B3C] focus:ring-offset-0 cursor-pointer"
+          className="w-4 h-4 rounded border-white/20 bg-black/40 text-[var(--a-accent)] focus:ring-[var(--a-accent)] focus:ring-offset-0 cursor-pointer"
         />
-        <label htmlFor="skill-enabled" className="text-sm font-medium text-[#EDE3E4] cursor-pointer">
+        <label htmlFor="skill-enabled" className="text-sm font-medium text-[var(--a-ink-2)] cursor-pointer">
           Enabled (Visible on public portfolio)
         </label>
       </div>

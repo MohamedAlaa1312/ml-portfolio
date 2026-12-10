@@ -152,16 +152,16 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
       )}
 
       {/* 1. Header & Quick Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#170D10] p-6 rounded-2xl border border-white/10">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[var(--a-panel)] p-6 rounded-2xl border border-white/10">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
             <span className="text-2xl">🖼️</span>
-            <h1 className="text-2xl font-bold tracking-tight text-[#F6EFEF]">Media Library</h1>
-            <Badge variant="outline" className="text-xs font-mono uppercase text-[#FF2E4D] border-[#E01B3C]/30">
+            <h1 className="text-2xl font-bold tracking-tight text-[var(--a-ink)]">Media Library</h1>
+            <Badge variant="outline" className="text-xs font-mono uppercase text-[var(--a-accent-2)] border-[var(--a-accent)]/30">
               Phase 14
             </Badge>
           </div>
-          <p className="text-xs sm:text-sm text-[#B09EA1]">
+          <p className="text-xs sm:text-sm text-[var(--a-muted)]">
             Centralized repository for images, documents, and assets with real-time usage reference tracking.
           </p>
         </div>
@@ -181,48 +181,48 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
 
       {/* 2. Aggregate Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">Total Assets</span>
-          <span className="text-2xl font-bold text-[#F6EFEF] mt-1 font-mono">{totalCount}</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">Total Assets</span>
+          <span className="text-2xl font-bold text-[var(--a-ink)] mt-1 font-mono">{totalCount}</span>
         </div>
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">Images</span>
-          <span className="text-2xl font-bold text-[#FF2E4D] mt-1 font-mono">{imageCount}</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">Images</span>
+          <span className="text-2xl font-bold text-[var(--a-accent-2)] mt-1 font-mono">{imageCount}</span>
         </div>
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">Documents</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">Documents</span>
           <span className="text-2xl font-bold text-sky-400 mt-1 font-mono">{docCount}</span>
         </div>
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">In Active Use</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">In Active Use</span>
           <span className="text-2xl font-bold text-emerald-400 mt-1 font-mono">{inUseCount}</span>
         </div>
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">Unused (Deletable)</span>
-          <span className="text-2xl font-bold text-[#B09EA1] mt-1 font-mono">{unusedCount}</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">Unused (Deletable)</span>
+          <span className="text-2xl font-bold text-[var(--a-muted)] mt-1 font-mono">{unusedCount}</span>
         </div>
-        <div className="bg-[#170D10] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
-          <span className="text-[11px] font-mono text-[#B09EA1] uppercase tracking-wider">Storage Used</span>
-          <span className="text-2xl font-bold text-[#D9CACC] mt-1 font-mono">{formatBytes(totalBytes)}</span>
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-xl p-3.5 flex flex-col justify-between">
+          <span className="text-[11px] font-mono text-[var(--a-muted)] uppercase tracking-wider">Storage Used</span>
+          <span className="text-2xl font-bold text-[var(--a-ink-3)] mt-1 font-mono">{formatBytes(totalBytes)}</span>
         </div>
       </div>
 
       {/* 3. Search, Filter, Sort Toolbar */}
-      <div className="bg-[#170D10] p-4 rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[var(--a-panel)] p-4 rounded-2xl border border-white/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
         {/* Search Input */}
         <div className="relative flex-1 max-w-md">
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#A08E92] text-xs">🔍</span>
+          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--a-muted-2)] text-xs">🔍</span>
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by name, title, description, or MIME type..."
-            className="w-full bg-[#080506] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-[#EDE3E4] placeholder:text-[#7A5C61] focus-ring font-mono"
+            className="w-full bg-[var(--a-bg)] border border-white/10 rounded-xl pl-9 pr-4 py-2 text-xs text-[var(--a-ink-2)] placeholder:text-[var(--a-muted-3)] focus-ring font-mono"
           />
           {searchQuery && (
             <button
               onClick={() => setSearchQuery('')}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A08E92] hover:text-[#D9CACC] text-xs"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--a-muted-2)] hover:text-[var(--a-ink-3)] text-xs"
             >
               ✕
             </button>
@@ -232,14 +232,14 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
         {/* Filters and Controls */}
         <div className="flex flex-wrap items-center gap-3">
           {/* Type Filter Tabs */}
-          <div className="flex items-center bg-[#080506] border border-white/10 rounded-xl p-1 text-xs font-mono">
+          <div className="flex items-center bg-[var(--a-bg)] border border-white/10 rounded-xl p-1 text-xs font-mono">
             <button
               type="button"
               onClick={() => setTypeFilter('all')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 typeFilter === 'all'
-                  ? 'bg-[#E01B3C] text-black font-bold'
-                  : 'text-[#B09EA1] hover:text-[#EDE3E4]'
+                  ? 'bg-[var(--a-accent)] text-black font-bold'
+                  : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)]'
               }`}
             >
               All
@@ -249,8 +249,8 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
               onClick={() => setTypeFilter('image')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 typeFilter === 'image'
-                  ? 'bg-[#E01B3C] text-black font-bold'
-                  : 'text-[#B09EA1] hover:text-[#EDE3E4]'
+                  ? 'bg-[var(--a-accent)] text-black font-bold'
+                  : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)]'
               }`}
             >
               Images
@@ -260,8 +260,8 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
               onClick={() => setTypeFilter('document')}
               className={`px-3 py-1 rounded-lg transition-colors ${
                 typeFilter === 'document'
-                  ? 'bg-[#E01B3C] text-black font-bold'
-                  : 'text-[#B09EA1] hover:text-[#EDE3E4]'
+                  ? 'bg-[var(--a-accent)] text-black font-bold'
+                  : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)]'
               }`}
             >
               Docs
@@ -273,7 +273,7 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
             value={sortBy}
             onChange={(e) => setSortBy(e.target.value as any)}
             aria-label="Sort media assets"
-            className="bg-[#080506] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-[#EDE3E4] focus-ring font-mono"
+            className="bg-[var(--a-bg)] border border-white/10 rounded-xl px-3 py-1.5 text-xs text-[var(--a-ink-2)] focus-ring font-mono"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -282,12 +282,12 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
           </select>
 
           {/* View Mode Toggle */}
-          <div className="flex items-center bg-[#080506] border border-white/10 rounded-xl p-1 text-xs">
+          <div className="flex items-center bg-[var(--a-bg)] border border-white/10 rounded-xl p-1 text-xs">
             <button
               type="button"
               onClick={() => setViewMode('grid')}
               className={`p-1.5 rounded-lg transition-colors ${
-                viewMode === 'grid' ? 'bg-white/15 text-[#F6EFEF]' : 'text-[#B09EA1] hover:text-[#EDE3E4]'
+                viewMode === 'grid' ? 'bg-white/15 text-[var(--a-ink)]' : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)]'
               }`}
               title="Grid View"
             >
@@ -297,7 +297,7 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
               type="button"
               onClick={() => setViewMode('list')}
               className={`p-1.5 rounded-lg transition-colors ${
-                viewMode === 'list' ? 'bg-white/15 text-[#F6EFEF]' : 'text-[#B09EA1] hover:text-[#EDE3E4]'
+                viewMode === 'list' ? 'bg-white/15 text-[var(--a-ink)]' : 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)]'
               }`}
               title="Table / List View"
             >
@@ -309,16 +309,16 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
 
       {/* 4. Media Library Body */}
       {isLoading ? (
-        <div className="flex flex-col items-center justify-center p-16 text-[#B09EA1] space-y-3">
+        <div className="flex flex-col items-center justify-center p-16 text-[var(--a-muted)] space-y-3">
           <span className="text-3xl animate-spin">⏳</span>
           <span className="text-xs font-mono">Loading portfolio media assets...</span>
         </div>
       ) : mediaList.length === 0 ? (
-        <div className="bg-[#170D10] border border-white/10 rounded-2xl p-16 text-center space-y-4">
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-2xl p-16 text-center space-y-4">
           <span className="text-5xl block">🖼️</span>
           <div className="space-y-1">
-            <h3 className="text-base font-bold text-[#EDE3E4]">No media assets found</h3>
-            <p className="text-xs text-[#B09EA1] max-w-sm mx-auto">
+            <h3 className="text-base font-bold text-[var(--a-ink-2)]">No media assets found</h3>
+            <p className="text-xs text-[var(--a-muted)] max-w-sm mx-auto">
               {searchQuery || typeFilter !== 'all'
                 ? 'Try adjusting your search criteria or type filters.'
                 : 'Your media library is empty. Upload your first image or PDF document to get started.'}
@@ -347,10 +347,10 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
         </div>
       ) : (
         /* List / Table View */
-        <div className="bg-[#170D10] border border-white/10 rounded-2xl overflow-hidden shadow-xl">
+        <div className="bg-[var(--a-panel)] border border-white/10 rounded-2xl overflow-hidden shadow-xl">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs font-mono">
-              <thead className="bg-[#080506] text-[#B09EA1] uppercase tracking-wider border-b border-white/10">
+              <thead className="bg-[var(--a-bg)] text-[var(--a-muted)] uppercase tracking-wider border-b border-white/10">
                 <tr>
                   <th className="py-3.5 px-4">Asset</th>
                   <th className="py-3.5 px-4">Type</th>
@@ -360,7 +360,7 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
                   <th className="py-3.5 px-4 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-[#D9CACC]">
+              <tbody className="divide-y divide-white/5 text-[var(--a-ink-3)]">
                 {mediaList.map((m) => (
                   <tr
                     key={m.id}
@@ -369,7 +369,7 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
                   >
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg overflow-hidden bg-[#080506] border border-white/10 flex-shrink-0 flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-lg overflow-hidden bg-[var(--a-bg)] border border-white/10 flex-shrink-0 flex items-center justify-center">
                           {m.media_type === 'image' ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img src={m.public_url} alt="" className="w-full h-full object-cover" />
@@ -378,19 +378,19 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
                           )}
                         </div>
                         <div className="overflow-hidden max-w-xs">
-                          <span className="font-semibold text-[#F6EFEF] block truncate">
+                          <span className="font-semibold text-[var(--a-ink)] block truncate">
                             {m.title || m.file_name}
                           </span>
-                          <span className="text-[11px] text-[#A08E92] truncate block">
+                          <span className="text-[11px] text-[var(--a-muted-2)] truncate block">
                             {m.file_name}
                           </span>
                         </div>
                       </div>
                     </td>
-                    <td className="py-3 px-4 uppercase text-[11px] text-[#B09EA1]">
+                    <td className="py-3 px-4 uppercase text-[11px] text-[var(--a-muted)]">
                       {m.mime_type.split('/')[1] || m.media_type}
                     </td>
-                    <td className="py-3 px-4 text-[#B09EA1]">{formatBytes(m.file_size)}</td>
+                    <td className="py-3 px-4 text-[var(--a-muted)]">{formatBytes(m.file_size)}</td>
                     <td className="py-3 px-4">
                       {m.inUse ? (
                         <div className="flex items-center gap-1.5">
@@ -400,10 +400,10 @@ export const MediaManager: React.FC<MediaManagerProps> = ({
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[#A08E92] italic">Unused</span>
+                        <span className="text-[var(--a-muted-2)] italic">Unused</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-[#A08E92]">
+                    <td className="py-3 px-4 text-[var(--a-muted-2)]">
                       {new Date(m.created_at).toLocaleDateString()}
                     </td>
                     <td className="py-3 px-4 text-right">
