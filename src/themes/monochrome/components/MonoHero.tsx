@@ -5,15 +5,18 @@ import type { ThemeHeroProps } from '../../types';
 
 /**
  * Monochrome hero: the identity card on a lanyard. The card hangs from a clip
- * at the top of the frame and swings on its own, like a real badge: one slow
- * pendulum, running from the moment it is on screen, with the strap and card as
- * a single rigid chain. Nothing follows the pointer and nothing is draggable.
- * Reduced-motion users get the card hanging perfectly still.
+ * at the top of the frame and swings like a real badge being let go: the
+ * entrance swing is damped, so each pass is smaller than the last, and after a
+ * few seconds the card comes to rest hanging straight and stays there. Strap
+ * and card are a single rigid chain, so they can never separate, and the rest
+ * position is the same one reduced-motion users see.
  */
 const REST_LEN_DESKTOP = 226; // px of webbing at rest: a long drop, so it swings slow and wide
 const REST_LEN_MOBILE = 112; // shorter on phones so the card still lands inside the fold
 const SWING_AMPLITUDE = 0.17; // radians each way: about 10 degrees, the arc of a real badge
 const SWING_PERIOD = 3.4; // seconds for one full swing, left to right and back
+const SETTLE_MS = 6500; // entrance swing only: after this the badge is still
+const DAMPING = 1.8; // how fast the swings die down; higher settles sooner
 
 export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   const name = settings?.hero_title || settings?.name || 'Mohamed Alaa';
@@ -43,10 +46,24 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const restLen = window.innerWidth < 640 ? REST_LEN_MOBILE : REST_LEN_DESKTOP;
+
+    // The rest pose, used both by reduced motion and by the end of the swing:
+    // the strap straight down, the card hanging on the end of it with the
+    // webbing running into the punch slot.
+    const setRest = () => {
+      if (strapBoxRef.current) {
+        strapBoxRef.current.style.height = `${restLen + 8}px`;
+        strapBoxRef.current.style.transform = 'rotate(0rad)';
+      }
+      if (cardRef.current) {
+        cardRef.current.style.transform = `translate(-50%, ${restLen}px)`;
+        cardRef.current.style.setProperty('--sheen', '50%');
+        cardRef.current.style.setProperty('--tilt', '0px');
+      }
+    };
+
     if (reduce) {
-      // No motion at all: the card simply hangs off the end of the strap.
-      if (strapBoxRef.current) strapBoxRef.current.style.height = `${restLen + 8}px`;
-      if (cardRef.current) cardRef.current.style.transform = `translate(-50%, ${restLen}px)`;
+      setRest();
       return;
     }
 
@@ -54,15 +71,21 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
     let raf = 0;
     const started = performance.now();
 
-    // A real badge on a lanyard swings on its own: it never stops, and it is
-    // never driven by the pointer. One slow pendulum, plus a much slower drift
-    // on top so the motion never reads as a repeating loop.
+    // A badge being let go: one pendulum that loses energy on every pass, then
+    // hangs still. The envelope reaches exactly zero at SETTLE_MS, so the last
+    // movement eases out to nothing instead of stopping mid-arc, and the frame
+    // loop ends there. Nothing follows the pointer and nothing is draggable.
     const tick = (now: number) => {
       const t = (now - started) / 1000;
+      const total = SETTLE_MS / 1000;
+      if (t >= total) {
+        setRest();
+        return;
+      }
+      const env = Math.pow(1 - t / total, DAMPING);
       const w = (2 * Math.PI) / SWING_PERIOD;
-      const angle = SWING_AMPLITUDE * Math.sin(w * t) + 0.03 * Math.sin(w * 0.37 * t + 1.2);
-      const s = state.current;
-      s.angle = angle;
+      const angle = env * (SWING_AMPLITUDE * Math.sin(w * t) + 0.03 * Math.sin(w * 0.37 * t + 1.2));
+      state.current.angle = angle;
 
       // One rigid chain: the strap runs from the pinned clip at the top to the
       // card's punch slot, and the card hangs along that same line. One angle,
@@ -71,7 +94,7 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       const drop = restLen * Math.cos(angle);
       if (strapBoxRef.current) {
         strapBoxRef.current.style.height = `${restLen + 8}px`;
-        strapBoxRef.current.style.transform = `translateX(-50%) rotate(${angle.toFixed(4)}rad)`;
+        strapBoxRef.current.style.transform = `rotate(${angle.toFixed(4)}rad)`;
       }
       if (cardRef.current) {
         cardRef.current.style.transform = `translate(-50%, 0) translate(${side.toFixed(1)}px, ${drop.toFixed(1)}px) rotate(${angle.toFixed(4)}rad)`;
@@ -151,7 +174,12 @@ export const MonoHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
             style={{ perspective: '1100px', minHeight: '422px' }}
           >
             {/* lanyard webbing: thin, long, with the name printed down its face */}
-            <div ref={strapBoxRef} aria-hidden="true" className="relative" style={{ height: '226px', width: '17px' }}>
+            <div
+              ref={strapBoxRef}
+              aria-hidden="true"
+              className="relative"
+              style={{ height: '226px', width: '17px', transformOrigin: 'top center' }}
+            >
               <div
                 ref={strapInnerRef}
                 className="absolute left-1/2 top-0 h-full origin-top"

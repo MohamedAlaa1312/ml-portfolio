@@ -443,7 +443,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               variant="outline"
               size="sm"
               onClick={() => setSelectedThemeId(null)}
-              className="text-xs border-white/20 text-[var(--a-ink-3)]"
+              className="text-xs border-[var(--a-line-strong)] text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>
@@ -476,22 +476,22 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
 
             let cardBorder = 'border-white/10 hover:border-white/25';
             let badgeComponent = (
-              <span className="px-2 py-0.5 rounded bg-white/5 text-[var(--a-muted)] text-[10px] font-mono uppercase tracking-wider">
+              <span className="px-2 py-0.5 rounded bg-[var(--a-veil)] text-[var(--a-muted)] text-[10px] font-mono uppercase tracking-wider">
                 AVAILABLE
               </span>
             );
 
             if (!theme.isValid) {
-              cardBorder = 'border-rose-500/40 bg-rose-950/10';
+              cardBorder = 'border-[var(--a-bad-line)] bg-[var(--a-bad-bg)]';
               badgeComponent = (
-                <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/40 text-[10px] font-mono uppercase tracking-wider font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--a-bad-bg)] text-[var(--a-bad-ink)] border border-[var(--a-bad-line)] text-[10px] font-mono uppercase tracking-wider font-bold">
                   UNAVAILABLE
                 </span>
               );
             } else if (isActive) {
-              cardBorder = 'border-emerald-500/60 bg-emerald-950/10 shadow-lg shadow-emerald-950/20';
+              cardBorder = 'border-[var(--a-ok-line)] bg-[var(--a-ok-bg)]';
               badgeComponent = (
-                <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 text-[10px] font-mono uppercase tracking-wider font-bold">
+                <span className="px-2 py-0.5 rounded bg-[var(--a-ok-bg)] text-[var(--a-ok-ink)] border border-[var(--a-ok-line)] text-[10px] font-mono uppercase tracking-wider font-bold">
                   ACTIVE
                 </span>
               );
@@ -564,7 +564,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                         {theme.previewMetadata.tags.slice(0, 3).map((tag) => (
                           <span
                             key={tag}
-                            className="px-1.5 py-0.5 rounded bg-white/5 text-[var(--a-muted)] text-[10px]"
+                            className="px-1.5 py-0.5 rounded bg-[var(--a-veil)] text-[var(--a-muted)] text-[10px]"
                           >
                             {tag}
                           </span>
@@ -602,13 +602,13 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                 {/* ----------------------------------------------------------- */}
                 {/* CARD ACTIONS */}
                 {/* ----------------------------------------------------------- */}
-                <div className="pt-6 mt-4 border-t border-white/10 flex items-center justify-between gap-2">
+                <div className="pt-6 mt-4 border-t border-[var(--a-line)] flex items-center justify-between gap-2">
                   <Button
                     type="button"
                     variant="outline"
                     size="sm"
                     onClick={() => handlePreview(theme.id)}
-                    className="text-xs text-[var(--a-ink-3)] hover:text-white border-white/15"
+                    className="text-xs text-[var(--a-ink-3)] hover:text-[var(--a-ink)] border-[var(--a-line)]"
                     aria-label={`Preview ${theme.name}`}
                   >
                     Preview ↗
@@ -621,7 +621,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                       variant="outline"
                       size="sm"
                       disabled
-                      className="text-xs opacity-60 border-emerald-500/40 text-emerald-300 cursor-not-allowed"
+                      className="text-xs opacity-70 border-[var(--a-ok-line)] text-[var(--a-ok-ink)] cursor-not-allowed"
                     >
                       Active Theme
                     </Button>
@@ -656,7 +656,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                       variant="outline"
                       size="sm"
                       disabled
-                      className="text-xs opacity-50 border-rose-500/30 text-rose-400 cursor-not-allowed"
+                      className="text-xs opacity-70 border-[var(--a-bad-line)] text-[var(--a-bad-ink)] cursor-not-allowed"
                     >
                       Unavailable
                     </Button>
@@ -667,10 +667,10 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                       size="sm"
                       onClick={() => handleSaveDraft(theme.id)}
                       disabled={loading}
-                      className="text-xs bg-white/5 hover:bg-white/10 text-white border-white/20 font-semibold"
+                      className="text-xs bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-white border-transparent font-semibold"
                       aria-label={`Select ${theme.name} as Draft`}
                     >
-                      Select Theme
+                      Activate
                     </Button>
                   )}
                 </div>
@@ -716,7 +716,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={() => setPublishModalOpen(false)}
               disabled={loading}
-              className="text-xs border-white/20 text-[var(--a-ink-3)]"
+              className="text-xs border-[var(--a-line-strong)] text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>
@@ -763,7 +763,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
               size="sm"
               onClick={() => setDiscardModalOpen(false)}
               disabled={loading}
-              className="text-xs border-white/20 text-[var(--a-ink-3)]"
+              className="text-xs border-[var(--a-line-strong)] text-[var(--a-ink-3)]"
             >
               Cancel
             </Button>

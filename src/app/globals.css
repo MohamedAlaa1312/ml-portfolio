@@ -309,6 +309,12 @@ html[data-mode='light'] {
   --a-veil-strong: rgba(255, 255, 255, 0.1);
   --a-line-strong: rgba(255, 255, 255, 0.18);
   --a-card: rgba(255, 255, 255, 0.03);
+  --a-ok-ink: #6EE7B7;
+  --a-ok-bg: rgba(16, 185, 129, 0.2);
+  --a-ok-line: rgba(16, 185, 129, 0.5);
+  --a-bad-ink: #FDA4AF;
+  --a-bad-bg: rgba(244, 63, 94, 0.18);
+  --a-bad-line: rgba(244, 63, 94, 0.45);
 }
 
 /* Neon Ember in light mode: the same red, on warm paper instead of near-black.
@@ -339,6 +345,12 @@ html[data-mode='light'][data-admin-theme='ember'] {
   --a-veil: rgba(26, 15, 17, 0.04);
   --a-veil-strong: rgba(26, 15, 17, 0.07);
   --a-card: #FFFFFF;
+  --a-ok-ink: #04664F;
+  --a-ok-bg: rgba(4, 120, 87, 0.12);
+  --a-ok-line: rgba(4, 120, 87, 0.42);
+  --a-bad-ink: #9F1239;
+  --a-bad-bg: rgba(190, 18, 60, 0.1);
+  --a-bad-line: rgba(190, 18, 60, 0.4);
   --a-glow-strong: rgba(200, 20, 47, 0.1);
   --a-glow-soft: rgba(200, 20, 47, 0.04);
 }
@@ -364,6 +376,12 @@ html[data-mode='light'][data-admin-theme='ember'] {
   --a-glow-strong: rgba(32, 148, 138, 0.18);
   --a-glow-soft: rgba(32, 148, 138, 0.06);
   --a-card: var(--m-panel);
+  --a-ok-ink: var(--m-petrol);
+  --a-ok-bg: color-mix(in srgb, var(--m-petrol) 14%, transparent);
+  --a-ok-line: color-mix(in srgb, var(--m-petrol) 45%, transparent);
+  --a-bad-ink: #B42318;
+  --a-bad-bg: rgba(180, 35, 24, 0.1);
+  --a-bad-line: rgba(180, 35, 24, 0.4);
 }
 
 /* ---------------------------------------------------------------------------
