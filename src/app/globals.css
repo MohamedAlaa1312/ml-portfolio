@@ -269,6 +269,14 @@ html[data-mode='light'] {
     radial-gradient(46% 26% at 76% 14%, rgba(32, 148, 138, 0.14), transparent 70%),
     radial-gradient(34% 20% at 8% 62%, rgba(32, 148, 138, 0.09), transparent 72%);
 }
+.ember-root {
+  background-color: var(--a-bg);
+  background-image: var(--a-page-spray), var(--a-page);
+  background-size: 100% 1040px, 100% 100%;
+  background-repeat: repeat-y, no-repeat;
+  color: var(--a-ink);
+}
+
 .mono-root {
   background-color: var(--m-bg);
   background-image: var(--m-spray), var(--m-page);
@@ -296,13 +304,16 @@ html[data-mode='light'] {
   --a-accent: #E01B3C;
   --a-accent-2: #FF2E4D;
   --a-accent-3: #B01227;
-  --a-ink: #F6EFEF;
-  --a-ink-2: #EDE3E4;
-  --a-ink-3: #D9CACC;
+  /* Dark mode reads as white type on near-black: the ink is neutral white
+     rather than a warm off-white, so headings and body copy stay crisp. The
+     reds below are left alone and only carry accents. */
+  --a-ink: #FFFFFF;
+  --a-ink-2: #F4F4F5;
+  --a-ink-3: #E4E5E7;
   --a-ink-warm: #FFD9DE;
-  --a-muted: #B09EA1;
-  --a-muted-2: #A08E92;
-  --a-muted-3: #7A5C61;
+  --a-muted: #BDB8B9;
+  --a-muted-2: #A9A3A4;
+  --a-muted-3: #8B8485;
   --a-glow-strong: rgba(255, 46, 77, 0.16);
   --a-glow-soft: rgba(255, 46, 77, 0.05);
   --a-veil: rgba(255, 255, 255, 0.05);
@@ -315,35 +326,47 @@ html[data-mode='light'] {
   --a-bad-ink: #FDA4AF;
   --a-bad-bg: rgba(244, 63, 94, 0.18);
   --a-bad-line: rgba(244, 63, 94, 0.45);
+  /* The page itself, and the red light the theme throws on it. Both modes read
+     these, so the page colour follows the mode instead of staying dark. */
+  --a-page: linear-gradient(180deg, #2A0A0D 0%, #1A0709 38%, #0C0507 72%, #080506 100%);
+  --a-page-spray: none;
+  --a-halo: rgba(176, 18, 39, 0.22);
+  --a-bloom-1: rgba(255, 46, 77, 0.58);
+  --a-bloom-2: rgba(255, 46, 77, 0.2);
+  --a-bloom-soft: rgba(255, 46, 77, 0.4);
+  --a-portrait-shadow: rgba(0, 0, 0, 0.5);
+  --a-portrait-shadow-soft: rgba(0, 0, 0, 0.75);
 }
 
-/* Neon Ember in light mode: the same red, on warm paper instead of near-black.
-   Only the surfaces, lines and ink flip; the reds stay red so white type on a
-   red button still reads. */
+/* Neon Ember in light mode is the dark palette with its roles swapped: the
+   crimson that carried the page becomes the ink, the near-black backdrop
+   becomes white and pale grey, and the reds stay the same reds so it is still
+   unmistakably Neon Ember rather than a grey copy of it. */
 html[data-mode='light'],
 html[data-mode='light'] [data-admin-theme='ember'],
 html[data-mode='light'][data-admin-theme='ember'] {
-  --a-bg: #FBF4F3;
-  --a-surface: #FFF9F8;
+  --a-bg: #FFFFFF;
+  --a-surface: #FBF9F9;
   --a-panel: #FFFFFF;
-  --a-panel-2: #FAEFED;
-  --a-panel-3: #F7E4E2;
-  --a-deep: #F4E7E5;
+  --a-panel-2: #F8F4F4;
+  --a-panel-3: #F2EAEA;
+  --a-deep: #F6F1F1;
   --a-field: #FFFFFF;
-  --a-line: rgba(26, 15, 17, 0.14);
-  --a-line-strong: rgba(26, 15, 17, 0.24);
-  --a-accent: #C8142F;
-  --a-accent-2: #A50E24;
-  --a-accent-3: #B01227;
-  --a-ink: #1A0F11;
-  --a-ink-2: #2B1C1F;
-  --a-ink-3: #4A3438;
-  --a-ink-warm: #7A2A33;
-  --a-muted: #6E555A;
-  --a-muted-2: #7D6367;
+  --a-line: rgba(42, 10, 13, 0.14);
+  --a-line-strong: rgba(42, 10, 13, 0.26);
+  --a-accent: #B01227;
+  --a-accent-2: #C8142F;
+  --a-accent-3: #9E0F22;
+  /* the dark page's crimson, now carrying the type */
+  --a-ink: #210A0D;
+  --a-ink-2: #34161A;
+  --a-ink-3: #4A2529;
+  --a-ink-warm: #7A1B28;
+  --a-muted: #6B4A4E;
+  --a-muted-2: #7D5A5E;
   --a-muted-3: #97787C;
-  --a-veil: rgba(26, 15, 17, 0.04);
-  --a-veil-strong: rgba(26, 15, 17, 0.07);
+  --a-veil: rgba(42, 10, 13, 0.04);
+  --a-veil-strong: rgba(42, 10, 13, 0.07);
   --a-card: #FFFFFF;
   --a-ok-ink: #04664F;
   --a-ok-bg: rgba(4, 120, 87, 0.12);
@@ -351,8 +374,20 @@ html[data-mode='light'][data-admin-theme='ember'] {
   --a-bad-ink: #9F1239;
   --a-bad-bg: rgba(190, 18, 60, 0.1);
   --a-bad-line: rgba(190, 18, 60, 0.4);
-  --a-glow-strong: rgba(200, 20, 47, 0.1);
-  --a-glow-soft: rgba(200, 20, 47, 0.04);
+  --a-glow-strong: rgba(176, 18, 39, 0.1);
+  --a-glow-soft: rgba(176, 18, 39, 0.04);
+  /* white page, with the theme's red kept as a light spray so the identity
+     still shows through without tinting the paper */
+  --a-page: linear-gradient(180deg, #FFFFFF 0%, #FCFAFA 38%, #F7F3F3 72%, #F2EDED 100%);
+  --a-page-spray:
+    radial-gradient(46% 26% at 76% 14%, rgba(176, 18, 39, 0.07), transparent 70%),
+    radial-gradient(34% 20% at 8% 62%, rgba(176, 18, 39, 0.045), transparent 72%);
+  --a-halo: rgba(176, 18, 39, 0.12);
+  --a-bloom-1: rgba(200, 20, 47, 0.2);
+  --a-bloom-2: rgba(200, 20, 47, 0.07);
+  --a-bloom-soft: rgba(200, 20, 47, 0.16);
+  --a-portrait-shadow: rgba(42, 10, 13, 0.22);
+  --a-portrait-shadow-soft: rgba(42, 10, 13, 0.3);
 }
 [data-admin-theme='mono'] {
   --a-bg: var(--m-bg);
@@ -404,17 +439,17 @@ html[data-mode='light'][data-admin-theme='ember'] {
   --f-accent-line: rgba(245, 158, 11, 0.3);
 }
 html[data-mode='light'][data-site-theme='ember'] {
-  --f-bg: #FBF4F3;
+  --f-bg: #FFFFFF;
   --f-panel: #FFFFFF;
-  --f-line: rgba(26, 15, 17, 0.14);
-  --f-text: #1A0F11;
-  --f-body: #6E555A;
-  --f-accent: #C8142F;
-  --f-accent-hover: #A50E24;
-  --f-accent-text: #A50E24;
+  --f-line: rgba(42, 10, 13, 0.16);
+  --f-text: #210A0D;
+  --f-body: #6B4A4E;
+  --f-accent: #B01227;
+  --f-accent-hover: #C8142F;
+  --f-accent-text: #9E0F22;
   --f-accent-ink: #FFFFFF;
-  --f-accent-soft: rgba(200, 20, 47, 0.08);
-  --f-accent-line: rgba(200, 20, 47, 0.28);
+  --f-accent-soft: rgba(176, 18, 39, 0.08);
+  --f-accent-line: rgba(176, 18, 39, 0.28);
 }
 html[data-site-theme='mono'] {
   --f-bg: var(--m-bg);

@@ -85,7 +85,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
       <Contour opacity={0.55} />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(176,18,39,0.22),transparent_65%)]"
+        className="pointer-events-none absolute inset-x-0 top-1/3 -z-10 h-[420px] bg-[radial-gradient(ellipse_at_center,var(--a-halo),transparent_65%)]"
       />
 
       <div data-hero-root className="relative mx-auto w-full max-w-6xl">
@@ -151,7 +151,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
             <div
               aria-hidden="true"
               style={{ transform: `translate3d(${drift.x * -18}px, ${drift.y * -12}px, 0)` }}
-              className="neon-bloom absolute -inset-x-24 -bottom-24 -top-16 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,46,77,0.58),rgba(255,46,77,0.2)_44%,transparent_76%)] blur-[64px]"
+              className="neon-bloom absolute -inset-x-24 -bottom-24 -top-16 rounded-full bg-[radial-gradient(ellipse_at_center,var(--a-bloom-1),var(--a-bloom-2)_44%,transparent_76%)] blur-[64px]"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -164,7 +164,7 @@ export const AuroraHero: React.FC<ThemeHeroProps> = ({ content, settings }) => {
               className={
                 cutoutMissing
                   ? 'relative h-[52vh] max-h-[460px] w-auto object-cover object-top sm:h-[440px] sm:max-h-[440px]'
-                  : 'relative h-[56vh] max-h-[520px] w-auto object-contain object-bottom drop-shadow-[0_24px_60px_rgba(0,0,0,0.5)] sm:h-[440px] sm:max-h-[440px]'
+                  : 'relative h-[56vh] max-h-[520px] w-auto object-contain object-bottom drop-shadow-[0_24px_60px_var(--a-portrait-shadow)] sm:h-[440px] sm:max-h-[440px]'
               }
             />
           </div>

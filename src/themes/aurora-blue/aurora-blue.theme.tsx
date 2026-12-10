@@ -30,6 +30,8 @@ export const auroraBlueTheme: ThemeDefinition = {
     tags: ['Dark', 'Red', 'Neon', 'Display Type', 'Carousel', 'Glass Navigation'],
     author: 'Portfolio Core Architecture',
   },
+  containerClass:
+    'ember-root min-h-screen flex flex-col font-sans selection:bg-[#FF2E4D]/30 selection:text-[#FFD9DE] overflow-x-hidden w-full',
   tokens: auroraBlueTokens,
   layout: {
     containerMaxWidth: 'max-w-6xl',
