@@ -1,0 +1,24 @@
+const puppeteer=require('puppeteer-core');
+(async()=>{
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--disable-dev-shm-usage']});
+const p=await b.newPage();
+await p.setViewport({width:1440,height:900});
+await p.goto('https://ml-portfolio-theta.vercel.app/',{waitUntil:'networkidle2',timeout:60000});
+await p.evaluate(()=>localStorage.setItem('site-mode','dark'));
+await p.reload({waitUntil:'networkidle2'});
+await new Promise(r=>setTimeout(r,2500));
+await p.evaluate(()=>document.getElementById('projects').scrollIntoView({block:'start'}));
+await new Promise(r=>setTimeout(r,2500));
+const box=await p.evaluate(()=>{const it=[...document.querySelectorAll('[data-dock-item]')]; const a=it[0].getBoundingClientRect(); const z=it[it.length-1].getBoundingClientRect(); return {x0:Math.round(a.left),x1:Math.round(z.right),y:Math.round(a.top+90),n:it.length};});
+await p.screenshot({path:'/downloads/live-dock-idle.png'});
+await p.mouse.move(box.x0+(box.x1-box.x0)*0.45, box.y); await new Promise(r=>setTimeout(r,450));
+await p.screenshot({path:'/downloads/live-dock-mid.png'});
+const t=await p.evaluate(()=>{const it=[...document.querySelectorAll('[data-dock-item]')]; const e=it[Math.floor(it.length/2)]; const r=e.getBoundingClientRect(); return {x:Math.round(r.left+r.width/2),y:Math.round(r.top+r.height/2)};});
+await p.mouse.move(t.x,t.y); await new Promise(r=>setTimeout(r,600));
+await p.screenshot({path:'/downloads/live-dock-hovered.png'});
+const scales=await p.evaluate(()=>[...document.querySelectorAll('[data-dock-item]')].map(e=>+getComputedStyle(e).transform.split('(')[1].split(',')[0]).map(v=>+v.toFixed(3)));
+await p.mouse.move(5,5); await new Promise(r=>setTimeout(r,700));
+const settled=await p.evaluate(()=>[...document.querySelectorAll('[data-dock-item]')].map(e=>+getComputedStyle(e).transform.split('(')[1].split(',')[0]).map(v=>+v.toFixed(3)));
+console.log(JSON.stringify({box,scales,settled}));
+await b.close();
+})();

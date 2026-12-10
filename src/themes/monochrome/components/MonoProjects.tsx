@@ -70,13 +70,24 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
   const frameRef = useRef(0);
   const pendingX = useRef<number | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
+  // A touch screen has no hover, so the description would never appear: there
+  // it simply stays visible.
+  const [noHover, setNoHover] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduceMotion(query.matches);
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverQuery = window.matchMedia('(hover: none)');
+    const sync = () => {
+      setReduceMotion(motionQuery.matches);
+      setNoHover(hoverQuery.matches);
+    };
     sync();
-    query.addEventListener('change', sync);
-    return () => query.removeEventListener('change', sync);
+    motionQuery.addEventListener('change', sync);
+    hoverQuery.addEventListener('change', sync);
+    return () => {
+      motionQuery.removeEventListener('change', sync);
+      hoverQuery.removeEventListener('change', sync);
+    };
   }, []);
 
   /**
@@ -213,7 +224,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                     }
                     handleArrow(event, i);
                   }}
-                  className="group relative h-[356px] w-full cursor-pointer"
+                  className="group relative h-[280px] w-full cursor-pointer"
                   style={{
                     // Flat, no tilt and no perspective: only a shadow that
                     // deepens under the pointer, which is the plain hover state
@@ -254,7 +265,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         boxShadow: `inset 0 0 0 1px ${tint}55, inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 rgba(255,255,255,0.4)`,
                       }}
                     >
-                    <div className="relative h-[150px] w-full overflow-hidden sm:h-[176px]">
+                    <div className="relative h-[123px] w-full overflow-hidden">
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -273,11 +284,22 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-                    <div className="flex h-[158px] flex-col gap-2 overflow-hidden px-4 pb-4 pt-3 sm:h-[132px]">
-                      <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
-                      <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#CDBFA9]">
-                        {project.short_description}
-                      </p>
+                    <div className="flex h-[111px] flex-col overflow-hidden px-4 pb-2 pt-2">
+                      <h3 className="line-clamp-2 text-[14px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
+                      {/* The description and the action appear with the swell.
+                          Their space is reserved at rest, so nothing in the row
+                          moves when they fade in. Reduced motion shows them
+                          without the transition. */}
+                      <div
+                        className={`mt-1 transition-all duration-200 ease-out ${
+                          isOpen || reduceMotion || noHover
+                            ? 'translate-y-0 opacity-100'
+                            : 'pointer-events-none translate-y-1 opacity-0'
+                        }`}
+                      >
+                        <p className="line-clamp-2 text-[12px] leading-snug text-[#CDBFA9]">
+                          {project.short_description}
+                        </p>
                       {/* The whole folder is the click target, so the button
                           only appears where it adds something: on the folder
                           that is open, and on the front one, which is the only
@@ -289,12 +311,13 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                             event.stopPropagation();
                             setSelected(project);
                           }}
-                          className="mt-2 inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
+                          className="mt-auto inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
                         >
                           Details
                           <span aria-hidden="true">→</span>
                         </button>
                       )}
+                      </div>
                     </div>
                     </div>
                   </div>
