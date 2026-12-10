@@ -95,7 +95,7 @@ export const AuroraContact: React.FC<ThemeContactProps> = ({ content, settings }
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="rounded-3xl border border-[var(--a-line)] bg-white/[0.03] p-6 sm:p-8">
+        <form onSubmit={onSubmit} className="rounded-3xl border border-[var(--a-line)] bg-[var(--a-card)] p-6 sm:p-8">
           <div className="space-y-4">
             <label className="block text-xs uppercase tracking-[0.14em] text-[var(--a-muted-2)]">
               Name

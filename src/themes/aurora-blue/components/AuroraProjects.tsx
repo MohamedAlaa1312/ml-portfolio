@@ -62,7 +62,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
         </div>
 
         {projects.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-white/[0.03] p-6 text-sm text-[var(--a-ink-3)]">
+          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-[var(--a-card)] p-6 text-sm text-[var(--a-ink-3)]">
             No projects are published yet.
           </p>
         ) : (
@@ -80,7 +80,7 @@ export const AuroraProjects: React.FC<ThemeProjectsProps> = ({ content, projects
                 >
                   <article
                     data-project-card="true"
-                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--a-line)] bg-white/[0.03] transition-colors hover:border-[var(--a-line-strong)]"
+                    className="flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--a-line)] bg-[var(--a-card)] transition-colors hover:border-[var(--a-line-strong)]"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--a-panel)]">
                       {image ? (

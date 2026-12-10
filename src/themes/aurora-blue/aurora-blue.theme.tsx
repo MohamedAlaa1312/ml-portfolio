@@ -55,9 +55,9 @@ export const auroraBlueTheme: ThemeDefinition = {
     FooterRenderer: (props) => <AuroraFooter {...props} />,
     CustomSectionRenderer: ({ section }) => (
       <section id={section.slug} className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-6xl rounded-3xl border border-white/10 bg-white/[0.03] p-8">
-          <p className="text-[11px] uppercase tracking-[0.18em] text-[#FF2E4D]">{section.type}</p>
-          <h3 className="mt-2 font-display text-2xl font-bold text-[#F6EFEF]">{section.title}</h3>
+        <div className="mx-auto max-w-6xl rounded-3xl border border-[var(--a-line)] bg-[var(--a-card)] p-8">
+          <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--a-accent-2)]">{section.type}</p>
+          <h3 className="mt-2 font-display text-2xl font-bold text-[var(--a-ink)]">{section.title}</h3>
         </div>
       </section>
     ),

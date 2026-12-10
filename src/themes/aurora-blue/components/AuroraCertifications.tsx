@@ -55,7 +55,7 @@ export const AuroraCertifications: React.FC<ThemeCertificationsProps> = ({ conte
         )}
 
         {items.length === 0 ? (
-          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-white/[0.03] p-6 text-sm text-[var(--a-muted-2)]">
+          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-[var(--a-card)] p-6 text-sm text-[var(--a-muted-2)]">
             No certifications are published yet.
           </p>
         ) : (
@@ -64,7 +64,7 @@ export const AuroraCertifications: React.FC<ThemeCertificationsProps> = ({ conte
               const image = imageOf(cert);
               return (
                 <Reveal as="li" key={cert.id} delayMs={index * 50}>
-                  <div className="flex h-full flex-col rounded-2xl border border-[var(--a-line)] bg-white/[0.03] p-4">
+                  <div className="flex h-full flex-col rounded-2xl border border-[var(--a-line)] bg-[var(--a-card)] p-4">
                     {image ? (
                       <button
                         type="button"

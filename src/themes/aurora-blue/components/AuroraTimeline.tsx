@@ -114,7 +114,7 @@ export const AuroraTimeline: React.FC<ThemeExperienceProps> = ({ content, experi
         </div>
 
         {published.length === 0 && (
-          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-white/[0.03] p-6 text-sm text-[var(--a-muted-2)]">
+          <p className="mt-10 rounded-2xl border border-[var(--a-line)] bg-[var(--a-card)] p-6 text-sm text-[var(--a-muted-2)]">
             No experience entries are published yet.
           </p>
         )}
