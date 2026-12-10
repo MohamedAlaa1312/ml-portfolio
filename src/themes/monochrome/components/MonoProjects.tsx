@@ -69,6 +69,10 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
   const rowRef = useRef<HTMLDivElement | null>(null);
   const frameRef = useRef(0);
   const pendingX = useRef<number | null>(null);
+  // Up to five folders share the row. From six they would squeeze until the
+  // titles broke, so the row becomes a rail of folders at their own width that
+  // scrolls sideways; the swell keeps working across it.
+  const rail = projects.length >= 6;
   const [reduceMotion, setReduceMotion] = useState(false);
   // A touch screen has no hover, so the description would never appear: there
   // it simply stays visible.
@@ -172,9 +176,17 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
       {projects.length === 0 ? (
         <p className="mx-auto mt-12 max-w-[1180px] text-sm text-[var(--m-muted-2)]">No published projects yet.</p>
       ) : (
+        <div className={rail ? 'lg:-mt-20' : undefined}>
         <div
           ref={rowRef}
-          className="mx-auto mt-14 flex max-w-[1180px] snap-x snap-mandatory gap-4 overflow-x-auto pb-8 lg:mt-20 lg:items-end lg:gap-6 lg:snap-none lg:overflow-visible lg:pb-10"
+          className={`mx-auto mt-14 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-8 lg:mt-20 lg:items-end lg:gap-6 lg:pb-10 ${
+            rail
+              ? // Room for the swell inside the scroller: padding is where a
+                // scaled folder is allowed to grow before it is clipped, so the
+                // extra 32px each side and 80px on top keep it whole.
+                'max-w-[1180px] lg:max-w-[1244px] lg:scroll-px-8 lg:px-8 lg:pt-20 lg:snap-x lg:snap-mandatory lg:overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
+              : 'max-w-[1180px] lg:snap-none lg:overflow-visible'
+          }`}
           onPointerMove={handlePointerMove}
           onPointerLeave={handlePointerLeave}
         >
@@ -186,7 +198,9 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
               <div
                 key={project.id}
                 data-dock-item
-                className="shrink-0 snap-center w-[74vw] sm:w-[52vw] lg:w-0 lg:flex-1"
+                className={`shrink-0 snap-center w-[74vw] sm:w-[52vw] ${
+                  rail ? 'lg:w-[217px] lg:flex-none lg:snap-start' : 'lg:w-0 lg:flex-1'
+                }`}
                 style={{
                   // The dock swell: a transform only, so the row's layout never
                   // moves and the pointer never lands on a shifting target.
@@ -331,6 +345,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
               </div>
             );
           })}
+        </div>
         </div>
       )}
       <ProjectDetailsModal project={selected} isOpen={Boolean(selected)} onClose={() => { setSelected(null); setOpenIndex(null); }} variant="mono" />
