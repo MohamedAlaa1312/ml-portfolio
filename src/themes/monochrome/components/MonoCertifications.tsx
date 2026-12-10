@@ -48,7 +48,7 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
     <section id="certifications" className="relative overflow-hidden px-4 py-16 sm:px-6 sm:py-24">
       <Contour opacity={0.3} />
       <div className="relative mx-auto max-w-6xl">
-        <MonoSectionRail index="06" label="Certifications" metric="Verified" />
+        <MonoSectionRail index="06" label="Certifications" />
         <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-[var(--m-ink)] sm:text-4xl">
           {content?.title || 'Certifications'}
         </h2>
@@ -88,20 +88,27 @@ export const MonoCertifications: React.FC<ThemeCertificationsProps> = ({ content
                       </button>
                     ) : null}
 
-                    <p className="mt-4 text-[11px] uppercase tracking-[0.16em] text-[var(--m-ink)]">{cert.issuer}</p>
+                    <p className="mt-4 break-words text-[11px] uppercase leading-relaxed tracking-[0.12em] text-[var(--m-ink)]">
+                      {cert.issuer}
+                    </p>
                     <h3 className="mt-2 text-base font-semibold leading-snug text-[var(--m-ink)]">{cert.title}</h3>
                     <p className="mt-2 text-xs text-[var(--m-muted-2)]">{cert.issue_date}</p>
-                    {cert.credential_url && (
-                      <a
-                        href={cert.credential_url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="mt-4 inline-flex w-fit items-center gap-1.5 rounded-[7px] border border-[var(--m-paper)]/50 bg-[var(--m-paper)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:bg-[var(--m-paper)]/25 hover:text-[var(--m-bg)]"
-                      >
-                        Verify
-                        <span aria-hidden="true">↗</span>
-                      </a>
+                    {cert.description && (
+                      <p className="mt-3 text-xs leading-relaxed text-[var(--m-muted-2)]">{cert.description}</p>
                     )}
+                    <div className="mt-auto pt-4">
+                      {cert.credential_url && (
+                        <a
+                          href={cert.credential_url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex w-fit items-center gap-1.5 rounded-[7px] border border-[var(--m-paper)]/50 bg-[var(--m-paper)]/15 px-3 py-1.5 text-xs font-semibold text-[var(--m-ink)] transition-colors hover:border-[var(--m-ink)] hover:bg-[var(--m-paper)]/25 hover:text-[var(--m-bg)]"
+                        >
+                          Verify
+                          <span aria-hidden="true">↗</span>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </Reveal>
               );
