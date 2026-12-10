@@ -667,7 +667,7 @@ export const ThemesManager: React.FC<ThemesManagerProps> = ({
                       size="sm"
                       onClick={() => handleSaveDraft(theme.id)}
                       disabled={loading}
-                      className="text-xs bg-[var(--a-accent)] hover:bg-[var(--a-accent-2)] text-white border-transparent font-semibold"
+                      className="!bg-[var(--a-accent)] hover:!bg-[var(--a-accent-2)] !text-white !border-transparent text-xs font-semibold"
                       aria-label={`Select ${theme.name} as Draft`}
                     >
                       Activate
