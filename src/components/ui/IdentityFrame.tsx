@@ -27,16 +27,16 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
 }) => {
   return (
     <div
-      className={`relative w-full rounded-3xl bg-[#170D10] border border-white/10 p-6 md:p-10 shadow-2xl overflow-hidden ${className}`}
+      className={`relative w-full rounded-3xl bg-[var(--a-panel)] border border-white/10 p-6 md:p-10 shadow-2xl overflow-hidden ${className}`}
     >
       {/* Subtle Ambient Technical Glow */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#E01B3C]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--a-accent)]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-12 relative z-10">
         {/* Large Prominent Profile Photo Frame */}
         <div className="relative shrink-0 group">
-          <div className="absolute -inset-1.5 bg-gradient-to-br from-[#E01B3C]/40 via-[#4A0F14]/20 to-transparent rounded-3xl blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
-          <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden bg-[#201014] border-2 border-white/15 shadow-2xl">
+          <div className="absolute -inset-1.5 bg-gradient-to-br from-[var(--a-accent)]/40 via-[var(--a-line)]/20 to-transparent rounded-3xl blur-sm opacity-70 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="relative w-44 h-44 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-2xl overflow-hidden bg-[var(--a-panel-2)] border-2 border-white/15 shadow-2xl">
             {avatarUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
@@ -45,12 +45,12 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
                 className="w-full h-full object-cover object-top"
               />
             ) : (
-              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#241216] to-[#170D10] text-[#B09EA1] p-4 text-center">
+              <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[var(--a-field)] to-[var(--a-panel)] text-[var(--a-muted)] p-4 text-center">
                 <span className="text-4xl mb-2">👤</span>
-                <span className="text-xs font-mono text-[#FF2E4D] font-semibold">
+                <span className="text-xs font-mono text-[var(--a-accent-2)] font-semibold">
                   {name}
                 </span>
-                <span className="text-[10px] font-mono text-[#A08E92] mt-1">
+                <span className="text-[10px] font-mono text-[var(--a-muted-2)] mt-1">
                   Profile Portrait
                 </span>
               </div>
@@ -64,15 +64,15 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
             {title || 'Machine Learning Engineer'}
           </Badge>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#F6EFEF] leading-tight">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[var(--a-ink)] leading-tight">
             {name}
           </h1>
 
-          <p className="text-base sm:text-lg text-[#FF2E4D]/90 font-mono font-medium">
+          <p className="text-base sm:text-lg text-[var(--a-accent-2)]/90 font-mono font-medium">
             {title}
           </p>
 
-          <p className="text-sm md:text-base text-[#B09EA1] max-w-xl leading-relaxed">
+          <p className="text-sm md:text-base text-[var(--a-muted)] max-w-xl leading-relaxed">
             {introduction}
           </p>
 
@@ -85,7 +85,7 @@ export const IdentityFrame: React.FC<IdentityFrameProps> = ({
 
           {/* Social Links */}
           {socials && (
-            <div className="pt-3 flex items-center justify-center lg:justify-start gap-4 text-[#B09EA1]">
+            <div className="pt-3 flex items-center justify-center lg:justify-start gap-4 text-[var(--a-muted)]">
               {socials}
             </div>
           )}

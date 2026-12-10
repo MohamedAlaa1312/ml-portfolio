@@ -13,13 +13,13 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 export const buttonVariantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[#E01B3C] hover:bg-[#D97706] active:bg-[#B45309] text-[#080506] shadow-md shadow-[#E01B3C]/20 border border-[#FF2E4D]/30',
+    'bg-[var(--a-accent)] hover:bg-[#D97706] active:bg-[#B45309] text-[var(--a-bg)] shadow-md shadow-[var(--a-accent)]/20 border border-[var(--a-accent-2)]/30',
   secondary:
-    'bg-[#241216] hover:bg-[#232D45] active:bg-[#201014] text-[#F6EFEF] border border-white/10 hover:border-white/20',
+    'bg-[var(--a-field)] hover:bg-[#232D45] active:bg-[var(--a-panel-2)] text-[var(--a-ink)] border border-white/10 hover:border-white/20',
   ghost:
-    'bg-transparent hover:bg-white/5 active:bg-white/10 text-[#D9CACC] hover:text-[#F6EFEF] border border-transparent',
+    'bg-transparent hover:bg-white/5 active:bg-white/10 text-[var(--a-ink-3)] hover:text-[var(--a-ink)] border border-transparent',
   outline:
-    'bg-transparent hover:bg-[#E01B3C]/10 active:bg-[#E01B3C]/20 text-[#FF2E4D] border border-[#E01B3C]/30 hover:border-[#E01B3C]/60',
+    'bg-transparent hover:bg-[var(--a-accent)]/10 active:bg-[var(--a-accent)]/20 text-[var(--a-accent-2)] border border-[var(--a-accent)]/30 hover:border-[var(--a-accent)]/60',
   destructive:
     'bg-[#DC2626] hover:bg-[#B91C1C] active:bg-[#991B1B] text-white shadow-md shadow-red-500/20 border border-red-500/30',
 };

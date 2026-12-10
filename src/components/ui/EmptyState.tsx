@@ -20,17 +20,17 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
 }) => {
   return (
     <div
-      className={`flex flex-col items-center justify-center text-center p-12 rounded-2xl bg-[#170D10] border border-white/5 max-w-lg mx-auto ${className}`}
+      className={`flex flex-col items-center justify-center text-center p-12 rounded-2xl bg-[var(--a-panel)] border border-white/5 max-w-lg mx-auto ${className}`}
     >
-      <div className="w-14 h-14 rounded-2xl bg-[#201014] border border-white/10 flex items-center justify-center text-2xl mb-4 shadow-inner">
+      <div className="w-14 h-14 rounded-2xl bg-[var(--a-panel-2)] border border-white/10 flex items-center justify-center text-2xl mb-4 shadow-inner">
         {icon}
       </div>
 
-      <h4 className="text-lg font-bold text-[#F6EFEF] mb-2">
+      <h4 className="text-lg font-bold text-[var(--a-ink)] mb-2">
         {title}
       </h4>
 
-      <p className="text-xs md:text-sm text-[#B09EA1] max-w-sm mb-6 leading-relaxed">
+      <p className="text-xs md:text-sm text-[var(--a-muted)] max-w-sm mb-6 leading-relaxed">
         {description}
       </p>
 

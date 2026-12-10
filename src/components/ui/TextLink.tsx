@@ -16,9 +16,9 @@ export const TextLink: React.FC<TextLinkProps> = ({
   ...props
 }) => {
   const variantStyles = {
-    amber: 'text-[#FF2E4D] hover:text-[#FF2E4D] underline-offset-4 hover:underline',
-    subtle: 'text-[#EDE3E4] hover:text-[#FF2E4D] underline-offset-4 hover:underline',
-    muted: 'text-[#B09EA1] hover:text-[#EDE3E4] underline-offset-4 hover:underline',
+    amber: 'text-[var(--a-accent-2)] hover:text-[var(--a-accent-2)] underline-offset-4 hover:underline',
+    subtle: 'text-[var(--a-ink-2)] hover:text-[var(--a-accent-2)] underline-offset-4 hover:underline',
+    muted: 'text-[var(--a-muted)] hover:text-[var(--a-ink-2)] underline-offset-4 hover:underline',
   };
 
   const content = (

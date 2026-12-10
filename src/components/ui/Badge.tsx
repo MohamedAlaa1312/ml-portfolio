@@ -8,21 +8,21 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const variantStyles: Record<BadgeVariant, string> = {
-  default: 'bg-white/5 text-[#D9CACC] border-white/10',
-  accent: 'bg-[#E01B3C]/10 text-[#FF2E4D] border-[#E01B3C]/30',
-  gold: 'bg-[#FF2E4D]/10 text-[#FF2E4D] border-[#FF2E4D]/30',
+  default: 'bg-white/5 text-[var(--a-ink-3)] border-white/10',
+  accent: 'bg-[var(--a-accent)]/10 text-[var(--a-accent-2)] border-[var(--a-accent)]/30',
+  gold: 'bg-[var(--a-accent-2)]/10 text-[var(--a-accent-2)] border-[var(--a-accent-2)]/30',
   crimson: 'bg-red-500/10 text-red-400 border-red-500/30',
   success: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
-  outline: 'bg-transparent text-[#B09EA1] border-white/15',
+  outline: 'bg-transparent text-[var(--a-muted)] border-white/15',
 };
 
 const dotStyles: Record<BadgeVariant, string> = {
-  default: 'bg-[#B09EA1]',
-  accent: 'bg-[#E01B3C] animate-pulse',
-  gold: 'bg-[#FF2E4D]',
+  default: 'bg-[var(--a-muted)]',
+  accent: 'bg-[var(--a-accent)] animate-pulse',
+  gold: 'bg-[var(--a-accent-2)]',
   crimson: 'bg-red-500',
   success: 'bg-emerald-400 animate-pulse',
-  outline: 'bg-[#A08E92]',
+  outline: 'bg-[var(--a-muted-2)]',
 };
 
 export const Badge: React.FC<BadgeProps> = ({

@@ -31,16 +31,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-mono font-medium text-[#D9CACC] flex items-center gap-1"
+            className="text-xs font-mono font-medium text-[var(--a-ink-3)] flex items-center gap-1"
           >
             <span>{label}</span>
-            {required && <span className="text-[#E01B3C]">*</span>}
+            {required && <span className="text-[var(--a-accent)]">*</span>}
           </label>
         )}
 
         <div className="relative flex items-center">
           {leftIcon && (
-            <div className="absolute left-3.5 flex items-center pointer-events-none text-[#B09EA1]">
+            <div className="absolute left-3.5 flex items-center pointer-events-none text-[var(--a-muted)]">
               {leftIcon}
             </div>
           )}
@@ -50,16 +50,16 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             required={required}
             disabled={disabled}
-            className={`w-full bg-[#201014] border text-[#F6EFEF] text-sm rounded-xl px-4 py-3 placeholder:text-[#A08E92] transition-all duration-150 focus-ring disabled:opacity-50 disabled:cursor-not-allowed ${
+            className={`w-full bg-[var(--a-panel-2)] border text-[var(--a-ink)] text-sm rounded-xl px-4 py-3 placeholder:text-[var(--a-muted-2)] transition-all duration-150 focus-ring disabled:opacity-50 disabled:cursor-not-allowed ${
               error
                 ? 'border-red-500/50 focus:border-red-500'
-                : 'border-white/10 hover:border-white/20 focus:border-[#E01B3C]/50'
+                : 'border-white/10 hover:border-white/20 focus:border-[var(--a-accent)]/50'
             } ${leftIcon ? 'pl-10' : ''} ${rightIcon ? 'pr-10' : ''} ${className}`}
             {...props}
           />
 
           {rightIcon && (
-            <div className="absolute right-3.5 flex items-center text-[#B09EA1]">
+            <div className="absolute right-3.5 flex items-center text-[var(--a-muted)]">
               {rightIcon}
             </div>
           )}
@@ -67,7 +67,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
 
         {error && <p className="text-xs text-red-400 font-mono mt-0.5">{error}</p>}
         {!error && helperText && (
-          <p className="text-xs text-[#A08E92] font-mono mt-0.5">{helperText}</p>
+          <p className="text-xs text-[var(--a-muted-2)] font-mono mt-0.5">{helperText}</p>
         )}
       </div>
     );

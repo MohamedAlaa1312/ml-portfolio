@@ -11,7 +11,7 @@ export const Divider: React.FC<DividerProps> = ({
 }) => {
   if (variant === 'gradient') {
     return (
-      <div className={`w-full h-[1px] bg-gradient-to-r from-transparent via-[#E01B3C]/30 to-transparent my-8 ${className}`} />
+      <div className={`w-full h-[1px] bg-gradient-to-r from-transparent via-[var(--a-accent)]/30 to-transparent my-8 ${className}`} />
     );
   }
 
@@ -19,7 +19,7 @@ export const Divider: React.FC<DividerProps> = ({
     return (
       <div className={`relative flex items-center justify-center my-8 ${className}`}>
         <div className="w-full h-[1px] bg-white/10" />
-        <div className="absolute px-3 bg-[#080506] text-[10px] font-mono text-[#A08E92] tracking-widest uppercase">
+        <div className="absolute px-3 bg-[var(--a-bg)] text-[10px] font-mono text-[var(--a-muted-2)] tracking-widest uppercase">
           {"// SYS //"}
         </div>
       </div>
