@@ -84,7 +84,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                   data-folder
                   onMouseEnter={() => setOpenIndex(i)}
                   onFocus={() => setOpenIndex(i)}
-                  className="group relative h-full w-full transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
+                  className="group relative h-[356px] w-full transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
                   style={{
                     // Hovering lifts one out and raises it above its neighbour, so
                     // it shows itself whole without resizing the row.
@@ -100,26 +100,37 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                     className="absolute inset-x-[3%] top-2 bottom-0 rounded-[14px] opacity-80"
                     style={{ background: `linear-gradient(160deg, ${tint}44, rgba(0,0,0,0.5))` }}
                   />
+                  {/* beige folder stock: the frame the coloured body sits in */}
                   <div
                     className="relative h-full transition-all duration-[520ms]"
                     style={{
                       clipPath: FOLDER_CLIP,
-                      background: FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
-                      // the lit left edge is what tells the eye it sits on top
+                      background: 'linear-gradient(180deg,#F7EFE0 0%,#EFE4D2 58%,#E2D3B9 100%)',
                       boxShadow: isOpen
-                        ? `inset 2px 0 0 ${tint}cc, inset 0 2px 0 rgba(255,255,255,0.22), inset -1px -1px 0 rgba(255,255,255,0.12)`
-                        : `inset 2px 0 0 ${tint}88, inset 0 2px 0 rgba(255,255,255,0.14), inset -1px -1px 0 rgba(255,255,255,0.08)`,
+                        ? 'inset 0 1px 0 rgba(255,255,255,0.7), inset 0 -1px 0 rgba(0,0,0,0.12)'
+                        : 'inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(0,0,0,0.1)',
                     }}
                   >
+                    {/* the fold line under the tab */}
                     <div
                       aria-hidden="true"
-                      className="absolute inset-x-0 top-0 h-[40px]"
-                      style={{
-                        background: `linear-gradient(180deg, ${tint}33, transparent)`,
-                        clipPath: 'polygon(0 26px, 12px 26px, 30px 4px, 52% 4px, 56% 40px, 0 40px)',
-                      }}
+                      className="absolute inset-x-0 top-[30px] h-px"
+                      style={{ background: 'linear-gradient(90deg, rgba(0,0,0,0.14), rgba(0,0,0,0.05) 60%, transparent)' }}
                     />
-                    <div className="relative w-full overflow-hidden" style={{ marginTop: '30px', height: '190px' }}>
+
+                    {/* the coloured body: inset, so the beige edge frames it */}
+                    <div
+                      className="absolute overflow-hidden rounded-[4px]"
+                      style={{
+                        left: '10px',
+                        right: '10px',
+                        top: '36px',
+                        bottom: '10px',
+                        background: FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
+                        boxShadow: `inset 0 0 0 1px ${tint}55, inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 rgba(255,255,255,0.4)`,
+                      }}
+                    >
+                    <div className="relative w-full overflow-hidden" style={{ height: '176px' }}>
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -138,7 +149,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-                    <div className="flex h-[132px] flex-col gap-2 overflow-hidden px-5 pb-4 pt-3">
+                    <div className="flex h-[132px] flex-col gap-2 overflow-hidden px-4 pb-4 pt-3">
                       <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
                       <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#B8AA95]">
                         {project.short_description}
@@ -151,6 +162,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         Details
                         <span aria-hidden="true">→</span>
                       </button>
+                    </div>
                     </div>
                   </div>
                 </article>
