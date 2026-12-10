@@ -13,7 +13,9 @@ import { MediaSelectorModal } from '@/components/admin/media/MediaSelectorModal'
 interface ProjectFormProps {
   initialData?: Project | null;
   availableSkills?: Skill[];
-  onSubmit: (data: Partial<Project>) => Promise<void>;
+  /** Folder colour this project already has, if the owner picked one. */
+  initialFolderColor?: string;
+  onSubmit: (data: Partial<Project> & { folderColor?: string }) => Promise<void>;
   onCancel: () => void;
   isLoading?: boolean;
 }
@@ -35,12 +37,16 @@ function generateSlug(text: string): string {
 export const ProjectForm: React.FC<ProjectFormProps> = ({
   initialData,
   availableSkills = [],
+  initialFolderColor = '',
   onSubmit,
   onCancel,
   isLoading = false,
 }) => {
   // Form fields
   const [title, setTitle] = useState(initialData?.title || '');
+  // The folder colour is stored with the Projects section, not on the project
+  // row, so leaving it empty keeps the theme's own cycling palette.
+  const [folderColor, setFolderColor] = useState(initialFolderColor || '');
   const [slug, setSlug] = useState(initialData?.slug || '');
   const [isSlugCustomized, setIsSlugCustomized] = useState(Boolean(initialData?.slug));
   const [shortDescription, setShortDescription] = useState(initialData?.short_description || '');
@@ -343,7 +349,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
 
     const finalThumbnail = thumbnailUrl.trim() || galleryUrls[0] || null;
 
-    const payload: Partial<Project> & { gallery?: string[] } = {
+    const payload: Partial<Project> & { gallery?: string[]; folderColor?: string } = {
       ...(initialData?.id ? { id: initialData.id } : {}),
       title: title.trim(),
       slug: finalSlug,
@@ -360,6 +366,7 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
       status,
       enabled,
       ...(parsedOrder !== undefined ? { display_order: parsedOrder } : {}),
+      folderColor: folderColor.trim(),
     };
 
     try {
@@ -815,6 +822,52 @@ export const ProjectForm: React.FC<ProjectFormProps> = ({
             placeholder="https://huggingface.co/spaces/... or https://demo..."
           />
           {errors.live_url && <p className="text-xs text-red-400 mt-1">{errors.live_url}</p>}
+        </div>
+      </div>
+
+      {/* 6b. Folder colour on the public projects shelf */}
+      <div className="p-4 bg-white/[0.02] border border-white/10 rounded-xl space-y-3">
+        <div>
+          <label className="text-xs font-semibold uppercase tracking-wider text-[var(--a-ink-3)]">
+            Folder Colour
+          </label>
+          <p className="text-[11px] text-[var(--a-muted)] mt-0.5">
+            The colour of this project&apos;s folder on the Monochrome projects shelf. Leave it empty to
+            keep the theme&apos;s own colour for this position.
+          </p>
+        </div>
+        <div className="flex items-center gap-3">
+          <input
+            type="color"
+            value={folderColor || '#20948A'}
+            onChange={(e) => {
+              setFolderColor(e.target.value.toUpperCase());
+              setIsDirty(true);
+            }}
+            aria-label="Folder colour"
+            className="h-9 w-14 cursor-pointer rounded-lg border border-[var(--a-line-strong)] bg-transparent p-1"
+          />
+          <Input
+            value={folderColor}
+            onChange={(e) => {
+              setFolderColor(e.target.value);
+              setIsDirty(true);
+            }}
+            placeholder="#20948A"
+            className="max-w-[140px] font-mono text-xs uppercase"
+          />
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setFolderColor('');
+              setIsDirty(true);
+            }}
+            className="text-xs text-[var(--a-ink-3)]"
+          >
+            Use theme colour
+          </Button>
         </div>
       </div>
 

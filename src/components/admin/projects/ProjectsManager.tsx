@@ -13,13 +13,17 @@ import type { Project, Skill } from '@/lib/supabase/types';
 interface ProjectsManagerProps {
   initialProjects: Project[];
   availableSkills?: Skill[];
+  /** Folder colour per project id, as stored on the Projects section. */
+  initialFolderColors?: Record<string, string>;
 }
 
 export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
   initialProjects,
   availableSkills = [],
+  initialFolderColors = {},
 }) => {
   const [projects, setProjects] = useState<Project[]>(initialProjects);
+  const [folderColors, setFolderColors] = useState<Record<string, string>>(initialFolderColors);
 
   // Search & Filter
   const [searchQuery, setSearchQuery] = useState('');
@@ -75,11 +79,15 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
   // CRUD OPERATIONS
   // ---------------------------------------------------------------------------
 
-  const handleSave = async (payload: Partial<Project>) => {
+  const handleSave = async (payload: Partial<Project> & { folderColor?: string }) => {
     setIsSaving(true);
     setFeedback(null);
 
     try {
+      // The folder colour is not a project column: it is kept with the Projects
+      // section, so it is stripped here and saved separately once the project
+      // has an id to key it by.
+      const { folderColor, ...projectPayload } = payload;
       const isEdit = Boolean(editingProject?.id);
       const url = isEdit ? `/api/admin/projects/${editingProject!.id}` : '/api/admin/projects';
       const method = isEdit ? 'PUT' : 'POST';
@@ -87,7 +95,7 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
+        body: JSON.stringify(projectPayload),
       });
 
       const data = await res.json();
@@ -101,6 +109,24 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
       } else {
         setProjects((prev) => [...prev, data.project]);
         showFeedback('success', `Project "${data.project.title}" created successfully.`);
+      }
+
+      if (folderColor !== undefined) {
+        try {
+          const colorRes = await fetch('/api/admin/projects/folder-colors', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ projectId: data.project.id, color: folderColor }),
+          });
+          const colorData = await colorRes.json();
+          if (!colorRes.ok || !colorData.success) {
+            throw new Error(colorData.error || 'Could not save the folder colour.');
+          }
+          setFolderColors(colorData.folderColors || {});
+        } catch (colorErr: unknown) {
+          const msg = colorErr instanceof Error ? colorErr.message : 'Folder colour not saved';
+          showFeedback('error', `Project saved, but the folder colour was not: ${msg}`);
+        }
       }
 
       setIsFormOpen(false);
@@ -332,6 +358,7 @@ export const ProjectsManager: React.FC<ProjectsManagerProps> = ({
         <ProjectForm
           initialData={editingProject}
           availableSkills={availableSkills}
+          initialFolderColor={editingProject ? folderColors[editingProject.id] || '' : ''}
           onSubmit={handleSave}
           onCancel={() => {
             setIsFormOpen(false);

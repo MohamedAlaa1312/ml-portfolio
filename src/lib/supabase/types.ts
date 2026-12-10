@@ -84,6 +84,11 @@ export interface ProjectsContent {
   title?: string;
   subtitle?: string;
   featuredOnly?: boolean;
+  /**
+   * Folder colour per project, keyed by project id. Empty means the theme's own
+   * cycling palette, which is what every existing project uses.
+   */
+  folderColors?: Record<string, string>;
 }
 
 export interface CertificationsContent {

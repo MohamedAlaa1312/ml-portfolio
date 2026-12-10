@@ -5,7 +5,7 @@ import { AdminService } from '@/services/admin.service';
 import { createClient } from '@/lib/supabase/server';
 import { AdminLayout } from '@/components/admin';
 import { ProjectsManager } from '@/components/admin/projects/ProjectsManager';
-import type { Project, Skill } from '@/lib/supabase/types';
+import type { Project, ProjectsContent, Section, Skill } from '@/lib/supabase/types';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -32,14 +32,28 @@ export default async function AdminProjectsPage() {
   }
 
   // 3. Load Projects and Skills for Technology Selection
-  const [projects, skills] = await Promise.all([
+  const [projects, skills, sections] = await Promise.all([
     AdminService.getAllProjects().catch(() => [] as Project[]),
     AdminService.getAllSkills().catch(() => [] as Skill[]),
+    AdminService.getAllSections().catch(() => [] as Section[]),
   ]);
+
+  // Folder colours live on the Projects section, keyed by project id.
+  const projectsSection = (sections || []).find(
+    (section) => section.type === 'projects' || section.slug === 'projects'
+  );
+  const folderColors =
+    ((projectsSection?.content as ProjectsContent | undefined)?.folderColors as
+      | Record<string, string>
+      | undefined) || {};
 
   return (
     <AdminLayout adminEmail={adminEmail} title="Projects CMS">
-      <ProjectsManager initialProjects={projects} availableSkills={skills} />
+      <ProjectsManager
+        initialProjects={projects}
+        availableSkills={skills}
+        initialFolderColors={folderColors}
+      />
     </AdminLayout>
   );
 }

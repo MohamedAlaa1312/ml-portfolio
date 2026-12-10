@@ -130,7 +130,7 @@ export const ExperienceList: React.FC<ExperienceListProps> = ({
                   {exp.technologies && exp.technologies.length > 0 && (
                     <div className="flex flex-wrap gap-1 pt-1.5">
                       {exp.technologies.slice(0, 5).map((tech) => (
-                        <Tag key={tech} className="text-[10px] py-0.5 px-2 bg-[var(--a-panel-2)]">
+                        <Tag key={tech} className="text-[10px] py-0.5 px-2 bg-[var(--a-panel-2)] text-[var(--a-ink-2)] border-[var(--a-line-strong)]">
                           {tech}
                         </Tag>
                       ))}

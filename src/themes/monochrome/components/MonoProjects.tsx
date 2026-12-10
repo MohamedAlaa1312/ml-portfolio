@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import type { ThemeProjectsProps } from '../../types';
 import type { Project } from '@/lib/supabase/types';
 import { ProjectDetailsModal } from '@/components/ui/ProjectDetailsModal';
@@ -8,14 +8,17 @@ import Reveal from './Reveal';
 import { MonoSectionRail } from './MonoSectionRail';
 
 /**
- * Projects as a row of overlapping folders.
+ * Projects as a row of folders on a dock.
  *
- * Each project is drawn as a Windows 11 style folder: a tab sitting on top of a
- * rounded body, the project image on the face, and its own colour gradient. The
- * folders are laid in a row where each one is half covered by the next; the one
- * under the pointer opens out to show itself whole while the rest stay tucked.
- * On touch there is no hover, so the row becomes a horizontal snap rail and a
- * folder opens on tap through its Details action.
+ * The folders stand side by side on one line, no overlap and no perspective.
+ * As the pointer moves across the row each folder grows by how close it is to
+ * the pointer, the one underneath the most and its neighbours a little less, so
+ * the row swells and settles like a macOS dock. The same happens when a folder
+ * takes keyboard focus, and arrow keys walk the row. Reduced-motion users get
+ * the row at rest with a plain hover state instead of the swell.
+ *
+ * The whole folder is the click target. On touch, where there is no pointer to
+ * track, the row becomes a horizontal snap rail and a tap opens the project.
  */
 const FOLDER_GRADIENTS = [
   'linear-gradient(145deg,#1E4B4A 0%,#123032 55%,#0B1E20 100%)',
@@ -25,6 +28,28 @@ const FOLDER_GRADIENTS = [
   'linear-gradient(145deg,#3D2340 0%,#26152A 55%,#120A14 100%)',
 ];
 const FOLDER_TINTS = ['#20948A', '#C45834', '#B7D24A', '#C9C0AE', '#9A6BB0'];
+
+/**
+ * A folder gradient built from one colour the owner picked: the same three-stop
+ * 145 degree shape the theme uses, so a picked colour sits in the row exactly
+ * like a built-in one instead of looking pasted on.
+ */
+function folderGradient(hex: string): string {
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex.trim());
+  if (!m) return FOLDER_GRADIENTS[0];
+  const n = parseInt(m[1], 16);
+  const rgb = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  const mix = (c: number, target: number, amount: number) =>
+    Math.round(c + (target - c) * amount);
+  const stop = (amount: number) =>
+    '#' +
+    rgb
+      .map((c) => mix(c, 0, amount).toString(16).padStart(2, '0'))
+      .join('');
+  const top = '#' + rgb.map((c) => mix(c, 255, 0.12).toString(16).padStart(2, '0')).join('');
+  return `linear-gradient(145deg,${top} 0%,${stop(0.28)} 55%,${stop(0.62)} 100%)`;
+}
+
 
 /**
  * One continuous silhouette: the tab is part of the same cut as the body, so it
@@ -39,10 +64,87 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
     .sort((a, b) => (a.display_order || 0) - (b.display_order || 0));
   const [selected, setSelected] = useState<Project | null>(null);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
-  // One folder width that makes the whole row fit the container with every
-  // folder covering exactly half of the one to its left: n*w - (n-1)*w/2 = 100%.
-  const count = Math.max(1, projects.length);
-  const folderWidth = 100 / (1 + (count - 1) / 2);
+  // 0 for a folder the pointer is not near, rising to 1 under the pointer.
+  const [weights, setWeights] = useState<number[]>([]);
+  const rowRef = useRef<HTMLDivElement | null>(null);
+  const frameRef = useRef(0);
+  const pendingX = useRef<number | null>(null);
+  const [reduceMotion, setReduceMotion] = useState(false);
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduceMotion(query.matches);
+    sync();
+    query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  }, []);
+
+  /**
+   * Dock weighting: a folder under the pointer reaches full weight, and the
+   * falloff either side is a cosine, which is smooth at both ends. Nothing here
+   * touches layout, so the row cannot shift under the pointer and jitter.
+   */
+  const updateWeights = useCallback((clientX: number) => {
+    const row = rowRef.current;
+    if (!row) return;
+    const items = Array.from(row.querySelectorAll<HTMLElement>('[data-dock-item]'));
+    if (items.length === 0) return;
+    const gapFalloff = items[0].offsetWidth * 2.8;
+    const next = items.map((item) => {
+      const rect = item.getBoundingClientRect();
+      const distance = Math.abs(clientX - (rect.left + rect.width / 2));
+      if (distance >= gapFalloff) return 0;
+      return 0.5 * (1 + Math.cos((Math.PI * distance) / gapFalloff));
+    });
+    setWeights(next);
+  }, []);
+
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (reduceMotion || event.pointerType === 'touch') return;
+    pendingX.current = event.clientX;
+    if (frameRef.current) return;
+    frameRef.current = requestAnimationFrame(() => {
+      frameRef.current = 0;
+      if (pendingX.current !== null) updateWeights(pendingX.current);
+    });
+  };
+
+  const handlePointerLeave = () => {
+    if (frameRef.current) {
+      cancelAnimationFrame(frameRef.current);
+      frameRef.current = 0;
+    }
+    pendingX.current = null;
+    setOpenIndex(null);
+    setWeights([]);
+  };
+
+  /** Keyboard parity: focus magnifies the folder the same way the pointer does. */
+  const handleFocus = (index: number) => {
+    if (reduceMotion) return;
+    setOpenIndex(index);
+    setWeights(projects.map((_, i) => {
+      const distance = Math.abs(i - index);
+      if (distance >= 2.8) return 0;
+      return 0.5 * (1 + Math.cos((Math.PI * distance) / 2.8));
+    }));
+  };
+
+  const handleArrow = (event: React.KeyboardEvent<HTMLElement>, index: number) => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const row = rowRef.current;
+    if (!row) return;
+    const items = Array.from(row.querySelectorAll<HTMLElement>('[data-dock-item]'));
+    const nextIndex = event.key === 'ArrowRight' ? Math.min(index + 1, items.length - 1) : Math.max(index - 1, 0);
+    items[nextIndex]?.focus();
+  };
+
+  const scaleFor = (index: number) => {
+    if (reduceMotion) return 1;
+    const weight = weights[index] ?? 0;
+    return 1 + weight * 0.26;
+  };
 
   return (
     <section id="projects" className="relative overflow-hidden px-4 py-20 text-[var(--m-ink)] sm:px-6 sm:py-24">
@@ -60,23 +162,28 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
         <p className="mx-auto mt-12 max-w-[1180px] text-sm text-[var(--m-muted-2)]">No published projects yet.</p>
       ) : (
         <div
-          className="mx-auto mt-14 flex max-w-[1180px] snap-x snap-mandatory gap-0 overflow-x-auto pb-8 lg:mt-20 lg:snap-none lg:overflow-visible lg:pb-10"
-          onMouseLeave={() => setOpenIndex(null)}
+          ref={rowRef}
+          className="mx-auto mt-14 flex max-w-[1180px] snap-x snap-mandatory gap-4 overflow-x-auto pb-8 lg:mt-20 lg:items-end lg:gap-6 lg:snap-none lg:overflow-visible lg:pb-10"
+          onPointerMove={handlePointerMove}
+          onPointerLeave={handlePointerLeave}
         >
           {projects.map((project, i) => {
             const isOpen = openIndex === i;
-            const tint = FOLDER_TINTS[i % FOLDER_TINTS.length];
+            const picked = content?.folderColors?.[project.id];
+            const tint = picked || FOLDER_TINTS[i % FOLDER_TINTS.length];
             return (
               <div
                 key={project.id}
-                className={`shrink-0 snap-center lg:w-[var(--fw)] ${
-                  i === 0 ? 'w-[74vw] sm:w-[52vw] lg:ml-0' : 'w-[74vw] sm:w-[52vw] lg:ml-[calc(var(--fw)/-2)]'
-                }`}
+                data-dock-item
+                className="shrink-0 snap-center w-[74vw] sm:w-[52vw] lg:w-0 lg:flex-1"
                 style={{
-                  // A shelf of books: every folder the same size, standing on the
-                  // same line, each covering half of the one on its left.
-                  ['--fw' as string]: `${folderWidth}%`,
+                  // The dock swell: a transform only, so the row's layout never
+                  // moves and the pointer never lands on a shifting target.
+                  transform: `scale(${scaleFor(i).toFixed(4)})`,
+                  transformOrigin: 'bottom center',
+                  transition: reduceMotion ? 'none' : 'transform 140ms cubic-bezier(.22,.61,.36,1)',
                   zIndex: isOpen ? 40 : 10 + i,
+                  willChange: reduceMotion ? undefined : 'transform',
                 }}
               >
                 <Reveal delayMs={i * 70} className="h-full">
@@ -86,30 +193,37 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                   tabIndex={0}
                   aria-label={`Open ${project.title}`}
                   onClick={() => setSelected(project)}
+                  onMouseEnter={() => {
+                    setOpenIndex(i);
+                    if (!reduceMotion) updateWeights(
+                      (() => {
+                        const el = rowRef.current?.querySelectorAll<HTMLElement>('[data-dock-item]')[i];
+                        if (!el) return 0;
+                        const rect = el.getBoundingClientRect();
+                        return rect.left + rect.width / 2;
+                      })()
+                    );
+                  }}
+                  onFocus={() => handleFocus(i)}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter' || event.key === ' ') {
                       event.preventDefault();
                       setSelected(project);
+                      return;
                     }
+                    handleArrow(event, i);
                   }}
-                  onMouseEnter={() => setOpenIndex(i)}
-                  onFocus={() => setOpenIndex(i)}
-                  className="group relative h-[356px] w-full cursor-pointer transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
+                  className="group relative h-[356px] w-full cursor-pointer"
                   style={{
-                    // Hovering lifts one out and raises it above its neighbour, so
-                    // it shows itself whole without resizing the row.
-                    transform: isOpen ? 'translateY(-16px) scale(1.16)' : 'none',
+                    // Flat, no tilt and no perspective: only a shadow that
+                    // deepens under the pointer, which is the plain hover state
+                    // when motion is reduced.
                     filter: isOpen
-                      ? 'drop-shadow(0 26px 40px rgba(0,0,0,0.85))'
-                      : 'drop-shadow(-16px 10px 22px rgba(0,0,0,0.8))',
+                      ? 'drop-shadow(0 18px 28px rgba(0,0,0,0.45))'
+                      : 'drop-shadow(0 10px 18px rgba(0,0,0,0.3))',
+                    transition: 'filter 160ms ease-out',
                   }}
                 >
-                  {/* the sheet behind: what makes it read as a folder with depth */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-x-[3%] top-2 bottom-0 rounded-[14px] opacity-80"
-                    style={{ background: `linear-gradient(160deg, ${tint}44, rgba(0,0,0,0.5))` }}
-                  />
                   {/* beige folder stock: the frame the coloured body sits in */}
                   <div
                     className="relative h-full transition-all duration-[520ms]"
@@ -136,7 +250,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         right: '10px',
                         top: '36px',
                         bottom: '10px',
-                        background: FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
+                        background: picked ? folderGradient(picked) : FOLDER_GRADIENTS[i % FOLDER_GRADIENTS.length],
                         boxShadow: `inset 0 0 0 1px ${tint}55, inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 rgba(255,255,255,0.4)`,
                       }}
                     >
@@ -164,17 +278,23 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                       <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#CDBFA9]">
                         {project.short_description}
                       </p>
-                      <button
-                        type="button"
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setSelected(project);
-                        }}
-                        className="mt-2 inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
-                      >
-                        Details
-                        <span aria-hidden="true">→</span>
-                      </button>
+                      {/* The whole folder is the click target, so the button
+                          only appears where it adds something: on the folder
+                          that is open, and on the front one, which is the only
+                          one fully visible when the row is at rest. */}
+                      {(isOpen || i === 0) && (
+                        <button
+                          type="button"
+                          onClick={(event) => {
+                            event.stopPropagation();
+                            setSelected(project);
+                          }}
+                          className="mt-2 inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
+                        >
+                          Details
+                          <span aria-hidden="true">→</span>
+                        </button>
+                      )}
                     </div>
                     </div>
                   </div>
