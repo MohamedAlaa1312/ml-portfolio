@@ -130,7 +130,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         boxShadow: `inset 0 0 0 1px ${tint}55, inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 rgba(255,255,255,0.4)`,
                       }}
                     >
-                    <div className="relative w-full overflow-hidden" style={{ height: '176px' }}>
+                    <div className="relative h-[150px] w-full overflow-hidden sm:h-[176px]">
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -149,7 +149,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-                    <div className="flex h-[132px] flex-col gap-2 overflow-hidden px-4 pb-4 pt-3">
+                    <div className="flex h-[158px] flex-col gap-2 overflow-hidden px-4 pb-4 pt-3 sm:h-[132px]">
                       <h3 className="text-[15px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
                       <p className="line-clamp-2 text-[12.5px] leading-relaxed text-[#B8AA95]">
                         {project.short_description}
