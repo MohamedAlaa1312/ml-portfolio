@@ -19,6 +19,7 @@ export const viewport: Viewport = {
 };
 
 import { CmsService } from "@/services/cms.service";
+import { ThemeService } from "@/themes";
 import { buildSiteMetadata } from "@/lib/site-metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -26,17 +27,21 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildSiteMetadata(settings);
 }
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const theme = await ThemeService.getActiveTheme().catch(() => null);
+  const siteTheme = theme?.id?.toLowerCase() === 'monochrome' ? 'mono' : 'ember';
+
   return (
     <html
+      data-site-theme={siteTheme}
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#080B11] text-slate-100">{children}</body>
+      <body className="min-h-full flex flex-col bg-[var(--f-bg)] text-[var(--f-text)]">{children}</body>
     </html>
   );
 }

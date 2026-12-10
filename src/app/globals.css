@@ -323,3 +323,36 @@ html[data-mono-mode='light'] {
   --a-glow-strong: rgba(32, 148, 138, 0.18);
   --a-glow-soft: rgba(32, 148, 138, 0.06);
 }
+
+/* ---------------------------------------------------------------------------
+   The 404 and error screens sit outside the themed page tree, so they read
+   their own small palette. The defaults are the original navy and amber pair
+   the red theme has always used; the monochrome theme swaps in paper and
+   petrol so those screens stop looking like a different site.
+--------------------------------------------------------------------------- */
+:root {
+  --f-bg: #080B11;
+  --f-panel: #0D111A;
+  --f-line: rgba(255, 255, 255, 0.1);
+  --f-text: #FFFFFF;
+  --f-body: #94A3B8;
+  --f-accent: #F59E0B;
+  --f-accent-hover: #FBBF24;
+  --f-accent-text: #FBBF24;
+  --f-accent-ink: #000000;
+  --f-accent-soft: rgba(245, 158, 11, 0.08);
+  --f-accent-line: rgba(245, 158, 11, 0.3);
+}
+html[data-site-theme='mono'] {
+  --f-bg: var(--m-bg);
+  --f-panel: var(--m-panel);
+  --f-line: var(--m-line-soft);
+  --f-text: var(--m-ink);
+  --f-body: var(--m-muted);
+  --f-accent: var(--m-petrol);
+  --f-accent-hover: color-mix(in srgb, var(--m-petrol) 85%, white);
+  --f-accent-text: var(--m-petrol);
+  --f-accent-ink: #07100F;
+  --f-accent-soft: color-mix(in srgb, var(--m-petrol) 12%, transparent);
+  --f-accent-line: color-mix(in srgb, var(--m-petrol) 32%, transparent);
+}
