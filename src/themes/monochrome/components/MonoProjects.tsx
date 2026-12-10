@@ -82,9 +82,19 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                 <Reveal delayMs={i * 70} className="h-full">
                 <article
                   data-folder
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`Open ${project.title}`}
+                  onClick={() => setSelected(project)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault();
+                      setSelected(project);
+                    }
+                  }}
                   onMouseEnter={() => setOpenIndex(i)}
                   onFocus={() => setOpenIndex(i)}
-                  className="group relative h-[356px] w-full transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
+                  className="group relative h-[356px] w-full cursor-pointer transition-transform duration-[420ms] ease-[cubic-bezier(.16,1,.3,1)]"
                   style={{
                     // Hovering lifts one out and raises it above its neighbour, so
                     // it shows itself whole without resizing the row.
@@ -156,7 +166,10 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                       </p>
                       <button
                         type="button"
-                        onClick={() => setSelected(project)}
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSelected(project);
+                        }}
                         className="mt-2 inline-flex w-fit items-center gap-2 rounded-[7px] bg-[#EFE4D2] px-3.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#12100D] transition-colors hover:bg-[#D8FF4A]"
                       >
                         Details
@@ -172,7 +185,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
           })}
         </div>
       )}
-      <ProjectDetailsModal project={selected} isOpen={Boolean(selected)} onClose={() => setSelected(null)} />
+      <ProjectDetailsModal project={selected} isOpen={Boolean(selected)} onClose={() => setSelected(null)} variant="mono" />
     </section>
   );
 };

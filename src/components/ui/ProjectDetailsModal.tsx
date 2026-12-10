@@ -8,13 +8,17 @@ export interface ProjectDetailsModalProps {
   project: Project | null;
   isOpen: boolean;
   onClose: () => void;
+  /** 'mono' renders the dialog in the Monochrome theme tokens instead of Neon Ember colours. */
+  variant?: 'default' | 'mono';
 }
 
 export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
   project,
   isOpen,
   onClose,
+  variant = 'default',
 }) => {
+  const mono = variant === 'mono';
   const [activeImageIndex, setActiveImageIndex] = useState(0);
   const dialogRef = useRef<HTMLDivElement | null>(null);
 
@@ -128,18 +132,18 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
       {/* Modal Dialog Card */}
       <div
         ref={dialogRef}
-        className="relative w-full max-w-4xl bg-[#0D1017] border border-white/15 rounded-2xl shadow-2xl overflow-hidden text-[#F6EFEF] max-h-[92vh] flex flex-col my-auto"
+        className={`relative w-full max-w-4xl rounded-2xl shadow-2xl overflow-hidden max-h-[92vh] flex flex-col my-auto ${mono ? 'bg-[var(--m-bg)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[#0D1017] border border-white/15 text-[#F6EFEF]'}`}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Top Header Bar */}
-        <div className="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-[#080506]/90 backdrop-blur shrink-0">
+        <div className={`flex items-center justify-between px-5 sm:px-6 py-4 backdrop-blur shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-b border-[var(--m-line)]' : 'bg-[#080506]/90 border-b border-white/10'}`}>
           <div className="flex items-center gap-2.5 min-w-0 pr-3">
-            <span className="w-2.5 h-2.5 rounded-full bg-[#FF2E4D] animate-pulse shrink-0" />
-            <span className="text-xs font-mono uppercase tracking-widest text-[#FF2E4D] font-bold shrink-0">
+            <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${mono ? 'bg-[var(--m-petrol)]' : 'bg-[#FF2E4D] animate-pulse'}`} />
+            <span className={`text-xs font-mono uppercase tracking-widest font-bold shrink-0 ${mono ? 'text-[var(--m-petrol)]' : 'text-[#FF2E4D]'}`}>
               PROJECT SPECIFICATION
             </span>
             {project.featured && (
-              <span className="hidden sm:inline-block px-2 py-0.5 rounded text-[10px] font-mono uppercase tracking-wider bg-[#E01B3C]/15 text-[#FF2E4D] border border-[#E01B3C]/30">
+              <span className={`hidden sm:inline-block px-2 py-0.5 rounded-[4px] text-[10px] font-mono uppercase tracking-wider ${mono ? 'bg-[var(--m-petrol)]/15 text-[var(--m-petrol)] border border-[var(--m-petrol)]/35' : 'bg-[#E01B3C]/15 text-[#FF2E4D] border border-[#E01B3C]/30'}`}>
                 ★ FEATURED
               </span>
             )}
@@ -149,7 +153,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close project modal"
-            className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-[#B09EA1] hover:text-white flex items-center justify-center transition-colors font-mono text-sm"
+            className={`w-8 h-8 rounded-[7px] flex items-center justify-center transition-colors font-mono text-sm ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-muted)] hover:text-[var(--m-ink)]' : 'bg-white/5 hover:bg-white/10 border border-white/10 text-[#B09EA1] hover:text-white'}`}
           >
             ✕
           </button>
@@ -160,7 +164,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
           {/* Main Visual Showcase / Photo Carousel */}
           {photos.length > 0 ? (
             <div className="space-y-3">
-              <div className="relative aspect-[16/9] w-full rounded-xl overflow-hidden bg-[#06080D] border border-white/10 group select-none">
+              <div className={`relative aspect-[16/9] w-full rounded-xl overflow-hidden group select-none ${mono ? 'bg-[var(--m-panel)] border border-[var(--m-line)]' : 'bg-[#06080D] border border-white/10'}`}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={currentPhoto!}
@@ -188,7 +192,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                       ›
                     </button>
 
-                    <div className="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-black/75 backdrop-blur border border-white/10 text-[11px] font-mono text-[#D9CACC]">
+                    <div className={`absolute bottom-3 right-3 px-2.5 py-1 rounded-[6px] backdrop-blur text-[11px] font-mono ${mono ? 'bg-[var(--m-bg)]/85 border border-[var(--m-line)] text-[var(--m-muted)]' : 'bg-black/75 border border-white/10 text-[#D9CACC]'}`}>
                       {activeImageIndex + 1} / {photos.length}
                     </div>
                   </>
@@ -207,8 +211,12 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                         onClick={() => setActiveImageIndex(idx)}
                         className={`relative aspect-[16/9] w-20 sm:w-24 rounded-lg overflow-hidden border transition-all shrink-0 ${
                           isActive
-                            ? 'border-[#FF2E4D] ring-2 ring-[#FF2E4D]/30 scale-[1.02]'
-                            : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/30'
+                            ? mono
+                              ? 'border-[var(--m-petrol)] ring-2 ring-[var(--m-petrol)]/30 scale-[1.02]'
+                              : 'border-[#FF2E4D] ring-2 ring-[#FF2E4D]/30 scale-[1.02]'
+                            : mono
+                              ? 'border-[var(--m-line)] opacity-60 hover:opacity-100'
+                              : 'border-white/15 opacity-60 hover:opacity-100 hover:border-white/30'
                         }`}
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -224,19 +232,19 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
               )}
             </div>
           ) : (
-            <div className="aspect-[16/9] w-full rounded-xl bg-[#080506] border border-dashed border-white/15 flex items-center justify-center font-mono text-xs text-[#A08E92] uppercase tracking-wider">
+            <div className={`aspect-[16/9] w-full rounded-xl border border-dashed flex items-center justify-center font-mono text-xs uppercase tracking-wider ${mono ? 'bg-[var(--m-surface-2)] border-[var(--m-line)] text-[var(--m-faint)]' : 'bg-[#080506] border-white/15 text-[#A08E92]'}`}>
               No Preview Graphic Available
             </div>
           )}
 
           {/* Title & Overview */}
           <div className="space-y-3 pt-1">
-            <h2 id="project-modal-title" className="text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
+            <h2 id="project-modal-title" className={`text-2xl sm:text-3xl font-bold tracking-tight leading-tight ${mono ? 'text-[var(--m-ink)]' : 'text-white'}`}>
               {project.title}
             </h2>
 
             {project.short_description && (
-              <p className="text-sm sm:text-base text-[#FFD9DE]/90 leading-relaxed font-mono">
+              <p className={`text-sm sm:text-base leading-relaxed font-mono ${mono ? 'text-[var(--m-muted)]' : 'text-[#FFD9DE]/90'}`}>
                 {project.short_description}
               </p>
             )}
@@ -244,11 +252,11 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
           {/* Full Detailed Description */}
           {descriptionText && (
-            <div className="space-y-2 pt-2 border-t border-white/10">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-[#B09EA1] font-bold">
+            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-white/10'}`}>
+              <h3 className={`text-xs font-mono uppercase tracking-widest font-bold ${mono ? 'text-[var(--m-muted-2)]' : 'text-[#B09EA1]'}`}>
                 Detailed Implementation & Architecture
               </h3>
-              <div className="text-xs sm:text-sm text-[#D9CACC] leading-relaxed space-y-3 whitespace-pre-line font-sans">
+              <div className={`text-xs sm:text-sm leading-relaxed space-y-3 whitespace-pre-line font-sans ${mono ? 'text-[var(--m-ink-2)]' : 'text-[#D9CACC]'}`}>
                 {descriptionText}
               </div>
             </div>
@@ -256,15 +264,15 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
 
           {/* Technologies Stack */}
           {project.technologies && project.technologies.length > 0 && (
-            <div className="space-y-2 pt-2 border-t border-white/10">
-              <h3 className="text-xs font-mono uppercase tracking-widest text-[#B09EA1] font-bold">
+            <div className={`space-y-2 pt-2 border-t ${mono ? 'border-[var(--m-line-soft)]' : 'border-white/10'}`}>
+              <h3 className={`text-xs font-mono uppercase tracking-widest font-bold ${mono ? 'text-[var(--m-muted-2)]' : 'text-[#B09EA1]'}`}>
                 Technologies, Libraries & Infrastructure
               </h3>
               <div className="flex flex-wrap gap-2 pt-1">
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2.5 py-1 rounded-md bg-[#161D2B] border border-white/10 text-xs font-mono text-[#EDE3E4]"
+                    className={`px-2.5 py-1 rounded-[6px] border text-xs font-mono ${mono ? 'bg-[var(--m-field)] border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-[#161D2B] border-white/10 text-[#EDE3E4]'}`}
                   >
                     {tech}
                   </span>
@@ -275,8 +283,8 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
         </div>
 
         {/* Modal Action Bar Footer */}
-        <div className="px-5 sm:px-6 py-4 border-t border-white/10 bg-[#080506]/90 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
-          <div className="text-[11px] font-mono text-[#B09EA1] hidden sm:block">
+        <div className={`px-5 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0 ${mono ? 'bg-[var(--m-surface-2)]/95 border-t border-[var(--m-line)]' : 'bg-[#080506]/90 border-t border-white/10'}`}>
+          <div className={`text-[11px] font-mono hidden sm:block ${mono ? 'text-[var(--m-muted-2)]' : 'text-[#B09EA1]'}`}>
             <span>Slug: #{project.slug}</span>
           </div>
 
@@ -286,7 +294,7 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                 href={project.github_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[#EDE3E4] hover:text-white transition-all w-full sm:w-auto"
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-[7px] transition-all w-full sm:w-auto ${mono ? 'bg-[var(--m-field)] hover:bg-[var(--m-line-soft)] border border-[var(--m-line)] text-[var(--m-ink)]' : 'bg-white/5 hover:bg-white/10 border border-white/15 text-[#EDE3E4] hover:text-white'}`}
               >
                 <span>Code Repository</span>
                 <span>↗</span>
@@ -298,22 +306,32 @@ export const ProjectDetailsModal: React.FC<ProjectDetailsModalProps> = ({
                 href={project.live_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-lg bg-[#E01B3C] hover:bg-[#FF2E4D] text-[#0C0507] transition-all w-full sm:w-auto shadow-lg shadow-[#E01B3C]/20"
+                className={`inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-mono font-bold rounded-[7px] transition-all w-full sm:w-auto ${mono ? 'bg-[var(--m-ink)] hover:opacity-85 text-[var(--m-bg)]' : 'bg-[#E01B3C] hover:bg-[#FF2E4D] text-[#0C0507] shadow-lg shadow-[#E01B3C]/20'}`}
               >
                 <span>Live Deployment</span>
                 <span>↗</span>
               </a>
             )}
 
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={onClose}
-              className="text-xs font-mono"
-            >
-              Close
-            </Button>
+            {mono ? (
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center justify-center rounded-[7px] border border-[var(--m-line)] bg-[var(--m-field)] px-4 py-2 text-xs font-mono font-bold text-[var(--m-ink)] transition-colors hover:bg-[var(--m-line-soft)]"
+              >
+                Close
+              </button>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onClose}
+                className="text-xs font-mono"
+              >
+                Close
+              </Button>
+            )}
           </div>
         </div>
       </div>
