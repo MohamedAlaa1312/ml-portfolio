@@ -185,7 +185,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
           })}
         </div>
       )}
-      <ProjectDetailsModal project={selected} isOpen={Boolean(selected)} onClose={() => setSelected(null)} variant="mono" />
+      <ProjectDetailsModal project={selected} isOpen={Boolean(selected)} onClose={() => { setSelected(null); setOpenIndex(null); }} variant="mono" />
     </section>
   );
 };
