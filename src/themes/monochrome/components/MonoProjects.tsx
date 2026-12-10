@@ -265,7 +265,7 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         boxShadow: `inset 0 0 0 1px ${tint}55, inset 0 1px 0 rgba(255,255,255,0.16), 0 1px 0 rgba(255,255,255,0.4)`,
                       }}
                     >
-                    <div className="relative h-[123px] w-full overflow-hidden">
+                    <div className="absolute inset-0 overflow-hidden">
                       {project.thumbnail_url ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -284,7 +284,12 @@ export const MonoProjects: React.FC<ThemeProjectsProps> = ({ content, projectsLi
                         style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.75), transparent 55%)' }}
                       />
                     </div>
-                    <div className="flex h-[111px] flex-col overflow-hidden px-4 pb-2 pt-2">
+                    <div className="absolute inset-x-0 bottom-0 flex flex-col overflow-hidden px-4 pb-2 pt-6">
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 bottom-0 top-0 -z-10"
+                        style={{ background: 'linear-gradient(to top, rgba(6,8,8,0.92) 0%, rgba(6,8,8,0.55) 55%, transparent 100%)' }}
+                      />
                       <h3 className="line-clamp-2 text-[14px] font-bold leading-snug text-[#F3EADA]">{project.title}</h3>
                       {/* The description and the action appear with the swell.
                           Their space is reserved at rest, so nothing in the row
