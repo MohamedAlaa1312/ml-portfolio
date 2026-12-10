@@ -65,8 +65,11 @@
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  /* Theme-aware: these follow the active theme and the visitor's light/dark
+     choice, so pages that sit outside the themed tree (the 404 and the error
+     screen) land on the right palette instead of the old navy. */
+  background-color: var(--f-bg);
+  color: var(--f-text);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
